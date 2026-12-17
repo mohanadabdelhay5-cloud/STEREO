@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#f4f6fb">
 <title>استيريو</title>
-<meta name="claude:search" content="لعبة تعليمية تفاعلية لمحاضرات الستيريو كيميستري في الكيمياء العضوية الصيدلية: أيزومرز، Fischer و Newman و wedge، كونفورميشن البيوتان والسيكلوهكسان، cis/trans و E/Z، كيرالية ونشاط ضوئي، R و S، إنانشيومرز ودياستيريومرز وميزو و D/L، و SN1 و SN2. فيها جزيئات ثلاثية الأبعاد بتلفها بصباعك، وشرح بالعامية، وتحديات بنجوم وقلوب وكومبو وامتحان نهائي.">
+<meta name="claude:search" content="لعبة تعليمية تفاعلية لمحاضرات الستيريو كيميستري في الكيمياء العضوية الصيدلية: أيزومرز، Fischer و Newman و wedge، كونفورميشن البيوتان والسيكلوهكسان، cis/trans و E/Z، كيرالية ونشاط ضوئي، R و S، إنانشيومرز ودياستيريومرز وميزو و D/L، و SN1 و SN2، وشرح السكاشن العملي Lab 1 و 2 و 3. فيها جزيئات ثلاثية الأبعاد بتلفها بصباعك، وشرح بالعامية، وبنك أسئلة وامتحان تجريبي بتايمر.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Amiri+Quran&family=Cairo:wght@500;700;800;900&family=Lalezar&display=swap">
 <style>
@@ -296,6 +296,18 @@ mark{background:#ffe9b3;color:var(--ink);border-radius:5px;padding:0 3px}
 .sm-p{font-size:14px;color:#3a4165;margin:10px 0}
 .sm-tree ul{margin:6px 0;padding-inline-start:18px}.sm-tree li{margin:4px 0}
 @media (min-width:700px){.scr{padding-top:28px}.v3box{height:320px}}
+
+/* lab */
+.lh{margin:14px 2px 8px;font-size:15px;color:var(--vio)}
+.ke{display:flex;align-items:center;gap:8px;justify-content:center;flex-wrap:wrap}
+.ke>div{flex:1;min-width:130px;padding:10px;border-radius:14px;background:#fff;border:1px solid var(--line);text-align:center}
+.ke b{display:block;font-size:14px}.ke span{display:block;font-size:13.5px;margin-top:4px;color:var(--ink)}
+.ke i{font-style:normal;font-size:22px;color:var(--mint);font-weight:900}
+.note.warn{background:#fff1f2;border-color:#fecdd3;margin:0 0 10px}
+.gx.wide{width:100%;margin-top:4px}.gx.wide svg.mol{max-width:200px}
+.gx.lp{width:100%;margin-bottom:8px}.gx.lp .pair svg.mol{width:42%}
+.sm-l{margin:4px 0;padding-inline-start:18px;font-size:14px;line-height:1.8}
+.g3.cp{grid-template-columns:1fr 1fr 1fr;gap:6px}.g3.cp .gx{padding:6px 2px}
 
 </style>
 </head>
@@ -1020,6 +1032,170 @@ const KX={
 const LECS=[['Lecture 8','الأيزومرز والكونفورميشن',['iso','rep','conf']],['Lecture 9','الأيزومرز الهندسية والضوئية و R/S',['geo','chir','rs']],['Lecture 10','Enantiomers و Diastereomers و Meso و D/L',['dia']],['Lecture 11 • بونص','الاستيريو في التفاعلات',['sn']]];
 const WNAME={iso:['أنواع الأيزومرز','Constitutional • Stereo • الأهمية البيولوجية'],rep:['رسم الجزيء في 3D','Wedge/Dash • Fischer • Newman'],conf:['الكونفورميشن','الإيثان • البيوتان • Chair و Boat'],geo:['الأيزومرز الهندسية','Cis/Trans • E/Z • قواعد الأولوية'],chir:['الكيرالية والنشاط الضوئي','Chiral carbon • Polarimeter • Plane of symmetry'],rs:['تحديد R و S','الخطوات • قاعدة رقم 4 • أسئلة الدكتور'],dia:['Enantiomers و Meso و D/L','Racemic • Diastereomers • 2ⁿ • D/L'],sn:['SN1 و SN2','Inversion • Racemization']};
 
+/* ===== السكاشن العملي: Lab 1 • Lab 2 • Lab 3 ===== */
+/* skeletal drawer with wedge / hash bonds and chiral stars. atoms [x,y,label?], bonds [i,j,ord] ord: 1,2,'w','h' (narrow end at i) */
+function labSkel(atoms,bonds,o={}){const ink='#2a3052',xs=atoms.map(a=>a[0]),ys=atoms.map(a=>a[1]),mnx=Math.min(...xs)-30,mny=Math.min(...ys)-26,w=Math.max(...xs)-mnx+30,h=Math.max(...ys)-mny+26;let s='';
+  bonds.forEach(([i,j,ord])=>{const A=atoms[i],B=atoms[j],dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy),nx=-dy/l,ny=dx/l;
+    const ln=(k,t)=>`<line x1="${A[0]+nx*k}" y1="${A[1]+ny*k}" x2="${B[0]+nx*k}" y2="${B[1]+ny*k}" stroke="${ink}" stroke-width="${t||2.6}" stroke-linecap="round"/>`;
+    if(ord===2){s+=ln(0)+`<line x1="${A[0]+nx*6+dx*.15}" y1="${A[1]+ny*6+dy*.15}" x2="${B[0]+nx*6-dx*.15}" y2="${B[1]+ny*6-dy*.15}" stroke="${ink}" stroke-width="2.4" stroke-linecap="round"/>`}
+    else if(ord==='w'){s+=`<polygon points="${A[0]},${A[1]} ${B[0]+nx*5},${B[1]+ny*5} ${B[0]-nx*5},${B[1]-ny*5}" fill="${ink}"/>`}
+    else if(ord==='h'){for(let k=1;k<=6;k++){const t=k/6.5,wd=5*t,px=A[0]+dx*t,py=A[1]+dy*t;s+=`<line x1="${px+nx*wd}" y1="${py+ny*wd}" x2="${px-nx*wd}" y2="${py-ny*wd}" stroke="${ink}" stroke-width="2"/>`}}
+    else s+=ln(0)});
+  atoms.forEach(([x,y,l])=>{if(l){s+=`<rect x="${x-(l.length*6+4)}" y="${y-11}" width="${l.length*12+8}" height="22" rx="8" fill="#ffffff"/>`+txt(x,y,l,/^(O|OH|HO)$/.test(l)?'#dc2626':/Br/.test(l)?'#c2410c':/^I$/.test(l)?'#7c3aed':'#2a3052',16)}});
+  (o.stars||[]).forEach(i=>{if(!o.show)return;const[x,y]=atoms[i];s+=txt(x+(o.sx||0),y-17+(o.sy||0),'*','#e11d48',24)});
+  return`<svg class="mol" viewBox="${mnx} ${mny} ${w} ${h}">${s}</svg>`}
+const poly=(n,r,cx=0,cy=0,a0=90)=>[...Array(n)].map((_,k)=>{const a=(a0+k*360/n)*Math.PI/180;return[cx+r*Math.cos(a),cy-r*Math.sin(a)]});
+const ringB=n=>[...Array(n)].map((_,k)=>[k,(k+1)%n]);
+/* molecules of Lab 2 Q3/Q4 */
+const LABM={
+ dmh:o=>labSkel([[0,15],[26,0],[52,15],[78,0],[104,15],[130,0],[52,48],[78,-33]],[[0,1],[1,2],[2,3],[3,4],[4,5],[2,6,'w'],[3,7,'w']],{...o,stars:[2,3],sx:-12}),
+ ppent:o=>{const R=poly(6,26,0,0,0);return labSkel([...R,[56,-14],[56,-46],[84,2],[110,-14],[136,2]],[[0,1],[1,2,2],[2,3],[3,4,2],[4,5],[5,0,2],[0,6],[6,7],[6,8],[8,9],[9,10],[1,2,2],[3,4,2],[5,0,2]].map(b=>b[2]===2?[b[0],b[1],2]:b),{...o,stars:[6],sx:10})},
+ butanone:o=>labSkel([[0,15],[26,0],[26,-32,'O'],[52,15],[78,0]],[[0,1],[1,2,2],[1,3],[3,4]],o),
+ dmch:o=>{const R=poly(6,28,0,0,90);return labSkel([...R,[-46,-34],[46,-34]],[...ringB(6),[1,6,'w'],[5,7,'w']],{...o,stars:[1,5],sx:0})},
+ bri:o=>labSkel([[0,15],[26,0],[52,15],[78,0],[104,15],[130,0],[26,-34,'Br'],[78,-34,'I'],[130,-30]],[[0,1],[1,2],[2,3],[3,4],[4,5,2],[1,6,'w'],[3,7,'w']],{...o,stars:[1,3],sx:12,sy:26}),
+ dmcp:o=>{const R=poly(5,26,0,0,90);return labSkel([...R,[0,-58],[-44,10]],[...ringB(5),[0,5,'w'],[1,6,'w']],{...o,stars:[0,1],sx:14})}};
+const LABT=[['dmh','3,4-Dimethylhexane',2,1,'2 chiral C (كل واحد عليه H و CH₃ و Et والكربون التاني) • مفيش plane of symmetry بالشكل ده ← <b>Optically active</b>.'],
+ ['ppent','2-Phenylpentane',1,1,'1 chiral C: عليه Ph و CH₃ و propyl و H ← <b>Optically active</b>.'],
+ ['butanone','2-Butanone',0,0,'كربون الـ C=O نوعه sp² ومفيش أي كربون عليه 4 مجموعات مختلفة ← <b>No chiral center • Optically inactive</b>.'],
+ ['dmch','cis-1,3-Dimethylcyclohexane',2,0,'2 chiral C، بس الـ 2 methyl في نفس الناحية فيه <b>plane of symmetry</b> بيعدّي بـ C2 و C5 ← <b>meso • Optically inactive</b>.'],
+ ['bri','2-Bromo-4-iodohex-5-ene',2,1,'2 chiral C (عند Br وعند I) والمركزين مختلفين، فمستحيل يبقى فيه plane of symmetry ← <b>Optically active</b>.'],
+ ['dmcp','cis-1,2-Dimethylcyclopentane',2,0,'2 chiral C، والـ cis فيه plane of symmetry ← <b>meso • Optically inactive</b>.']];
+/* receptor (drug fit) */
+function receptorSVG(fit){const ink='#2a3052';let s=`<path d="M20 120 L200 120 L215 150 L5 150 Z" fill="#fde68a" stroke="#d97706" stroke-width="2"/>`;
+  s+=`<rect x="40" y="128" width="26" height="12" fill="#fff" stroke="#b45309"/><path d="M110 140 L98 128 L122 128 Z" fill="#fff" stroke="#b45309"/><ellipse cx="170" cy="134" rx="14" ry="7" fill="#fff" stroke="#b45309"/>`;
+  const L=fit?[['sq',53],['tri',110],['cir',170]]:[['cir',53],['tri',110],['sq',170]];
+  s+=`<line x1="110" y1="30" x2="110" y2="70" stroke="${ink}" stroke-width="3"/><circle cx="110" cy="24" r="10" fill="#7c3aed"/>`;
+  L.forEach(([k,x])=>{s+=`<line x1="110" y1="70" x2="${x}" y2="${k==='tri'?88:78}" stroke="${ink}" stroke-width="2.6"/><line x1="${x}" y1="${k==='tri'?100:92}" x2="${x}" y2="124" stroke="#94a3b8" stroke-dasharray="4 4"/>`;
+    s+=k==='sq'?`<rect x="${x-13}" y="78" width="26" height="14" fill="#f59e0b"/>`:k==='tri'?`<path d="M${x} 86 L${x-14} 102 L${x+14} 102 Z" fill="#3b82f6"/>`:`<circle cx="${x}" cy="85" r="10" fill="#10b981"/>`;
+    const ok=fit||k==='tri';if(!ok)s+=txt(x,110,'✕','#e11d48',20)});
+  s+=txt(110,172,fit?'R enantiomer: بيدخل بالظبط':'S enantiomer: مش بيركب',fit?'#0f9f8f':'#e11d48',14);
+  return`<svg class="mol" viewBox="0 0 220 182">${s}</svg>`}
+/* cyclopropane cis/trans drawing: subs [upL,downL,upR,downR] */
+function cpropSVG(a,b,c,d,lab){const ink='#2a3052';let s=`<polygon points="60,70 160,70 110,100" fill="${ink}" opacity=".9"/><line x1="60" y1="70" x2="110" y2="58" stroke="${ink}" stroke-width="2.5"/><line x1="160" y1="70" x2="110" y2="58" stroke="${ink}" stroke-width="2.5"/>`;
+  s+=`<line x1="60" y1="70" x2="40" y2="34" stroke="${ink}" stroke-width="2.5"/><line x1="60" y1="70" x2="40" y2="108" stroke="${ink}" stroke-width="2.5"/><line x1="160" y1="70" x2="180" y2="34" stroke="${ink}" stroke-width="2.5"/><line x1="160" y1="70" x2="180" y2="108" stroke="${ink}" stroke-width="2.5"/>`;
+  const col=t=>t==='H'?'#64748b':'#b45309';s+=txt(34,20,a,col(a),20)+txt(34,122,b,col(b),20)+txt(186,20,c,col(c),20)+txt(186,122,d,col(d),20);if(lab)s+=txt(110,140,lab,'#6457c9',17);
+  return`<svg class="mol" viewBox="16 4 188 146">${s}</svg>`}
+const tapReveal=(host,items,render)=>{host.querySelectorAll('.tap').forEach(b=>b.onclick=()=>{const it=items[+b.dataset.i];SFX.flip();b.classList.add('on');b.querySelector('.rv').innerHTML=render(it)})};
+/* ---------- widgets ---------- */
+W.labRec=host=>{host.innerHTML=`<div class="pair">${receptorSVG(1)}${receptorSVG(0)}</div><div class="note">الدوا بيتعامل مع الـ receptor بطريقة <b>specific جدًا</b> زي القفل والمفتاح: الأشكال لازم تركب في بعض بالظبط عشان يدي pharmacological response. الـ R والـ S نفس الذرات، بس ترتيبهم في الفراغ مختلف، فواحد بس اللي بيركب.</div>`};
+W.labCons=host=>{const T=[['Chain','اختلاف في الهيكل الكربوني','pentane • isopentane • neopentane'],['Metamers','الهيكل فيه hetero-atom (N أو O أو S)','diethyl ether • methyl propyl ether'],['Positional','مكان المجموعة الوظيفية مختلف','1-propanol • 2-propanol • o-xylene و m-xylene'],['Functional','المجموعة الوظيفية نفسها مختلفة','Acetone • Propionaldehyde • Methyl vinyl ether'],['Tautomerism','Keto ⇌ Enol: <b>نوع خاص من الـ functional</b>','الـ H بيتنقل والـ C=O تبقى C=C–OH']];
+  host.innerHTML=`<div class="tbl t3"><div class="tr th"><span>النوع</span><span>الفرق</span><span>مثال السكشن</span></div>${T.map(r=>`<div class="tr"><span><b>${r[0]}</b></span><span>${r[1]}</span><span class="en">${r[2]}</span></div>`).join('')}</div>
+  <h4 class="lh">الـ Functional بالأرقام (C₃H₆O)</h4><div class="g3">${[['acetone','Acetone','b.p 56°C'],['propanal','Propionaldehyde','b.p 46–50°C'],['mve','Methyl vinyl ether','b.p 5–6°C']].map(([k,n,bp])=>`<div class="gx">${SK[k]()}<b class="en">${n}</b><small>${bp}</small></div>`).join('')}</div>
+  <div class="note">نفس الصيغة ونقط غليان مختلفة جدًا: ده معنى "may differ in physical and/or chemical properties".</div>
+  <h4 class="lh">Keto ⇌ Enol (Tautomerism)</h4><div class="ke"><div><b>Keto form</b><span class="en">CH₃–CO–CH₂–COOEt</span></div><i>⇌</i><div><b>Enol form</b><span class="en">CH₃–C(OH)=CH–COOEt</span></div></div>`};
+W.labPairs=host=>{const P=[[()=>SK.methylpropylether(),()=>labSkel([[0,0],[26,15],[52,0,'O'],[78,15],[104,0],[130,15]],[[0,1],[1,2],[2,3],[3,4],[4,5]]),'Not isomers','C₄H₁₀O و C₅H₁₂O: مش نفس الـ molecular formula أصلًا'],
+  [()=>SK.isopropanol(),()=>SK.npropanol(),'Positional','نفس الـ OH في مكان مختلف (Constitutional)'],[()=>SK.propanal(),()=>SK.acetone(),'Functional','Aldehyde و Ketone (Constitutional)'],[()=>ethaneNewman(0),()=>ethaneNewman(60),'Conformational','نفس الإيثان بس دوران حوالين C–C']];
+  host.innerHTML=P.map((p,i)=>`<button class="gx tap lp" data-i="${i}"><div class="pair">${p[0]()}<span class="vs">و</span>${p[1]()}</div><small class="rv">${i+1}. دوس واعرف النوع</small></button>`).join('');
+  tapReveal(host,P,p=>`<b class="${p[2]==='Not isomers'?'bad':'good'}">${p[2]}</b><br>${p[3]}`)};
+W.labStrain=host=>{host.innerHTML=`<div class="g3">${[[3,'Cyclopropane','60°','angle strain كبير'],[5,'Cyclopentane','108°','قريب من 109.5 ← Envelope'],[6,'Cyclohexane','109.5°','Chair ← مفيش strain']].map(([n,a,d,t])=>`<div class="gx"><svg class="mol" viewBox="-40 -40 80 80"><polygon points="${poly(n,30).map(p=>p.join(',')).join(' ')}" fill="none" stroke="#2a3052" stroke-width="3"/></svg><b class="en">${a}</b><b>${d}</b><small>${t}</small></div>`).join('')}</div>
+  <div class="tbl"><div class="tr th"><span>الـ strain</span><span>بيحصل إمتى؟</span></div><div class="tr"><span><b>Angle</b></span><span>زاوية الحلقة أقل أو أكتر من 109.5°</span></div><div class="tr"><span><b>Torsional</b></span><span>الروابط eclipsed ← electron repulsion</span></div><div class="tr"><span><b>Steric</b></span><span>مجموعات كبيرة (bulky) جنب بعض</span></div></div>
+  <div class="note">الـ ring flipping في الحلقات الـ aliphatic بيحصل عشان يقلل الـ <b>angle strain</b> والـ <b>steric strain</b>. Newman: الكربون <b>اللي قدام نقطة (dot)</b> واللي <b>ورا دايرة كبيرة (large circle)</b>.</div>`};
+W.labRing=host=>{host.innerHTML=`<div class="g3 cp">${[['CH₃','H','CH₃','H','cis-'],['CH₃','H','H','CH₃','trans-'],['H','H','CH₃','CH₃','No geometrical']].map(a=>`<div class="gx">${cpropSVG(...a)}</div>`).join('')}</div>
+  <div class="note">الحلقة زي الرابطة الثنائية: <b>restricted rotation</b>. 1,1-dimethylcyclopropane مفيهوش لأن كربونة عليها CH₃ و CH₃ (زي بعض)، والتانية عليها H و H.</div>
+  <div class="pair">${alkeneSVG('Cl','H','Cl','H')}<span class="vs"></span>${alkeneSVG('H','Cl','Cl','H')}</div>
+  <div class="cmp"><div><b>Cis</b><small>فيه <b>dipole</b> (الـ 2 Cl في ناحية واحدة)</small></div><div><b>Trans</b><small><b>مفيش dipole</b> (العزوم بتلغي بعض) • والـ trans <b>أثبت</b></small></div></div>`};
+W.labEZ=host=>{const E=[{l:['Cl','Br'],r:['F','I']},{l:['Br','Cl'],r:['F','I']},{l:['CH3','Br'],r:['Cl','H']},{l:['CH3','Br'],r:['H','Cl']}];
+  host.innerHTML=`<div class="g2">${E.map((e,i)=>`<button class="gx tap" data-i="${i}">${alkeneSVG(e.l[0],e.l[1],e.r[0],e.r[1])}<small class="rv">دوس: E ولا Z؟</small></button>`).join('')}</div><div class="note">رتّب <b>كل كربونة لوحدها</b>: الأعلى رقم ذري = 1. بعدها بص على الـ 1 والـ 1: نفس الناحية <b>Z</b>، عكس بعض <b>E</b>.</div>`;
+  tapReveal(host,E,e=>{const p=(a,b)=>cmpG(a,b)<0?[a,b]:[b,a],L=p(...e.l),R=p(...e.r),lTop=L[0]===e.l[0],rTop=R[0]===e.r[0],z=lTop===rTop;return`<b class="good">${z?'Z':'E'}</b><br><span class="en">${GR[L[0]].t}</span> (1) ${lTop?'فوق':'تحت'} • <span class="en">${GR[R[0]].t}</span> (1) ${rTop?'فوق':'تحت'}`})};
+W.labFis=host=>{const E=[[{top:'CH3',left:'COOH',right:'OH',bottom:'NH2'},'1 (OH) ← 2 (NH₂) ← 3 (COOH): <b>مع الساعة</b>. رقم 4 (CH₃) رأسي ← زي ما هي ← <b>R</b>'],[{top:'COOH',left:'CHO',right:'CH3',bottom:'NH2'},'1 (NH₂) ← 2 (COOH) ← 3 (CHO): <b>عكس الساعة = S</b> (ده اللي مكتوب على السلايد). بس رقم 4 (CH₃) <b>أفقي</b> ← اعكس ← الإجابة النهائية <b>R</b>']];
+  host.innerHTML=`<div class="note warn">⚠️ في سلايد السكشن (Fischer) مكتوب "vertical above / horizontal below" <b>بالغلط</b>. الرسمة اللي جنبه وقاعدة رقم 4 بيقولوا الصح: <b>الرأسي ورا الورقة (بعيد)</b> و<b>الأفقي قدامها (ناحيتك)</b>. عشان كده رقم 4 رأسي = calculate، وأفقي = reverse.</div>
+  <div class="g2">${E.map((e,i)=>`<button class="gx tap" data-i="${i}">${fischerSVG(e[0])}<small class="rv">دوس واعرف R ولا S</small></button>`).join('')}</div>
+  <h4 class="lh">Q1 السكشن: فيشر بمركزين</h4><button class="gx tap wide" data-i="2">${fischerMultiSVG('COOH','CH₂OH',[['H','OH'],['H','OH']],{star:[1,1]})}<small class="rv">دوس وشوف الحل</small></button>`;
+  const all=[...E,[null,'<b>C2</b>: OH (1) يمين • COOH (2) فوق • CH(OH)CH₂OH (3) تحت ← عكس الساعة = S، بس H (4) أفقي ← <b>R</b>.<br><b>C3</b>: OH (1) • CH(OH)COOH (2) فوق لأنه (O,C,H) أكبر من CH₂OH (O,H,H) • CH₂OH (3) ← نفس الكلام ← <b>R</b>.<br>الإجابة: <b>(2R,3R)</b>']];
+  tapReveal(host,all,e=>e[1])};
+W.labChiral=host=>{host.innerHTML=`<div class="g2">${LABT.map((m,i)=>`<button class="gx tap" data-i="${i}">${LABM[m[0]]({})}<b class="en">${m[1]}</b><small class="rv">كام chiral C؟ وactive ولا لأ؟</small></button>`).join('')}</div>`;
+  host.querySelectorAll('.tap').forEach(b=>b.onclick=()=>{const m=LABT[+b.dataset.i];SFX.flip();b.classList.add('on');b.querySelector('svg').outerHTML=LABM[m[0]]({show:1});b.querySelector('.rv').innerHTML=`<b class="en">${m[2]} chiral C</b> • <b class="${m[3]?'good':'bad'}">${m[3]?'Optically active':'Optically inactive'}</b><br>${m[4]}`})};
+W.labBut=host=>{const T=(a,b)=>({top:'CH3',left:a,right:b,bottom:'ET'});
+  const draw=(l,r,n)=>`<div class="gx">${labSkel([[0,0],[0,-40,'CH₃'],[-40,-8,l],[40,-8,r],[0,34],[0,68,'CH₃']],[[0,1,'h'],[0,2,'w'],[0,3,'w'],[0,4],[4,5]])}<b class="en">${n}</b></div>`;
+  host.innerHTML=`<div class="g2">${draw('HO','H','(R)-butan-2-ol')}${draw('H','OH','(S)-butan-2-ol')}</div>
+  <div class="note">الأولويات: OH (1) > CH₂CH₃ (2) > CH₃ (3) > H (4). الـ H على <b>wedge</b> (ناحيتك) فبتحسب وتعكس. وده تطبيق مباشر على تعريف الـ <b>Chiral carbon</b>: SP³ متوصل بـ 4 مجموعات مختلفة (ligands)، واسمه كمان <b>stereogenic center</b> أو <b>asymmetric carbon</b>.</div>
+  <div class="tbl t3"><div class="tr th"><span>المركب (Lab 3)</span><span>chiral C</span><span>2ⁿ</span></div>${[['DOPA (NH₂ و COOH)',1],['نفس الهيكل بس H و H',0],['الحلقة المشبعة بـ 2 OH + OH',4],['HOOC–C(OH)(Br)–C(H)(Cl)–COOH',2]].map(([a,n])=>`<div class="tr"><span>${a}</span><span>${n}</span><span><b>2${'⁰¹²³⁴'[n]} = ${Math.pow(2,n)}</b></span></div>`).join('')}</div>`};
+LESSONS.lab=[
+ {t:'Lab 1: ليه الاستيريو مهم للدوا؟',b:'الـ <b>Stereochemistry</b> هي الكيمياء اللي بتتعامل مع الـ <b>3D structures</b> للجزيئات. أهميتها: الدوا بيرتبط بالـ receptor بشكل specific جدًا، والشكلين لازم يركبوا في بعض بالظبط.',w:W.labRec},
+ {t:'Constitutional: الـ 5 أنواع في السكشن',b:'السكشن زوّد نوع خامس: <b>Tautomerism (Keto-Enol)</b>، وده <b>special type of functional isomer</b>. ولاحظ إن تعريف الـ Isomers إنهم <b>may differ</b> في الخواص الفيزيائية و/أو الكيميائية.',w:W.labCons},
+ {t:'Q2 السكشن: فخ "مش أيزومرز"',b:'قبل ما تحدد النوع، <b>عدّ الذرات الأول</b>. لو الصيغة الجزيئية مختلفة يبقى <b>Not isomer</b>. ده أول سؤال في Q2 بتاع Lab 1:',w:W.labPairs},
+ {t:'الـ Strain بأرقام السكشن',b:'3 أنواع strain بتخلي الـ conformer مش stable. احفظ الزوايا: <b>60° و 108° و 109.5°</b>.',w:W.labStrain},
+ {t:'Lab 2: الحلقات والـ dipole',b:'الأيزومرية الهندسية بتحصل في <b>alkenes و cyclic compounds</b>، وكل كربونة في الرابطة اللي الدوران حواليها مقيّد لازم يبقى عليها <b>مجموعتين مختلفتين</b> (واحدة ممكن تبقى H).',w:W.labRing},
+ {t:'E و Z: أمثلة السكشن',b:'<b>Cis/Trans</b> لما المجموعة الأعلى أولوية على الكربونتين <b>واحدة</b>. <b>Z/E</b> لما الـ 4 مجموعات <b>مختلفين</b>. الأولوية: <b>I > Br > Cl > F > O > N > C > H</b>، ولو أول ذرة زي بعض كمّل للي بعدها.',w:W.labEZ},
+ {t:'Fischer و R/S في السكشن',b:'خطوات السكشن: 1) رتّب الـ 4 مجموعات بالرقم الذري. 2) لف 1 ← 2 ← 3 <b>بغض النظر عن رقم 4</b>. 3) مع الساعة R وعكسها S. 4) <b>اتأكد إن رقم 4 تحت المستوى</b> (رأسي في فيشر أو dash)، ولو فوقه اعكس.',w:W.labFis},
+ {t:'Q3 و Q4: الكايرال والنشاط الضوئي',b:'شرطين للـ optical activity: <b>1) وجود chiral carbon</b> و<b>2) عدم وجود plane of symmetry</b>. دوس على كل مركب واتأكد من إجابتك (النجمة = chiral C):',w:W.labChiral},
+ {t:'Lab 3: butan-2-ol و 2ⁿ',b:'العدد الكلي للـ stereoisomers = <b>2ⁿ</b> (n = عدد الـ stereocenters). وأشهر مثال للـ R و S في السكشن هو butan-2-ol:',w:W.labBut}];
+/* ---------- questions ---------- */
+const LTERM=[['Compounds have the same molecular formula but differ in their physical and chemical properties in most cases.','Isomers',['Stereoisomers','Conformers','Tautomers']],
+ ['Isomers have the same molecular formula, but their atoms connected in a different order.','Constitutional isomers',['Stereoisomers','Conformational isomers','Enantiomers']],
+ ['Isomers result from rotations about single bond or ring flipping conformations.','Conformational isomers',['Geometrical isomers','Optical isomers','Metamers']],
+ ['The least stable and highly energetic conformation of ethane due to torsional strain.','Eclipsed conformer',['Staggered conformer','Gauche conformer','Chair conformer']],
+ ['The more stable and least energetic conformation of ethane with minimum torsional strain.','Staggered conformer',['Eclipsed conformer','Boat conformer','Envelope form']],
+ ['A stereoisomer with two or more chiral centers but no optical activity due to an internal plane of symmetry.','Meso-compound',['Racemic mixture','Enantiomer','Diastereomer']],
+ ['Type of isomerism in compounds having restricted rotation around a bond, e.g. alkenes and cyclic compounds.','Geometrical isomer',['Optical isomer','Conformational isomer','Tautomerism']],
+ ['The chemistry that deals with the 3D structures of molecules.','Stereochemistry',['Biochemistry','Analytical chemistry','Thermochemistry']],
+ ['SP³ carbon attached to four different groups (ligands).','Chiral carbon (stereogenic center)',['Achiral carbon','Meso carbon','sp² carbon']],
+ ['Organic molecules that can rotate the plane of polarized light (PPL).','Optically active',['Optically inactive','Racemic','Achiral']],
+ ['Keto-enol isomerism, a special type of functional isomerism.','Tautomerism',['Metamerism','Chain isomerism','Positional isomerism']],
+ ['Constitutional isomers that differ in a carbon skeleton containing a hetero-atom (N, O, S).','Metamers',['Chain isomers','Functional isomers','Positional isomers']]];
+GEN['lab-term']=()=>{const t=pick(LTERM);return mcq('lab-term',`<span class="tag">Lab</span> <span class="en">Give the scientific term:</span><br><span class="en">${t[0]}</span>`,[t[1],...t[2]],0,`المصطلح: <b class="en">${t[1]}</b>.`,null,{html:true})};
+GEN['lab-pair']=()=>{const P=[[SK.methylpropylether(),labSkel([[0,0],[26,15],[52,0,'O'],[78,15],[104,0],[130,15]],[[0,1],[1,2],[2,3],[3,4],[4,5]]),'Not isomers','الصيغة مختلفة: C₄H₁₀O و C₅H₁₂O.'],
+  [SK.isopropanol(),SK.npropanol(),'Positional','نفس المجموعة (OH) في مكان مختلف.'],[SK.propanal(),SK.acetone(),'Functional','Aldehyde و Ketone.'],[ethaneNewman(0),ethaneNewman(60),'Conformational','دوران حوالين C–C في الإيثان.'],
+  [SK.diethylether(),SK.methylpropylether(),'Metamers','الـ O في مكان مختلف في الهيكل.'],[SK.npentane(),SK.neopentane(),'Chain','C و H بس، والهيكل مختلف.']];
+  const p=pick(P),o=['Not isomers','Positional','Functional','Conformational','Metamers','Chain'],opts=[p[2],...shuffle(o.filter(x=>x!==p[2])).slice(0,3)];
+  return mcq('lab-pair','<span class="tag">Lab</span> <span class="en">Determine the type of isomerism (if present):</span>',opts,0,`<b>${p[2]}</b>: ${p[3]}`,pair(p[0],p[1]),{html:true})};
+GEN['lab-chiral']=()=>{const m=pick(LABT),ask=Math.random()<.5;
+  if(ask)return mcq('lab-chiral',`<span class="tag">Lab</span> كام chiral center في <span class="en">${m[1]}</span>؟`,['0','1','2','3'],m[2],m[4],LABM[m[0]]({}),{html:true,keep:true});
+  return mcq('lab-chiral',`<span class="tag">Lab</span> المركب ده optically active ولا inactive؟`,['Optically active','Optically inactive'],m[3]?0:1,m[4],LABM[m[0]]({}),{html:true,keep:true})};
+const LFACT=[['Compounds with the same atoms bonded to each other but different arrangement in space have…','Stereoisomerism',['Position isomerism','Functional group isomerism','Chain isomerism']],
+ ['Structure of eclipsed ethane suffers from … strain.','Torsional',['Angle','Steric','No strain']],
+ ['The most stable conformer of ethane is…','Staggered',['Eclipsed','Gauche','Boat']],
+ ['Tautomerism (keto-enol) is a special type of…','Functional isomerism',['Chain isomerism','Geometrical isomerism','Optical isomerism']],
+ ['Acetone, propionaldehyde and methyl vinyl ether are…','Functional isomers (C₃H₆O)',['Chain isomers','Metamers','Not isomers']],
+ ['أعلى نقطة غليان بين الـ functional isomers دول:','Acetone (56°C)',['Propionaldehyde (46–50°C)','Methyl vinyl ether (5–6°C)','كلهم زي بعض']],
+ ['في الـ Newman projection، الكربون اللي قدام بيترسم…','نقطة (dot)',['دايرة كبيرة','خط متقطع','مثلث']],
+ ['زاوية الـ cyclopropane والـ cyclopentane والـ cyclohexane (chair) على الترتيب:','60° و 108° و 109.5°',['90° و 108° و 120°','60° و 90° و 109.5°','109.5° و 108° و 60°']],
+ ['الـ Angle strain بيحصل لما…','زاوية الحلقة أقل أو أكتر من 109.5°',['الروابط eclipsed','مجموعات كبيرة جنب بعض','الجزيء فيه رابطة ثنائية']],
+ ['الـ Steric strain بيحصل لما…','مجموعات كبيرة (bulky) جنب بعض',['الروابط eclipsed','الزاوية أقل من 109.5°','الحلقة على شكل chair']],
+ ['الحلقات الـ aliphatic بتعمل ring flipping عشان تقلل…','Angle strain و steric strain',['Torsional strain بس','عدد الـ chiral centers','الـ dipole']],
+ ['شكل الـ cyclopentane الأثبت اسمه…','Bent أو Envelope form',['Chair','Boat','Planar']],
+ ['أنهي أثبت في الـ cyclohexane؟','Chair',['Boat','Planar','Envelope']],
+ ['أنهي فيه dipole؟','cis-1,2-dichloroethene',['trans-1,2-dichloroethene','الاتنين','ولا واحد']],
+ ['1,1-dimethylcyclopropane…','مفيهوش geometrical isomers',['ليه cis و trans','ليه E و Z بس','optically active']],
+ ['بنستخدم Cis/Trans لما…','المجموعة الأعلى أولوية على الكربونتين واحدة (identical)',['الـ 4 مجموعات مختلفين','فيه chiral carbon','فيه plane of symmetry']],
+ ['بنستخدم Z/E لما…','الـ 4 مجموعات على الكربونتين مختلفين',['المجموعتين الأعلى أولوية زي بعض','الجزيء حلقي بس','فيه رابطة أحادية بس']],
+ ['حسب السكشن، في الـ Fischer projection رقم 4 على الأفقي معناها…','احسب واعكس (calculate & reverse)',['احسب بس','الجزيء achiral','الجزيء meso']],
+ ['في الـ wedge/dash، رقم 4 على dash معناها…','احسب بس (just calculate)',['احسب واعكس','لازم تلف الجزيء 90°','الجزيء optically inactive']],
+ ['Requirements for optical activity:','Chiral carbon + absence of plane of symmetry',['Chiral carbon بس','Plane of symmetry + chiral carbon','رابطة ثنائية + chiral carbon']],
+ ['Acetaldehyde (CH₃CHO) optically…','Inactive: الكربون عليه 3 ذرات بس',['Active: فيه 4 مجموعات مختلفة','Active: فيه C=O','Inactive: لأنه meso']],
+ ['CH₃–CHBr–H (2 hydrogens على الكربون)…','Achiral • optically inactive',['Chiral • optically active','Meso','Racemic']],
+ ['مركب فيه 4 chiral centers، أقصى عدد stereoisomers:','16',['8','4','32']],
+ ['مركب مفيهوش chiral centers، عدد الـ stereoisomers (2⁰):','1',['0','2','4']],
+ ['HOOC–C*(OH)(Br)–C*(H)(Cl)–COOH عدد الـ stereoisomers:','4',['2','3','8']],
+ ['الـ OH على wedge و H على wedge و CH₃ على dash في butan-2-ol: لو الـ HO على الشمال يبقى…','(R)-butan-2-ol',['(S)-butan-2-ol','meso','achiral']]];
+GEN['lab-fact']=()=>{const f=pick(LFACT);return mcq('lab-fact',`<span class="tag">Lab</span> ${f[0]}`,[f[1],...f[2]],0,`الإجابة: <b>${f[1]}</b>.`,null,{html:true})};
+GEN['lab-ez']=()=>{const E=[[['Cl','Br'],['F','I']],[['Br','Cl'],['F','I']],[['CH3','Br'],['Cl','H']],[['CH3','Br'],['H','Cl']],[['I','Cl'],['Br','F']],[['OH','CH3'],['Cl','H']]];const e=pick(E);
+  const p=(a,b)=>cmpG(a,b)<0?[a,b]:[b,a],L=p(...e[0]),R=p(...e[1]),z=(L[0]===e[0][0])===(R[0]===e[1][0]);
+  return mcq('lab-ez','<span class="tag">Lab</span> حدّد الـ configuration:',['Z','E'],z?0:1,`الأعلى على الشمال <b class="en">${GR[L[0]].t}</b> والأعلى على اليمين <b class="en">${GR[R[0]].t}</b> ${z?'في نفس الناحية ← Z':'عكس بعض ← E'}.`,alkeneSVG(e[0][0],e[0][1],e[1][0],e[1][1]),{html:true,keep:true})};
+Object.assign(TOPIC,{'lab-term':'مصطلحات السكشن','lab-pair':'نوع الأيزومرز (السكشن)','lab-chiral':'Q3/Q4 السكشن','lab-fact':'معلومات السكشن','lab-ez':'E/Z من السكشن'});
+WTOP.lab=['lab-term','lab-term','lab-pair','lab-chiral','lab-chiral','lab-fact','lab-fact','lab-fact','lab-ez'];
+WORLDS.push({id:'lab',lec:'Labs',t:'السكاشن العملي',s:'Lab 1 • Lab 2 • Lab 3',col:'#0ea5e9'});
+WICON.lab='<path d="M8 2h8v2h-1v6.2l5.4 9.3A2 2 0 0 1 18.7 22H5.3a2 2 0 0 1-1.7-2.5L9 10.2V4H8zm3 2v6.7L8.4 15h7.2L13 10.7V4z"/>';
+GUIDE.lab='c';
+WNAME.lab=['السكاشن العملي (Labs)','Lab 1 • Lab 2 • Lab 3 • أسئلة السكشن'];
+LECS.push(['Sections • السكشن','شرح السكاشن العملي وأسئلتها',['lab']]);
+KX.lab=[['Stereochemistry = 3D structures • الدوا والـ receptor زي القفل والمفتاح.','Term: the chemistry deals with 3D structures = Stereochemistry.'],
+ ['Chain • Metamers • Positional • Functional • Tautomerism (keto-enol).','Tautomerism = special type of functional isomer.'],
+ ['عدّ الذرات الأول: صيغة مختلفة ← Not isomers.','Q2 Lab 1 رقم 1 إجابته Not isomer.'],
+ ['Angle (60° • 108° • 109.5°) • Torsional (eclipsed) • Steric (bulky).','Q3 Lab 1: eclipsed ethane ← Torsional strain.'],
+ ['Cis = dipole • Trans = no dipole وأثبت • 1,1-disubstituted ← مفيش.','Ring و alkene الاتنين restricted rotation.'],
+ ['Cis/Trans لو الأعلى أولوية واحدة • Z/E لو الـ 4 مختلفين.','I > Br > Cl > F > O > N > C > H.'],
+ ['رأسي = ورا (just calculate) • أفقي = قدام (calculate & reverse).','سلايد السكشن مكتوب بالعكس بالغلط: اعتمد على القاعدة.'],
+ ['Chiral C + مفيش plane of symmetry ← active • cis-ring بمركزين ← meso.','Q3/Q4 Lab 2: حط * على الـ chiral C وقول active ولا لأ.'],
+ ['2ⁿ: 1 ← 2 • 0 ← 1 • 4 ← 16 • 2 ← 4.','(R)/(S)-butan-2-ol مثال ثابت.']];
+WRITE.push(
+ ['Define tautomerism and give an example.','A special type of <k>functional isomerism</k> in which the compound exists in equilibrium between two forms by <k>migration of a hydrogen atom</k>, e.g. <k>keto ⇌ enol</k> forms of ethyl acetoacetate (CH₃COCH₂COOEt ⇌ CH₃C(OH)=CHCOOEt).','من Lab 1: Keto-Enol.'],
+ ['What are the types of strain leading to unstable conformers? Give an example of each.','1) <k>Angle strain</k>: in cyclic structures when the angle is less or more than 109.5° (cyclopropane 60°).<br>2) <k>Torsional strain</k>: when bonds are eclipsed due to electron repulsion (eclipsed ethane).<br>3) <k>Steric strain</k>: when bulky groups are near each other (gauche butane).','3 أنواع + مثال لكل واحد.'],
+ ['Why is cis-1,2-dichloroethene polar while the trans isomer is not?','In the <k>cis</k> isomer both Cl atoms are on the same side, so the bond dipoles add up and the molecule <k>has a dipole</k>. In the <k>trans</k> isomer the two C–Cl dipoles are opposite and <k>cancel each other</k> (no dipole). The trans isomer is also <k>more stable</k>.','Lab 2: Cis (has dipole) • Trans (no dipole).'],
+ ['Why are drugs stereospecific? (Importance of stereochemistry)','Drugs interact with biomolecules (e.g. <k>receptors</k>) in a very <k>specific way</k> to give a pharmacological response; their <k>3D shapes must fit exactly</k> into one another, so usually only one enantiomer (e.g. R) fits the binding site.','Lab 1: R fits • S doesn\'t.'],
+ ['Mention the requirements for optical activity.','1) Presence of a <k>chiral carbon</k> (sp³ carbon attached to 4 different groups = stereogenic center).<br>2) <k>Absence of plane of symmetry</k>.','الاتنين لازم يتحققوا مع بعض.']);
+SUMMARY.push(['من السكاشن (Lab 1–3)',`<ul class="sm-l"><li><b>Tautomerism</b> (Keto ⇌ Enol) = نوع خاص من الـ functional.</li><li>Functional C₃H₆O: Acetone 56° • Propionaldehyde 46–50° • Methyl vinyl ether 5–6°.</li><li>صيغة مختلفة ← <b>Not isomers</b> (فخ Q2 Lab 1).</li><li>Newman: قدام = نقطة • ورا = دايرة كبيرة.</li><li>Angle strain: 60° • 108° • 109.5°. الـ flipping بيقلل angle و steric strain.</li><li>Cis = dipole • Trans = no dipole وأثبت • 1,1-dimethylcyclopropane مفيهوش.</li><li>سلايد فيشر في السكشن مكتوب بالعكس: الصح <b>رأسي ورا • أفقي قدام</b>.</li><li>Q1 Lab 2: فيشر COOH / H–OH / H–OH / CH₂OH = <b>(2R,3R)</b>.</li><li>cis-1,3-dimethylcyclohexane و cis-1,2-dimethylcyclopentane: 2 chiral C بس <b>inactive</b> (meso).</li><li>2-butanone: مفيش chiral C • 2-phenylpentane: 1 • 3,4-dimethylhexane و 2-bromo-4-iodohex-5-ene: 2 و active.</li></ul>`]);
+
 /* ===== app ===== */
 const app=$('#app');
 const ICO={back:'<path d="M9 5l7 7-7 7-1.6-1.6L12.8 12 7.4 6.6z"/>',x:'<path d="M6.4 5L12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4z"/>',
@@ -1051,7 +1227,7 @@ function vHome(){const L=lvl(),next=WORLDS.find(w=>starsOf(w.id)<3)||WORLDS[0],i
    <div class="bubble" id="tip"><b>${CAST.c.n}:</b> ${CAST.c.line}</div>
    <div class="lvcard"><div><small>المستوى</small><b>${L.name}</b></div><div class="xpbar"><i style="width:${(L.p*100).toFixed(0)}%"></i></div><div class="lvst">${ic('star','on')}<b>${totalStars()}</b><small>/${WORLDS.length*3}</small></div></div>
    <button class="cta" id="cont">${ic('play')}<span><b>${starsOf(next.id)||ST.d.seen[next.id]?'كمّل':'ابدأ'}: ${WNAME[next.id][0]}</b><small>${next.lec} • ${WNAME[next.id][1]}</small></span></button>
-   <button class="cta alt" data-go="#map">${ic('map')}<span><b>شرح المحاضرات</b><small>${LECS.length} محاضرات • ${WORLDS.length} أجزاء شرح تفاعلي</small></span></button>
+   <button class="cta alt" data-go="#map">${ic('map')}<span><b>شرح المحاضرات</b><small>4 محاضرات + السكاشن • ${WORLDS.length} أجزاء شرح تفاعلي</small></span></button>
    <div class="hgrid"><button class="hb" data-go="#bank">${ic('book')}<b>شيت الأسئلة</b><small>36 سؤال بالإجابات${ST.d.bankBest!=null?` • ${ST.d.bankBest}%`:''}</small></button>
     <button class="hb hot" data-go="#mock">${ic('target')}<b>امتحان تجريبي</b><small>25 سؤال • 25 دقيقة${ST.d.mockBest!=null?` • ${ST.d.mockBest}%`:''}</small></button>
     <button class="hb" data-go="#write">${ic('book')}<b>اكتب الإجابة</b><small>${WRITE.length} سؤال مقالي نموذجي</small></button>
