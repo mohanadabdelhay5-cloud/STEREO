@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0c1030">
+<title>مغامرة الستيريو</title>
+<meta name="claude:search" content="لعبة تعليمية تفاعلية لمحاضرات الستيريو كيميستري في الكيمياء العضوية الصيدلية: أيزومرز، Fischer و Newman و wedge، كونفورميشن البيوتان والسيكلوهكسان، cis/trans و E/Z، كيرالية ونشاط ضوئي، R و S، إنانشيومرز ودياستيريومرز وميزو و D/L، و SN1 و SN2. فيها جزيئات ثلاثية الأبعاد بتلفها بصباعك، وشرح بالعامية، وتحديات بنجوم وقلوب وكومبو وامتحان نهائي.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri+Quran&family=Cairo:wght@500;700;800;900&family=Lalezar&display=swap">
+<style>
+:root{--bg:#0c1030;--bg2:#1a1450;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.09);--line:rgba(255,255,255,.12);--ink:#f3f4ff;--mute:#a9b0d6;--mint:#3ef0c4;--coral:#ff5c7a;--gold:#ffc94a;--vio:#8b6cff;--c:#3ef0c4;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{background:var(--bg)}
+body{margin:0;min-height:100vh;min-height:100dvh;color:var(--ink);font:16px/1.6 Cairo,system-ui,sans-serif;background:radial-gradient(120% 70% at 85% -10%,#3a1d6e 0%,transparent 55%),radial-gradient(90% 60% at -10% 110%,#0f4b5c 0%,transparent 55%),linear-gradient(180deg,var(--bg),#100c34);background-attachment:fixed;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0}
+button:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+button:disabled{cursor:default}
+svg.ic{width:22px;height:22px;fill:currentColor;flex:none}
+.en{direction:ltr;display:inline-block;text-align:left;unicode-bidi:isolate}
+b{font-weight:800}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.scr{max-width:560px;margin:0 auto;padding:calc(env(safe-area-inset-top) + 12px) 16px calc(env(safe-area-inset-bottom) + 24px);min-height:100vh;min-height:100dvh;animation:scrIn .35s ease}
+@keyframes scrIn{from{opacity:0;transform:translateY(10px)}}
+.shake{animation:shk .4s}
+@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+/* verse */
+.verse{text-align:center;margin:2px 0 10px}
+.salli{font:700 14px Cairo;color:var(--mute);letter-spacing:.2px}
+.ayah{font:30px/1.5 "Amiri Quran",Amiri,serif;color:var(--gold);text-shadow:0 0 24px rgba(255,201,74,.25)}
+.sura{font-size:12px;color:var(--mute);margin-top:-4px}
+/* home */
+.hero{display:flex;align-items:flex-start;gap:10px}
+.brand{flex:1}
+.brand h1{margin:0;font:clamp(38px,11vw,54px)/1.05 Lalezar,Cairo,sans-serif;background:linear-gradient(90deg,#fff,#b9f7e7 45%,#c8b8ff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.brand p{margin:6px 0 0;color:var(--mute);font-size:13px;direction:ltr;text-align:right}
+.sndb,.ib{width:44px;height:44px;border-radius:14px;background:var(--card);border:1px solid var(--line);display:grid;place-items:center}
+.carbo{display:flex;align-items:center;gap:10px;margin:14px 0}
+.masc{width:92px;height:92px;flex:none;animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px) rotate(-3deg)}}
+.bubble{position:relative;background:#fff;color:#191d4d;font-weight:800;font-size:14.5px;padding:10px 14px;border-radius:18px 18px 18px 4px;box-shadow:0 10px 26px rgba(0,0,0,.25);transition:opacity .3s}
+.bubble.fade{opacity:0}
+.lvcard{display:flex;align-items:center;gap:12px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:12px 14px}
+.lvcard small{display:block;color:var(--mute);font-size:12px;line-height:1.2}
+.lvcard b{font:20px Lalezar,Cairo}
+.xpbar{flex:1;height:10px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.xpbar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--mint),var(--vio))}
+.lvst{display:flex;align-items:center;gap:4px}
+.lvst .ic{color:var(--gold)}
+.cta{width:100%;display:flex;align-items:center;gap:14px;text-align:right;margin-top:14px;padding:16px 18px;border-radius:24px;background:linear-gradient(135deg,var(--c),#7cc4ff);color:#0c1030;box-shadow:0 12px 30px rgba(62,240,196,.25);transition:transform .12s}
+.cta .ic{width:34px;height:34px;padding:7px;border-radius:12px;background:rgba(12,16,48,.15)}
+.cta b{display:block;font-size:18px;line-height:1.3}
+.cta small{display:block;font-size:13px;opacity:.8;font-weight:700}
+.cta:active,.hb:active,.wt:active,.op:active,.nb:active{transform:scale(.97)}
+.cta.alt{background:linear-gradient(135deg,#ff7b9c,var(--vio));color:#fff;box-shadow:0 12px 30px rgba(139,108,255,.3)}
+.cta.alt .ic{background:rgba(255,255,255,.18)}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.hb{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:right;padding:14px;border-radius:20px;background:var(--card);border:1px solid var(--line);min-height:96px;transition:transform .12s}
+.hb .ic{color:var(--mint);margin-bottom:4px}
+.hb small{color:var(--mute);font-size:12.5px}
+.hb.boss{background:linear-gradient(160deg,rgba(255,92,122,.22),rgba(139,108,255,.18));border-color:rgba(255,92,122,.4)}
+.hb.boss .ic{color:var(--coral)}
+.foot{text-align:center;color:var(--mute);font-size:12px;margin-top:18px}
+/* topbar & map */
+.top{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.top h2{flex:1;margin:0;font:24px/1.2 Lalezar,Cairo;text-align:center}
+.top .sp{width:44px}
+.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wt{position:relative;display:flex;flex-direction:column;align-items:flex-start;text-align:right;gap:2px;padding:14px 12px 12px;border-radius:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 22%,transparent),var(--card));border:1px solid color-mix(in srgb,var(--c) 45%,transparent);min-height:150px;transition:transform .12s}
+.wt .wn{position:absolute;top:10px;left:12px;font:22px Lalezar;color:var(--c);opacity:.8}
+.wt .wi{width:42px;height:42px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 25%,transparent);color:var(--c);margin-bottom:6px}
+.wt b{font-size:15.5px;line-height:1.35}
+.wt small{color:var(--mute);font-size:11.5px;line-height:1.4;direction:ltr;text-align:right;width:100%}
+.stars{display:inline-flex;gap:2px;margin-top:6px}
+.stars .ic{width:18px;height:18px;color:rgba(255,255,255,.18)}
+.stars .ic.on{color:var(--gold)}
+.world .whero{text-align:center;padding:10px 0 6px}
+.wbig{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:28px;background:color-mix(in srgb,var(--c) 22%,transparent);color:var(--c);border:1px solid color-mix(in srgb,var(--c) 50%,transparent)}
+.wbig .ic{width:44px;height:44px}
+.whero h1{margin:10px 0 0;font:34px/1.2 Lalezar,Cairo}
+.whero p{margin:2px 0;color:var(--mute);direction:ltr}
+/* learn */
+.dots{display:flex;gap:6px;justify-content:center;margin:-4px 0 12px}
+.dots i{width:8px;height:8px;border-radius:9px;background:rgba(255,255,255,.18);transition:all .3s}
+.dots i.on{width:26px;background:var(--c)}.dots i.done{background:color-mix(in srgb,var(--c) 60%,transparent)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:16px;animation:cardIn .35s cubic-bezier(.2,1.2,.4,1)}
+@keyframes cardIn{from{opacity:0;transform:translateX(-24px) scale(.98)}}
+.card h3{margin:0 0 6px;font:24px/1.3 Lalezar,Cairo;display:flex;align-items:center;gap:10px}
+.card h3 span{display:grid;place-items:center;width:32px;height:32px;border-radius:11px;background:var(--c);color:#0c1030;font:18px Lalezar;flex:none}
+.card p{margin:0 0 12px;color:#dfe2ff;font-size:15.5px}
+.card p b{color:#fff}
+.lnav{display:flex;gap:10px;margin-top:14px;position:sticky;bottom:calc(env(safe-area-inset-bottom) + 10px)}
+.nb{flex:1;width:100%;min-height:54px;border-radius:18px;background:linear-gradient(135deg,var(--mint),#7cc4ff);color:#0c1030;font-weight:900;font-size:17px;box-shadow:0 10px 24px rgba(62,240,196,.25);transition:transform .12s;padding:0 16px}
+.nb.alt{background:linear-gradient(135deg,#ff7b9c,var(--vio));color:#fff;box-shadow:none;margin-top:10px}
+.nb.ghost{background:var(--card2);color:var(--ink);box-shadow:none;border:1px solid var(--line)}
+.nb.sm{min-height:44px;font-size:14px;margin-top:10px}
+.nb:disabled{opacity:.35}
+/* widgets */
+svg.mol{width:100%;height:auto;max-height:190px;display:block}
+.pair{display:flex;align-items:center;gap:6px;justify-content:center;flex-wrap:wrap}
+.pair svg.mol{width:44%;max-width:220px}
+.pair .vs{font:16px Lalezar;color:var(--mute)}
+.wbtns{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:10px}
+.wb{min-height:44px;padding:6px 14px;border-radius:14px;background:var(--card2);border:1px solid var(--line);font-weight:800;font-size:14px}
+.wb.on{background:var(--c);color:#0c1030;border-color:transparent}
+.v3box{position:relative;height:270px;border-radius:20px;background:radial-gradient(circle at 50% 40%,rgba(124,196,255,.12),rgba(0,0,0,.15));border:1px solid var(--line);overflow:hidden}
+.v3box.sm{height:200px}.v3box.wide{height:250px}.v3box.q{height:250px;margin-bottom:10px}
+.v3{position:absolute;inset:0}
+.c3d{width:100%!important;height:100%!important;display:block;cursor:grab}
+.v3hint{position:absolute;bottom:8px;left:0;right:0;text-align:center;font-size:12px;color:var(--mute);pointer-events:none}
+.v3cap{margin-top:10px;text-align:center;font-size:14.5px;min-height:24px}
+.no3d{display:grid;place-items:center;height:100%;color:var(--mute);font-size:14px;padding:16px;text-align:center}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:8px;align-items:center}
+.d2{background:rgba(0,0,0,.18);border-radius:18px;border:1px solid var(--line);padding:6px}
+.d2.big svg.mol{max-height:230px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:center;margin-top:10px;font-size:13px;color:#dfe2ff}
+.legend span{display:flex;align-items:center;gap:6px}
+.legend i{display:inline-block;width:28px;height:8px}
+.legend .ln{border-top:3px solid #e8eaff;height:0}
+.legend .wd{background:#e8eaff;clip-path:polygon(0 50%,100% 0,100% 100%)}
+.legend .ds{background:repeating-linear-gradient(90deg,#e8eaff 0 2px,transparent 2px 5px)}
+.legend .dot{width:12px;height:12px;border-radius:50%}.legend .dot.b{background:#7cc4ff}.legend .dot.p{border:3px solid #ff8fa3}
+.good{color:var(--mint)}.bad{color:var(--coral)}.mid{color:var(--gold)}
+.tree{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tl2{display:grid;grid-template-columns:1fr 1.6fr;gap:8px;width:100%}
+.tl2>div{display:flex;flex-direction:column;align-items:center;gap:8px}
+.tl3{display:flex;flex-direction:column;gap:8px;width:100%}
+.tl3>div{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+.tl4{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.tn{width:100%;min-height:44px;border-radius:14px;padding:6px 8px;font-weight:800;font-size:14px;background:var(--card2);border:1px solid var(--line);direction:ltr}
+.tn.r{width:60%;background:linear-gradient(135deg,var(--mint),#7cc4ff);color:#0c1030}
+.tn.s{border-color:rgba(255,201,74,.5)}.tn.x{border-color:rgba(255,92,122,.5);font-size:13px}
+.tn.on{outline:3px solid var(--gold)}
+.tinfo{width:100%;margin-top:4px;padding:12px;border-radius:16px;background:rgba(0,0,0,.2);font-size:14.5px;min-height:70px}
+.g4,.g2,.g3{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.g4.f4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.gx{display:flex;flex-direction:column;align-items:center;gap:2px;padding:10px 8px;border-radius:18px;background:rgba(0,0,0,.18);border:1px solid var(--line);text-align:center}
+.gx b{font-size:15px}.gx small{color:var(--mute);font-size:12.5px;line-height:1.45}
+.gx.tap{transition:transform .12s}.gx.tap.on{border-color:var(--gold);background:rgba(255,201,74,.1)}
+.gx .rv{min-height:38px;color:var(--ink)}
+.mini{display:flex;flex-direction:column;gap:4px;width:100%}
+.mini svg.mol{max-height:56px}
+.cmp{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.cmp>div{padding:12px;border-radius:16px;background:rgba(0,0,0,.2);border:1px solid var(--line)}
+.cmp b{display:block;font-size:15px}.cmp small{color:var(--mute);font-size:13px}
+.cmp ul{margin:6px 0 0;padding-inline-start:18px;font-size:13.5px;color:#dfe2ff}
+.bio{display:grid;gap:8px}
+.bio>div{display:flex;flex-direction:column;padding:12px 14px;border-radius:16px;background:rgba(0,0,0,.2);border-inline-start:4px solid var(--mint)}
+.bio .warn{border-color:var(--coral)}.bio span{font-size:14px;color:#dfe2ff}
+.flow{display:flex;flex-direction:column;gap:8px}
+.fq{display:flex;gap:10px;align-items:flex-start;padding:10px 12px;border-radius:16px;background:rgba(0,0,0,.2);opacity:.75}
+.fq.cur{opacity:1;border:1px solid var(--c);animation:cardIn .3s}
+.fq>span{display:grid;place-items:center;width:26px;height:26px;border-radius:9px;background:var(--c);color:#0c1030;font-weight:900;flex:none}
+.fq em{display:block;font-style:normal;color:var(--mint);font-size:14px}
+.ok{margin-top:10px;text-align:center;color:var(--mint);font-weight:800}
+.slw input[type=range]{width:100%;height:44px;accent-color:var(--gold);margin-top:6px}
+.gr{margin-top:6px}
+.cst{text-align:center;font-size:14.5px;min-height:48px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.chip{min-height:44px;min-width:56px;padding:6px 14px;border-radius:14px;background:rgba(0,0,0,.25);border:2px solid color-mix(in srgb,var(--c) 70%,transparent);color:var(--c);font-weight:900;font-size:16px;direction:ltr;transition:transform .12s}
+.chip.on{background:var(--c);color:#0c1030}.chip:disabled{opacity:.25}
+.chips.big .chip{min-height:54px;min-width:84px;font-size:18px}
+.duel{display:flex;align-items:center;justify-content:center;gap:18px;font:28px Lalezar,Cairo;padding:18px;border-radius:20px;background:rgba(0,0,0,.2);direction:ltr}
+.duel b{color:var(--mute);font-size:20px}
+.polar{background:rgba(0,0,0,.2);border-radius:18px;padding:8px;border:1px solid var(--line)}
+.polar .wave{animation:wv 1.2s linear infinite}
+@keyframes wv{from{transform:translateX(0)}to{transform:translateX(16px)}}
+.tbl{border-radius:16px;overflow:hidden;border:1px solid var(--line);font-size:13.5px}
+.tr{display:grid;grid-template-columns:1.6fr .7fr .5fr;gap:6px;padding:9px 10px;background:rgba(0,0,0,.16)}
+.tr:nth-child(odd){background:rgba(255,255,255,.04)}
+.tr.th{background:color-mix(in srgb,var(--c) 30%,transparent);font-weight:900}
+.tbl.t3 .tr{grid-template-columns:1fr 1fr 1fr}
+.tr span{direction:ltr;text-align:right}
+.note{margin-top:10px;padding:10px 12px;border-radius:14px;background:rgba(255,201,74,.1);border:1px solid rgba(255,201,74,.35);font-size:13.5px}
+.sn{background:rgba(0,0,0,.2);border-radius:18px;padding:8px;border:1px solid var(--line)}
+.sn2 .nu{transform:translateX(0)}
+.sn2.run .nu{animation:nuIn 2.6s ease forwards}.sn2.run .umb{transform-origin:160px 75px;animation:umb 2.6s ease forwards}.sn2.run .lg{animation:lgOut 2.6s ease forwards}
+@keyframes nuIn{40%{transform:translateX(70px)}100%{transform:translateX(82px)}}
+@keyframes umb{0%,35%{transform:scaleX(1)}60%{transform:scaleX(0)}100%{transform:scaleX(-1)}}
+@keyframes lgOut{0%,45%{transform:translateX(0);opacity:1}100%{transform:translateX(60px);opacity:.3}}
+.sn1 .lg1{animation:lgOut 2.4s ease infinite}.sn1 .nl{animation:nl 2.4s ease infinite}.sn1 .nr{animation:nr 2.4s ease infinite}
+@keyframes nl{0%,30%{transform:translateX(0)}70%,100%{transform:translateX(55px)}}
+@keyframes nr{0%,30%{transform:translate(0,0)}70%,100%{transform:translate(-75px,-20px)}}
+/* play */
+.qtop{display:flex;align-items:center;gap:10px}
+.prog{flex:1;height:12px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--mint),var(--vio));border-radius:9px;transition:width .4s}
+.hearts{display:flex;gap:2px}.hearts .ic{width:22px;height:22px;color:rgba(255,255,255,.15)}.hearts .ic.on{color:var(--coral);animation:hb 1.4s ease-in-out infinite}
+@keyframes hb{50%{transform:scale(1.12)}}
+.combo{position:fixed;top:calc(env(safe-area-inset-top) + 66px);left:50%;transform:translateX(-50%);background:linear-gradient(135deg,var(--gold),#ff9f43);color:#3a1d00;font-weight:900;padding:4px 14px;border-radius:99px;font-size:14px;animation:pop .4s cubic-bezier(.2,1.6,.4,1);z-index:3}
+@keyframes pop{from{transform:translateX(-50%) scale(.4)}}
+.qn{margin:12px 0 2px;color:var(--mute);font-size:13px}
+.qp{margin:0 0 12px;font-size:19px;line-height:1.5}
+.qvis{background:rgba(0,0,0,.18);border:1px solid var(--line);border-radius:20px;padding:8px;margin-bottom:12px}
+.qvis svg.mol{max-height:200px}
+.opts{display:grid;gap:10px}
+.opts.two{grid-template-columns:1fr 1fr}
+.opts.pics{grid-template-columns:1fr 1fr}
+.op{min-height:58px;padding:10px 14px;border-radius:18px;background:var(--card2);border:2px solid var(--line);font-weight:800;font-size:16px;text-align:center;transition:transform .12s,background .2s,border-color .2s}
+.opts.pics .op{padding:4px}
+.op.right{background:rgba(62,240,196,.18);border-color:var(--mint);animation:pop2 .4s}
+.op.wrong{background:rgba(255,92,122,.16);border-color:var(--coral)}
+@keyframes pop2{50%{transform:scale(1.05)}}
+.hint{display:flex;align-items:center;gap:8px;margin:12px auto 0;min-height:44px;padding:6px 16px;border-radius:14px;color:var(--gold);background:rgba(255,201,74,.1);border:1px solid rgba(255,201,74,.35);font-weight:800;font-size:14px}
+.hint:disabled{opacity:.4}
+.slots{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:14px}
+.slot{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:72px;border-radius:16px;border:2px dashed var(--line);background:rgba(0,0,0,.18)}
+.slot span{font:18px Lalezar;color:var(--mute)}.slot b{font-size:15px;direction:ltr;min-height:22px}
+.slot.right{border-style:solid;border-color:var(--mint)}.slot.wrong{border-style:solid;border-color:var(--coral)}
+.toks{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;align-items:center;direction:ltr;padding:16px 8px;border-radius:20px;background:rgba(0,0,0,.18);border:1px solid var(--line)}
+.tok{min-height:52px;padding:6px 12px;border-radius:14px;background:var(--card2);border:2px solid var(--line);font-weight:900;font-size:18px}
+.tok.on{border-color:var(--gold);background:rgba(255,201,74,.16)}.tok.right{border-color:var(--mint);background:rgba(62,240,196,.18)}.tok.wrong{border-color:var(--coral);background:rgba(255,92,122,.16)}
+.dash{color:var(--mute);font-size:20px}
+.tapbar{display:flex;gap:10px;margin-top:14px}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:5;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,1.1,.4,1);padding:0 10px calc(env(safe-area-inset-bottom) + 10px)}
+.sheet.on{transform:none}
+.scr.answered{padding-bottom:48vh}
+.fb{max-width:560px;margin:0 auto;border-radius:26px 26px 22px 22px;padding:14px 16px 16px;background:#161a49;border:1px solid var(--line);box-shadow:0 -14px 40px rgba(0,0,0,.45)}
+.fb.good{border-top:4px solid var(--mint)}.fb.bad{border-top:4px solid var(--coral)}
+.fh{display:flex;align-items:center;gap:10px}
+.fh .masc{width:54px;height:54px;animation:none}
+.fh b{font:24px Lalezar,Cairo}.fb.good .fh b{color:var(--mint)}.fb.bad .fh b{color:var(--coral)}
+.pill{margin-inline-start:auto;background:var(--gold);color:#3a1d00;font-weight:900;font-size:13px;padding:2px 10px;border-radius:99px}
+.fb p{margin:6px 0 12px;font-size:15px;color:#e3e6ff;max-height:34vh;overflow:auto}
+/* results */
+.res{text-align:center}
+.rhead .masc{width:110px;height:110px}
+.rhead h2{margin:4px 0 0;font:30px Lalezar,Cairo}
+.bigstars{display:flex;justify-content:center;gap:6px;margin:8px 0}
+.bs{animation:starIn .5s cubic-bezier(.2,1.8,.4,1) both}.bs .ic{width:66px;height:66px;color:rgba(255,255,255,.14)}.bs .ic.on{color:var(--gold);filter:drop-shadow(0 0 14px rgba(255,201,74,.55))}
+.bs:nth-child(2) .ic{width:80px;height:80px}
+@keyframes starIn{from{transform:scale(0) rotate(-90deg)}}
+.rstats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin:12px 0}
+.rstats div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 4px}
+.rstats b{display:block;font:24px Lalezar,Cairo}.rstats small{color:var(--mute);font-size:12px}
+.rmsg{color:#dfe2ff;margin:6px 0 14px}
+.res .nb{margin-top:10px}
+.conf{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:9}
+.conf i{position:absolute;top:-20px;width:9px;height:15px;border-radius:3px;animation:cf linear forwards}
+@keyframes cf{to{transform:translateY(110vh) rotate(720deg)}}
+.lead{color:var(--mute)}
+.tag{display:block;width:max-content;font-size:12px;font-weight:900;color:var(--gold);background:rgba(255,201,74,.12);border:1px solid rgba(255,201,74,.35);border-radius:99px;padding:0 10px;margin-bottom:6px;direction:ltr}
+.qp .en{display:block;text-align:left;font-size:17px}
+.hearts .cnt{color:var(--mint);font-size:16px}
+.op{unicode-bidi:plaintext}
+.prs{display:inline-flex;flex-wrap:wrap;gap:5px;vertical-align:middle}
+.pr{display:inline-flex;align-items:center;gap:4px;direction:ltr;background:rgba(255,255,255,.08);border-radius:9px;padding:1px 8px 1px 3px;font-weight:800}
+.pr i{font-style:normal;display:grid;place-items:center;width:18px;height:18px;border-radius:50%;background:var(--gold);color:#10133a;font-size:11px}
+.wk{display:grid;gap:8px;margin-bottom:14px}
+.wkr{position:relative;display:flex;justify-content:space-between;padding:12px 14px;border-radius:16px;background:var(--card);border:1px solid var(--line);overflow:hidden}
+.wkr i{position:absolute;bottom:0;right:0;height:3px;background:var(--coral)}
+.wkr b{color:var(--coral)}
+.empty{text-align:center;color:var(--mute);padding-top:30px}.empty .masc{width:120px;height:120px}
+@media (min-width:700px){.scr{padding-top:28px}.v3box{height:320px}}
+
+</style>
+</head>
+<body>
+<main id="app"><section class="scr" style="display:grid;place-items:center;text-align:center"><div><div class="ayah">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div><h1 style="font:44px Lalezar,Cairo;margin:8px 0">مغامرة الستيريو</h1><p style="color:#a9b0d6">بنجهز الجزيئات…</p></div></section></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+/* ===== chemistry core ===== */
+const R_=Math.random,rnd=(a,b)=>a+R_()*(b-a),ri=n=>(R_()*n)|0,pick=a=>a[ri(a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=ri(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const SYM={1:'H',6:'C',7:'N',8:'O',9:'F',17:'Cl',35:'Br',53:'I'};
+const GR={
+  I:{t:'I',z:53,n:[],c:'#a78bfa'},Br:{t:'Br',z:35,n:[],c:'#f97316'},Cl:{t:'Cl',z:17,n:[],c:'#34d399'},F:{t:'F',z:9,n:[],c:'#bef264'},
+  OH:{t:'OH',z:8,n:[1],c:'#ff5c6c'},NH2:{t:'NH₂',z:7,n:[1,1],c:'#60a5fa'},
+  COOH:{t:'COOH',z:6,n:[8,8,8],c:'#ff8a65'},CHO:{t:'CHO',z:6,n:[8,8,1],c:'#fbbf24'},CH2OH:{t:'CH₂OH',z:6,n:[8,1,1],c:'#f472b6'},
+  CH2Br:{t:'CH₂Br',z:6,n:[35,1,1],c:'#fb923c'},CH2Cl:{t:'CH₂Cl',z:6,n:[17,1,1],c:'#4ade80'},
+  VIN:{t:'CH=CH₂',z:6,n:[6,6,1],c:'#c4b5fd'},ET:{t:'CH₂CH₃',z:6,n:[6,1,1],c:'#94a3b8'},CH3:{t:'CH₃',z:6,n:[1,1,1],c:'#cbd5e1'},H:{t:'H',z:1,n:[],c:'#f8fafc'}};
+const GKEYS=Object.keys(GR);
+/* negative => a has higher priority */
+function cmpG(a,b){const A=GR[a],B=GR[b];if(A.z!==B.z)return B.z-A.z;for(let i=0;i<3;i++){const x=A.n[i]||0,y=B.n[i]||0;if(x!==y)return y-x}return 0}
+const byPri=keys=>keys.slice().sort(cmpG);
+const nset=k=>'('+GR[k].n.map(z=>SYM[z]).join(', ')+')';
+function whyPri(a,b){/* explain why a > b */const A=GR[a],B=GR[b];
+  if(A.z!==B.z)return `${A.t} أعلى من ${B.t} لأن أول ذرة متصلة (${SYM[A.z]}) رقمها الذري ${A.z} أكبر من ${SYM[B.z]} (${B.z}).`;
+  return `${A.t} و ${B.t} الاتنين أول ذرة فيهم ${SYM[A.z]}، فبنروح للذرات اللي بعدها: ${A.t} ${nset(a)} أعلى من ${B.t} ${nset(b)}${a==='COOH'||a==='CHO'||a==='VIN'||b==='CHO'||b==='VIN'?' (الرابطة الثنائية بتتحسب كأنها ذرتين)':''}.`}
+/* Fischer base: horizontal toward viewer, vertical away */
+const FC={top:[0,1,-.7071],bottom:[0,-1,-.7071],left:[-1,0,.7071],right:[1,0,.7071]};
+const SLOTS=['top','bottom','left','right'];
+function chiralityFromVecs(v){/* v ordered 1..4 */
+  const s=(a,b)=>[a[0]-b[0],a[1]-b[1],a[2]-b[2]],u1=s(v[0],v[3]),u2=s(v[1],v[3]),u3=s(v[2],v[3]);
+  const c=[u2[1]*u3[2]-u2[2]*u3[1],u2[2]*u3[0]-u2[0]*u3[2],u2[0]*u3[1]-u2[1]*u3[0]];
+  return(u1[0]*c[0]+u1[1]*c[1]+u1[2]*c[2])<0?'R':'S'}
+/* mol: {assign:{slot:key}, coords:{slot:vec}} */
+function molRS(assign,coords){const slots=Object.keys(assign),keys=slots.map(s=>assign[s]);
+  if(new Set(keys).size<4)return null;const ord=byPri(keys);return chiralityFromVecs(ord.map(k=>coords[slots[keys.indexOf(k)]]))}
+/* wedge-dash templates (projection == drawing) */
+function wedgeTemplate(mirror,wedgeUp){const m=mirror?-1:1;
+  return{inUp:[.574*m,.819,0],inDown:[.574*m,-.819,0],wedge:[-.5*m,wedgeUp?.38:-.38,.78],dash:[-.5*m,wedgeUp?-.38:.38,-.78]}}
+function randomGroups(n,distinct=true){const pool=shuffle(GKEYS);return pool.slice(0,n)}
+function flipRS(x){return x==='R'?'S':'R'}
+/* explanation for a 2D R/S drawing */
+const prc=ord=>'<span class="prs">'+ord.map((k,i)=>`<span class="pr"><i>${i+1}</i>${GR[k].t}</span>`).join('')+'</span>';
+function rsExplain(assign,coords,kind){const slots=Object.keys(assign),keys=slots.map(s=>assign[s]),ord=byPri(keys);
+  const low=slots[keys.indexOf(ord[3])],v4=coords[low];
+  const front=kind==='fischer'?(low==='left'||low==='right'):(v4[2]>0.3);
+  const ans=molRS(assign,coords),calc=front?flipRS(ans):ans;
+  const where=kind==='fischer'?(front?'على الخط الأفقي (قدّام الورقة)':'على الخط الرأسي (ورا الورقة)'):(v4[2]>0.3?'على الـ wedge (قدّام الورقة)':v4[2]<-0.3?'على الـ dash (ورا الورقة)':'في مستوى الورقة');
+  return{ord,ans,calc,front,txt:`الأولويات: ${prc(ord)}<br>اللفة 1→2→3 ${calc==='R'?'مع عقارب الساعة (R)':'عكس عقارب الساعة (S)'}. رقم 4 ${where}${front?' ← نعكس الإجابة':' ← الإجابة زي ما هي'} = ${ans}.`}}
+/* ---- two-center Fischer (sides: 'R' = hetero group on right, 'L' = left) ---- */
+const FL=s=>s==='R'?'L':'R';
+function rel2(A,B,sym){const same=(x,y)=>x[0]===y[0]&&x[1]===y[1];
+  const rot=x=>[FL(x[1]),FL(x[0])],mir=x=>[FL(x[0]),FL(x[1])];
+  if(same(A,B)||(sym&&same(rot(A),B)))return'identical';
+  if(same(mir(A),B)||(sym&&same(rot(mir(A)),B)))return'enantiomers';return'diastereomers'}
+const isMeso=(A,sym)=>sym&&A[0]===A[1];
+/* sugars D/L: rows from top (after CHO) to bottom; last row = farthest */
+const sugarDL=rows=>rows[rows.length-1]==='R'?'D':'L';
+
+
+/* ===== utils / storage / sound ===== */
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ST={k:'stereoquest_v1',d:null,
+  load(){try{this.d=JSON.parse(localStorage.getItem(this.k)||'null')}catch(e){this.d=null}
+    if(!this.d||typeof this.d!=='object')this.d={};this.d.stars=this.d.stars||{};this.d.best=this.d.best||{};this.d.xp=this.d.xp|0;this.d.weak=this.d.weak||{};this.d.seen=this.d.seen||{};if(this.d.sound===undefined)this.d.sound=true;return this},
+  save(){try{localStorage.setItem(this.k,JSON.stringify(this.d))}catch(e){}}};
+ST.load();
+const AU={c:null};let silentEl=null;
+function auInit(){try{if(navigator.audioSession&&navigator.audioSession.type!=='playback')navigator.audioSession.type='playback'}catch(e){}
+  if(!AU.c){try{AU.c=new(window.AudioContext||window.webkitAudioContext)();AU.g=AU.c.createGain();AU.g.gain.value=.5;AU.g.connect(AU.c.destination)}catch(e){AU.c=null}}
+  if(AU.c&&AU.c.state!=='running'){try{AU.c.resume().catch(()=>{})}catch(e){}}
+  try{if(!silentEl){const sr=8000,n=4000,b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+      w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+      silentEl=new Audio(URL.createObjectURL(new Blob([b],{type:'audio/wav'})));silentEl.loop=true;silentEl.setAttribute('playsinline','');silentEl.volume=.02}
+    if(silentEl.paused){const p=silentEl.play();p&&p.catch&&p.catch(()=>{})}}catch(e){}}
+['touchstart','touchend','pointerdown','click','keydown'].forEach(ev=>document.addEventListener(ev,auInit,{capture:true,passive:true}));
+function tone(f,d,type,vol,t0,f2){if(!AU.c||!ST.d.sound)return;try{const c=AU.c,t=c.currentTime+(t0||0),o=c.createOscillator(),g=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.2,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(AU.g);o.start(t);o.stop(t+d+.05)}catch(e){}}
+const SFX={tap(){tone(880,.06,'triangle',.12)},ok(){tone(660,.12,'sine',.25);tone(990,.18,'sine',.22,.08)},bad(){tone(220,.25,'square',.08,0,140);tone(160,.3,'sawtooth',.05,.05,90)},
+  combo(n){[0,4,7,12].forEach((s,i)=>tone(523*Math.pow(2,(s+Math.min(n,8))/12),.14,'triangle',.14,i*.05))},
+  win(){[523,659,784,1047,1319].forEach((f,i)=>tone(f,.25,'triangle',.18,i*.09))},flip(){tone(500,.12,'sine',.12,0,900)},
+  star(i){tone(784*Math.pow(2,i/6),.2,'sine',.2)}};
+const vib=n=>{try{navigator.vibrate&&navigator.vibrate(n)}catch(e){}};
+
+/* ===== SVG helpers ===== */
+const gcol=k=>GR[k]?GR[k].c:'#e5e7eb',glab=k=>GR[k]?GR[k].t:k;
+function txt(x,y,s,col,size,anchor){return`<text x="${x}" y="${y}" fill="${col||'#f3f4ff'}" font-size="${size||17}" font-weight="800" text-anchor="${anchor||'middle'}" dominant-baseline="central" font-family="Cairo,sans-serif" direction="ltr">${esc(s)}</text>`}
+function svgWrap(w,h,inner,cls){return`<svg class="${cls||'mol'}" viewBox="0 0 ${w} ${h}" role="img">${inner}</svg>`}
+/* Fischer single center; g = {top,bottom,left,right} keys or labels; nums optional {slot:n} */
+function fischerSVG(g,o={}){const cx=110,cy=80,L=52,ink='#e8eaff';let s=`<line x1="${cx-L}" y1="${cy}" x2="${cx+L}" y2="${cy}" stroke="${ink}" stroke-width="3"/><line x1="${cx}" y1="${cy-L}" x2="${cx}" y2="${cy+L}" stroke="${ink}" stroke-width="3"/>`;
+  if(o.center)s+=`<circle cx="${cx}" cy="${cy}" r="4" fill="${ink}"/>`;
+  const P={top:[cx,cy-L-16,'middle'],bottom:[cx,cy+L+16,'middle'],left:[cx-L-6,cy,'end'],right:[cx+L+6,cy,'start']};
+  for(const k in P){if(g[k]==null)continue;s+=txt(P[k][0],P[k][1],glab(g[k]),gcol(g[k]),18,P[k][2]);
+    if(o.nums&&o.nums[k]){const nx=k==='left'?P[k][0]-62:k==='right'?P[k][0]+62:P[k][0]+38,ny=P[k][1];s+=`<circle cx="${nx}" cy="${ny}" r="12" fill="${['','#ff5c7a','#3ef0c4','#8b6cff','#ffc94a'][o.nums[k]]}"/>`+txt(nx,ny,o.nums[k],'#10133a',14)}}
+  return svgWrap(220,160,s)}
+/* multi-center Fischer: rows = [[leftLabel,rightLabel],...] */
+function fischerMultiSVG(top,bottom,rows,o={}){const cx=100,step=46,L=44,h=rows.length*step+70,y0=38,ink='#e8eaff';let s='';
+  s+=`<line x1="${cx}" y1="${y0}" x2="${cx}" y2="${y0+rows.length*step}" stroke="${ink}" stroke-width="3"/>`;
+  s+=txt(cx,y0-14,top,o.tc||'#ffd27a',17);s+=txt(cx,y0+rows.length*step+16,bottom,o.bc||'#ffd27a',17);
+  rows.forEach((r,i)=>{const y=y0+step*(i+.5);s+=`<line x1="${cx-L}" y1="${y}" x2="${cx+L}" y2="${y}" stroke="${ink}" stroke-width="3"/>`;
+    s+=txt(cx-L-5,y,r[0],r[0]==='H'?'#f8fafc':'#ff7b8a',17,'end')+txt(cx+L+5,y,r[1],r[1]==='H'?'#f8fafc':'#ff7b8a',17,'start');
+    if(o.mark&&o.mark[i])s+=`<circle cx="${cx}" cy="${y}" r="5" fill="#ffc94a"/>`;if(o.star&&o.star[i])s+=txt(cx+9,y-11,'*','#ffc94a',16)});
+  if(o.plane)s+=`<line x1="${cx-L-34}" y1="${y0+rows.length*step/2}" x2="${cx+L+34}" y2="${y0+rows.length*step/2}" stroke="#3ef0c4" stroke-width="2" stroke-dasharray="6 5"/>`;
+  return svgWrap(200,h,s)}
+/* wedge/dash: assign = {inUp,inDown,wedge,dash}, coords template */
+function wedgeSVG(assign,T,o={}){const cx=110,cy=82,S=62,ink='#e8eaff';let s='';
+  const end=v=>[cx+v[0]*S,cy-v[1]*S];
+  for(const k of['inUp','inDown','wedge','dash']){const v=T[k],[x,y]=end(v),g=assign[k];
+    if(k==='wedge'){const dx=x-cx,dy=y-cy,l=Math.hypot(dx,dy),nx=-dy/l*7,ny=dx/l*7;s+=`<polygon points="${cx},${cy} ${x+nx},${y+ny} ${x-nx},${y-ny}" fill="${ink}"/>`}
+    else if(k==='dash'){for(let i=1;i<=7;i++){const t=i/7.5,px=cx+(x-cx)*t,py=cy+(y-cy)*t,dx=x-cx,dy=y-cy,l=Math.hypot(dx,dy),w=1.5+t*6,nx=-dy/l*w,ny=dx/l*w;s+=`<line x1="${px+nx}" y1="${py+ny}" x2="${px-nx}" y2="${py-ny}" stroke="${ink}" stroke-width="2.4"/>`}}
+    else s+=`<line x1="${cx}" y1="${cy}" x2="${x}" y2="${y}" stroke="${ink}" stroke-width="3"/>`;
+    const lx=cx+v[0]*(S+30)+(k==='wedge'||k==='dash'?v[0]*12:0),ly=cy-v[1]*(S+22);s+=txt(lx,ly,glab(g),gcol(g),18);
+    if(o.nums&&o.nums[k]){s+=`<circle cx="${lx+(v[0]>0?34:-34)}" cy="${ly}" r="11" fill="${['','#ff5c7a','#3ef0c4','#8b6cff','#ffc94a'][o.nums[k]]}"/>`+txt(lx+(v[0]>0?34:-34),ly,o.nums[k],'#10133a',13)}}
+  s+=txt(cx,cy,'C','#c7cbea',15);return svgWrap(220,165,s)}
+/* alkene: lt,lb,rt,rb labels (keys or text) */
+function alkeneSVG(lt,lb,rt,rb,o={}){const ink='#e8eaff',a=[90,80],b=[150,80];let s=`<line x1="${a[0]}" y1="${a[1]-4}" x2="${b[0]}" y2="${b[1]-4}" stroke="${ink}" stroke-width="3"/><line x1="${a[0]}" y1="${a[1]+4}" x2="${b[0]}" y2="${b[1]+4}" stroke="${ink}" stroke-width="3"/>`;
+  const arm=(p,dx,dy,l)=>{s+=`<line x1="${p[0]}" y1="${p[1]}" x2="${p[0]+dx*30}" y2="${p[1]+dy*30}" stroke="${ink}" stroke-width="3"/>`;s+=txt(p[0]+dx*48,p[1]+dy*44,glab(l),gcol(l),17)};
+  arm(a,-.8,-1,lt);arm(a,-.8,1,lb);arm(b,.8,-1,rt);arm(b,.8,1,rb);
+  if(o.nums){const N=o.nums,c=['','#ff5c7a','#3ef0c4'],put=(x,y,n)=>{s+=`<circle cx="${x}" cy="${y}" r="10" fill="${c[n]}"/>`+txt(x,y,n,'#10133a',12)};put(18,36,N[0]);put(18,124,N[1]);put(222,36,N[2]);put(222,124,N[3])}
+  return svgWrap(240,160,s)}
+/* Newman: front/back arrays of [angleDeg,label] */
+function newmanSVG(front,back,o={}){const cx=110,cy=95,r=38,ink='#e8eaff';let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(62,240,196,.08)" stroke="${o.ring||'#ff8fa3'}" stroke-width="3"/>`;
+  const p=(a,l)=>[cx+Math.cos(a*Math.PI/180)*l,cy-Math.sin(a*Math.PI/180)*l];
+  back.forEach(([a,l])=>{const[x1,y1]=p(a,r),[x2,y2]=p(a,r+28),[tx,ty]=p(a,r+46);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ff8fa3" stroke-width="3"/>`+txt(tx,ty,l,l==='H'?'#ffc2cd':'#ff8fa3',16)});
+  front.forEach(([a,l])=>{const[x2,y2]=p(a,r+28),[tx,ty]=p(a,r+46);s+=`<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#7cc4ff" stroke-width="3"/>`+txt(tx,ty,l,l==='H'?'#cfe8ff':'#7cc4ff',16)});
+  s+=`<circle cx="${cx}" cy="${cy}" r="5" fill="#7cc4ff"/>`;return svgWrap(220,190,s)}
+function butaneNewman(theta){/* theta: rotation of back carbon, 0 = anti */const off=d=>{const m=((d%120)+120)%120;return Math.min(m,120-m)<10?16:0};
+  const f=[[90,'CH₃'],[210,'H'],[330,'H']],b=[[270+theta,'CH₃'],[30+theta,'H'],[150+theta,'H']].map(([a,l])=>[a+off(a-90+0),l]);return newmanSVG(f,b)}
+function ethaneNewman(theta){const off=((((theta-60)%120)+120)%120);const d=Math.min(off,120-off)<10?16:0;
+  return newmanSVG([[90,'H'],[210,'H'],[330,'H']],[[270+theta+d,'H'],[30+theta+d,'H'],[150+theta+d,'H']])}
+/* generic skeletal: atoms [[x,y,label|null]], bonds [[i,j,order]] */
+function skelSVG(atoms,bonds,o={}){const xs=atoms.map(a=>a[0]),ys=atoms.map(a=>a[1]),mnx=Math.min(...xs)-26,mny=Math.min(...ys)-22,w=Math.max(...xs)-mnx+26,h=Math.max(...ys)-mny+22,ink='#e8eaff';let s='';
+  bonds.forEach(([i,j,ord])=>{const A=atoms[i],B=atoms[j];const sh=(a,b,k)=>{const dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy),nx=-dy/l*k,ny=dx/l*k;return`<line x1="${A[0]+nx}" y1="${A[1]+ny}" x2="${B[0]+nx}" y2="${B[1]+ny}" stroke="${ink}" stroke-width="2.6" stroke-linecap="round"/>`};
+    s+=ord===2?sh(A,B,3)+sh(A,B,-3):sh(A,B,0)});
+  atoms.forEach(([x,y,l])=>{if(l){s+=`<rect x="${x-(l.length*6+4)}" y="${y-11}" width="${l.length*12+8}" height="22" rx="8" fill="#141842"/>`+txt(x,y,l,/O|N/.test(l)?'#ff7b8a':'#e8eaff',16)}});
+  return`<svg class="mol" viewBox="${mnx} ${mny} ${w} ${h}">${s}</svg>`}
+const SK={
+  npentane:()=>skelSVG([[0,0],[26,-15],[52,0],[78,-15],[104,0]],[[0,1],[1,2],[2,3],[3,4]]),
+  isopentane:()=>skelSVG([[0,0],[26,-15],[52,0],[78,-15],[26,-45]],[[0,1],[1,2],[2,3],[1,4]]),
+  neopentane:()=>skelSVG([[40,0],[10,0],[70,0],[40,-30],[40,30]],[[0,1],[0,2],[0,3],[0,4]]),
+  diethylether:()=>skelSVG([[0,0],[26,-15],[52,0,'O'],[78,-15],[104,0]],[[0,1],[1,2],[2,3],[3,4]]),
+  methylpropylether:()=>skelSVG([[0,0],[26,-15,'O'],[52,0],[78,-15],[104,0]],[[0,1],[1,2],[2,3],[3,4]]),
+  methylisopropylether:()=>skelSVG([[0,0],[26,-15,'O'],[52,0],[78,-15],[52,30]],[[0,1],[1,2],[2,3],[2,4]]),
+  npropanol:()=>skelSVG([[0,0,'HO'],[30,15],[56,0],[82,15]],[[0,1],[1,2],[2,3]]),
+  isopropanol:()=>skelSVG([[0,15],[26,0],[52,15],[26,-30,'OH']],[[0,1],[1,2],[1,3]]),
+  acetone:()=>skelSVG([[0,15],[26,0],[52,15],[26,-30,'O']],[[0,1],[1,2],[1,3,2]]),
+  propanal:()=>skelSVG([[0,15],[26,0],[52,15],[52,45,'O'],[80,0,'H']],[[0,1],[1,2],[2,3,2],[2,4]]),
+  mve:()=>skelSVG([[0,0],[26,15,'O'],[52,0],[78,15]],[[0,1],[1,2],[2,3,2]]),
+  butane:()=>skelSVG([[0,0],[26,-15],[52,0],[78,-15]],[[0,1],[1,2],[2,3]]),
+  isobutane:()=>skelSVG([[0,0],[26,-15],[52,0],[26,-45]],[[0,1],[1,2],[1,3]])};
+
+/* ===== 3D engine (one renderer, reused) ===== */
+const V3={r:null,scene:null,cam:null,root:null,host:null,raf:0,q:null,drag:false,vel:[0,0],anim:null,extra:[],onFrame:null};
+function v3Init(){if(V3.r||!window.THREE)return!!V3.r;try{V3.r=new THREE.WebGLRenderer({antialias:true,alpha:true});}catch(e){return false}
+  V3.r.setPixelRatio(Math.min(devicePixelRatio||1,2));V3.scene=new THREE.Scene();V3.cam=new THREE.PerspectiveCamera(40,1,.1,100);V3.cam.position.set(0,0,7.2);
+  V3.scene.add(new THREE.HemisphereLight(0xffffff,0x3a3f7a,.9));const d=new THREE.DirectionalLight(0xffffff,.8);d.position.set(3,4,6);V3.scene.add(d);const d2=new THREE.DirectionalLight(0x9ad8ff,.35);d2.position.set(-4,-2,-3);V3.scene.add(d2);
+  const el=V3.r.domElement;el.className='c3d';el.style.touchAction='none';
+  let lx=0,ly=0;el.addEventListener('pointerdown',e=>{V3.drag=true;lx=e.clientX;ly=e.clientY;V3.anim=null;el.setPointerCapture&&el.setPointerCapture(e.pointerId)});
+  el.addEventListener('pointermove',e=>{if(!V3.drag)return;const dx=e.clientX-lx,dy=e.clientY-ly;lx=e.clientX;ly=e.clientY;V3.vel=[dx*.012,dy*.012];v3Rot(V3.vel[0],V3.vel[1])});
+  const up=()=>{V3.drag=false};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);
+  new ResizeObserver(()=>v3Size()).observe(document.body);return true}
+function v3Rot(ax,ay){const t=V3.dragTarget||V3.root;if(!t)return;const qy=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),ax),qx=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),ay);t.quaternion.premultiply(qy).premultiply(qx)}
+function v3Size(){if(!V3.host||!V3.r)return;const w=V3.host.clientWidth,h=V3.host.clientHeight;if(!w||!h)return;V3.r.setSize(w,h,false);V3.cam.aspect=w/h;V3.cam.position.z=w<h*.8?8.6:7.2;V3.cam.updateProjectionMatrix()}
+function v3Mount(host,build){if(!v3Init()){host.innerHTML='<div class="no3d">العرض ثلاثي الأبعاد مش مدعوم هنا</div>';return false}
+  v3Unmount();V3.host=host;host.appendChild(V3.r.domElement);V3.root=new THREE.Group();V3.scene.add(V3.root);V3.dragTarget=null;V3.onFrame=null;V3.vel=[0,0];build(V3.root);v3Size();
+  let last=performance.now();const loop=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;
+    if(!V3.drag&&!V3.anim&&(Math.abs(V3.vel[0])+Math.abs(V3.vel[1]))>1e-4){v3Rot(V3.vel[0],V3.vel[1]);V3.vel[0]*=.92;V3.vel[1]*=.92}
+    if(V3.anim){V3.anim.t=Math.min(1,V3.anim.t+dt/V3.anim.d);const k=V3.anim.t<.5?2*V3.anim.t*V3.anim.t:1-Math.pow(-2*V3.anim.t+2,2)/2;V3.anim.obj.quaternion.copy(V3.anim.q0).slerp(V3.anim.q1,k);if(V3.anim.p0)V3.anim.obj.position.lerpVectors(V3.anim.p0,V3.anim.p1,k);if(V3.anim.t>=1){const cb=V3.anim.cb;V3.anim=null;cb&&cb()}}
+    V3.onFrame&&V3.onFrame(dt);V3.r.render(V3.scene,V3.cam);V3.raf=requestAnimationFrame(loop)};V3.raf=requestAnimationFrame(loop);return true}
+function v3Unmount(){cancelAnimationFrame(V3.raf);V3.anim=null;if(V3.root){V3.scene.remove(V3.root);V3.root.traverse(o=>{if(o.geometry&&!o.geometry.userData.keep)o.geometry.dispose()})}V3.root=null;if(V3.r&&V3.r.domElement.parentNode)V3.r.domElement.parentNode.removeChild(V3.r.domElement);V3.host=null}
+function v3AnimTo(obj,q1,d,cb,p1){V3.vel=[0,0];V3.anim={obj,q0:obj.quaternion.clone(),q1,t:0,d:d||.9,cb,p0:p1?obj.position.clone():null,p1}}
+const MATC={};const smat=c=>MATC[c]||(MATC[c]=new THREE.MeshStandardMaterial({color:c,roughness:.35,metalness:.05}));
+function labelSprite(text,col){const c=document.createElement('canvas'),x=c.getContext('2d');x.font='800 46px Cairo, sans-serif';const w=Math.ceil(x.measureText(text).width)+40;c.width=w;c.height=72;
+  x.font='800 46px Cairo, sans-serif';x.fillStyle='rgba(16,19,58,.88)';const r=30;x.beginPath();x.moveTo(r,4);x.arcTo(w-4,4,w-4,68,r);x.arcTo(w-4,68,4,68,r);x.arcTo(4,68,4,4,r);x.arcTo(4,4,w-4,4,r);x.fill();
+  x.lineWidth=4;x.strokeStyle=col;x.stroke();x.fillStyle='#fff';x.textAlign='center';x.textBaseline='middle';x.fillText(text,w/2,38);
+  const t=new THREE.CanvasTexture(c);const s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true}));s.scale.set(w/72*.46,.46,1);s.renderOrder=5;return s}
+function bond(a,b,rad,col){const A=new THREE.Vector3(...a),Bv=new THREE.Vector3(...b),len=A.distanceTo(Bv);const m=new THREE.Mesh(new THREE.CylinderGeometry(rad,rad,len,14),smat(col||0x9aa3d8));
+  m.position.copy(A).add(Bv).multiplyScalar(.5);m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),Bv.clone().sub(A).normalize());return m}
+/* chiral center model: assign {slot:key}; returns map slot->{ball,label,pos} */
+function buildCenter(parent,assign,o={}){const g=new THREE.Group();parent.add(g);const L=1.55,res={};
+  g.add(new THREE.Mesh(new THREE.SphereGeometry(.34,28,20),smat(0x3b3f5c)));
+  for(const s of SLOTS){const key=assign[s];const v=new THREE.Vector3(...FC[s]).normalize().multiplyScalar(L);
+    g.add(bond([0,0,0],v.toArray(),.07,0xb8bee8));const big=key==='H'?.22:/I|Br/.test(key)?.36:.3;
+    const ball=new THREE.Mesh(new THREE.SphereGeometry(big,24,18),smat(new THREE.Color(gcol(key))));ball.position.copy(v);g.add(ball);
+    const lab=labelSprite(glab(key),gcol(key));lab.position.copy(v.clone().multiplyScalar(1.38));g.add(lab);res[s]={ball,lab,pos:v,key}}
+  return{g,res}}
+/* quaternion that puts slot s4 straight back (-z) and slot s1 up */
+function qLowBack(s4,s1){const v4=new THREE.Vector3(...FC[s4]).normalize(),q=new THREE.Quaternion().setFromUnitVectors(v4,new THREE.Vector3(0,0,-1));
+  const v1=new THREE.Vector3(...FC[s1]).normalize().applyQuaternion(q);const a=Math.atan2(v1.y,v1.x);const qz=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),Math.PI/2-a);return qz.multiply(q)}
+function qWedgeView(sA,sB){/* sA,sB in plane, bisector to the right */const a=new THREE.Vector3(...FC[sA]).normalize(),b=new THREE.Vector3(...FC[sB]).normalize();
+  const n=a.clone().cross(b).normalize(),q=new THREE.Quaternion().setFromUnitVectors(n,new THREE.Vector3(0,0,1));const bis=a.clone().add(b).normalize().applyQuaternion(q);
+  const qz=new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,0,1),-Math.atan2(bis.y,bis.x));return qz.multiply(q)}
+/* arc 1->2->3 around view axis, in group space after qLowBack */
+function arcMesh(clock){const pts=[],r=1.05,z=.55,start=Math.PI/2,sweep=(clock?-1:1)*Math.PI*4/3;
+  for(let i=0;i<=48;i++){const a=start+sweep*i/48;pts.push(new THREE.Vector3(Math.cos(a)*r,Math.sin(a)*r,z))}
+  const g=new THREE.Group(),col=clock?0xff5c7a:0x3ef0c4,m=new THREE.MeshBasicMaterial({color:col,depthTest:false,transparent:true});
+  const tube=new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts),60,.05,8,false),m);tube.renderOrder=6;g.add(tube);
+  const end=pts[pts.length-1],prev=pts[pts.length-3],cone=new THREE.Mesh(new THREE.ConeGeometry(.15,.34,16),m);cone.position.copy(end);cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),end.clone().sub(prev).normalize());cone.renderOrder=6;g.add(cone);return g}
+/* 12 proper rotations of the Fischer tetrahedron as slot permutations */
+const ROTS=!window.THREE?[]:(()=>{const perms=[];const P=a=>a.length<=1?[a]:a.flatMap((x,i)=>P([...a.slice(0,i),...a.slice(i+1)]).map(p=>[x,...p]));
+  const vec=s=>new THREE.Vector3(...FC[s]);const out=[];
+  for(const p of P(SLOTS)){const A=new THREE.Matrix3().set(...[0,1,2].flatMap(r=>SLOTS.slice(0,3).map(s=>vec(s).toArray()[r]))),Bm=new THREE.Matrix3().set(...[0,1,2].flatMap(r=>p.slice(0,3).map(s=>vec(s).toArray()[r])));
+    const Ai=new THREE.Matrix3().copy(A).invert(),M=new THREE.Matrix3().multiplyMatrices(Bm,Ai);if(M.determinant()<0)continue;
+    const map={};SLOTS.forEach((s,i)=>map[s]=p[i]);const m4=new THREE.Matrix4().setFromMatrix3(M);out.push({map,q:new THREE.Quaternion().setFromRotationMatrix(m4)})}return out})();
+/* rings */
+function ringCoords(type){const C=[],H=[];
+  if(type==='cp-flat'||type==='cp-env'){for(let k=0;k<5;k++){const a=k*2*Math.PI/5+Math.PI/2;C.push([Math.cos(a)*1.35,type==='cp-env'&&k===0?.62:0,Math.sin(a)*1.35])}}
+  else{for(let k=0;k<6;k++){const a=k*Math.PI/3;let y=0;if(type==='chair')y=k%2?-.27:.27;if(type==='boat')y=(k===0||k===3)?.62:0;C.push([Math.cos(a)*1.55,y,Math.sin(a)*1.55])}}
+  C.forEach((c,k)=>{const rad=new THREE.Vector3(c[0],0,c[2]).normalize();
+    if(type==='chair'){const s=c[1]>0?1:-1;H.push([c[0],c[1]+s*1.0,c[2]]);H.push([c[0]+rad.x*.95,c[1]-s*.32,c[2]+rad.z*.95])}
+    else if(type==='boat'&&(k===0||k===3)){H.push([c[0]-rad.x*.45,c[1]+.9,c[2]-rad.z*.45]);H.push([c[0]+rad.x*.95,c[1]-.1,c[2]+rad.z*.95])}
+    else{H.push([c[0]+rad.x*.55,c[1]+.85,c[2]+rad.z*.55]);H.push([c[0]+rad.x*.55,c[1]-.85,c[2]+rad.z*.55])}});return{C,H}}
+function buildRing(parent,type){const g=new THREE.Group();parent.add(g);const{C,H}=ringCoords(type);const cm=smat(0x5b6190),hm=smat(0xf1f3ff);
+  C.forEach((c,i)=>{const m=new THREE.Mesh(new THREE.SphereGeometry(.24,20,14),cm);m.position.set(...c);g.add(m);g.add(bond(c,C[(i+1)%C.length],.075,0x9aa3d8))});
+  H.forEach((h,i)=>{const c=C[(i/2)|0];const m=new THREE.Mesh(new THREE.SphereGeometry(.13,14,10),hm);m.position.set(...h);g.add(m);g.add(bond(c,h,.035,0xd6dafc))});
+  if(type==='boat'){[0,3].forEach(k=>{const h=H[k*2];const s=new THREE.Mesh(new THREE.SphereGeometry(.2,14,10),new THREE.MeshBasicMaterial({color:0xff5c7a,transparent:true,opacity:.45}));s.position.set(...h);g.add(s)})}
+  g.rotation.x=.45;return g}
+
+/* ===== worlds ===== */
+const WORLDS=[
+ {id:'iso',lec:'Lec 8',t:'عيلة الأيزومرز',s:'Constitutional vs Stereo',col:'#3ef0c4'},
+ {id:'rep',lec:'Lec 8',t:'الرسم في 3D',s:'Wedge • Fischer • Newman',col:'#7cc4ff'},
+ {id:'conf',lec:'Lec 8',t:'الكونفورميشن',s:'Newman • Strain • Chair',col:'#ffc94a'},
+ {id:'geo',lec:'Lec 9',t:'Cis/Trans و E/Z',s:'Geometrical isomers',col:'#ff8fa3'},
+ {id:'chir',lec:'Lec 9',t:'الكيرالية والضوء',s:'Chirality • Optical activity',col:'#b794ff'},
+ {id:'rs',lec:'Lec 9',t:'R و S',s:'Priority • Absolute config',col:'#ff5c7a'},
+ {id:'dia',lec:'Lec 10',t:'إنانشيومر وميزو',s:'Diastereomers • 2ⁿ • D/L',col:'#5eead4'},
+ {id:'sn',lec:'Lec 11',t:'بونص: SN1 و SN2',s:'Inversion • Racemization',col:'#fbbf24'}];
+const WICON={
+ iso:'<path d="M12 2a2 2 0 1 1 0 4 2 2 0 0 1 0-4zM11 6h2v4h6v4h-2v-2h-4v2h-2v-2H7v2H5v-4h6zM4 15a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zm8 0a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5z"/>',
+ rep:'<path d="M12 2l9 5v10l-9 5-9-5V7zm0 2.3L5.5 8 12 11.7 18.5 8zM5 9.7v6.1l6 3.4v-6.1zm14 0l-6 3.4v6.1l6-3.4z"/>',
+ conf:'<path d="M12 4a8 8 0 1 1 0 16 8 8 0 0 1 0-16zm0 2.5a5.5 5.5 0 1 0 0 11 5.5 5.5 0 0 0 0-11zM12 0h1.2v6H12zM2 17.5l5-2.9.6 1-5 2.9zm20 0l-5-2.9-.6 1 5 2.9z"/>',
+ geo:'<path d="M2 3l5 5h3v2H7L2 15V3zm20 0v12l-5-5h-3V8h3zM9 10.7h6v1.2H9zm0 2.2h6v1.2H9z"/>',
+ chir:'<path d="M11 1h2v22h-2zM4 7a3 3 0 1 1 0 6 3 3 0 0 1 0-6zm16 0a3 3 0 1 1 0 6 3 3 0 0 1 0-6zM4 15l4 4H4zm16 0v4h-4z"/>',
+ rs:'<path d="M12 3a9 9 0 0 1 8.5 6H23l-4 5-4-5h2.3A6.5 6.5 0 1 0 18 15l2 1.6A9 9 0 1 1 12 3zm-2 5h3.2c1.9 0 3 1 3 2.6 0 1.2-.7 2-1.7 2.3L16.4 16h-2.3l-1.7-2.8H12V16h-2zm2 1.8v1.7h1.1c.7 0 1.1-.3 1.1-.9s-.4-.8-1.1-.8z"/>',
+ dia:'<path d="M5 2h2v4h3v2H7v3h3v2H7v3h3v2H7v4H5zm12 0h2v20h-2v-4h-3v-2h3v-3h-3v-2h3V8h-3V6h3z"/>',
+ sn:'<path d="M9 2h6v2h-1v5.5l6 10A2.5 2.5 0 0 1 17.8 23H6.2A2.5 2.5 0 0 1 4 19.5l6-10V4H9zm3 9.8L8.7 17h6.6z"/>'};
+const TOPIC={
+ 'iso-pair':'نوع الأيزومرز من الرسم','iso-term':'المصطلحات العلمية','iso-flow':'شجرة التصنيف','iso-bio':'الأهمية البيولوجية',
+ 'rep-meaning':'معنى wedge و dash و Fischer','rep-type':'نوع الرسم','rep-3dfischer':'من 3D لـ Fischer',
+ 'conf-newman':'كونفورميشن البيوتان','conf-ethane':'كونفورميشن الإيثان','conf-strain':'أنواع الـ strain','conf-ring':'Chair و Boat',
+ 'geo-has':'شرط الأيزومرية الهندسية','geo-cis':'Cis و Trans','geo-ez':'E و Z','geo-pri':'الأولويات (CIP)','geo-fact':'معلومات الهندسية',
+ 'chir-center':'هل الكربون كايرال؟','chir-count':'عد الـ chiral centers','chir-opt':'النشاط الضوئي','chir-3d':'كايرال في 3D',
+ 'rs-rank':'ترتيب الأولويات','rs-3d':'R/S على موديل 3D','rs-wedge':'R/S من wedge/dash','rs-fischer':'R/S من فيشر','rs-rule':'قواعد R/S',
+ 'dia-rel':'العلاقة بين اتنين فيشر','dia-meso':'الميزو','dia-n':'عدد الستيريوأيزومرز','dia-dl':'D و L','dia-fact':'إنانشيومر وراسيمك',
+ 'sn':'SN1 و SN2'};
+/* ---------- question helpers ---------- */
+function mcq(topic,prompt,opts,ans,ex,vis,o={}){const ord=o.keep?opts.map((_,i)=>i):shuffle(opts.map((_,i)=>i));return{type:'mcq',topic,prompt,vis,opts:ord.map(i=>opts[i]),ans:ord.indexOf(ans),ex,html:o.html,v3:o.v3,cols:o.cols}}
+const TYPES=['Chain','Metamers','Positional','Functional','Conformational','Geometrical','Optical'];
+const TDEF={Chain:'اختلاف في الهيكل الكربوني (C و H بس)',Metamers:'اختلاف في الهيكل وفيه ذرات زي O أو N أو S',Positional:'نفس المجموعة الوظيفية بس في مكان مختلف',Functional:'المجموعة الوظيفية نفسها مختلفة',
+ Conformational:'نفس الجزيء بيتحول للتاني بلف حوالين رابطة أحادية (أو ring flipping)',Geometrical:'دوران مقيّد (رابطة ثنائية أو حلقة) ← cis/trans أو E/Z',Optical:'chiral center ← صور مرآة بتلف الضوء المستقطب'};
+const pair=(a,b)=>`<div class="pair">${a}<span class="vs">و</span>${b}</div>`;
+const GEN={};
+/* ===== iso ===== */
+GEN['iso-pair']=()=>{const P=[['npentane','isopentane','Chain'],['npentane','neopentane','Chain'],['butane','isobutane','Chain'],['diethylether','methylpropylether','Metamers'],['diethylether','methylisopropylether','Metamers'],
+  ['npropanol','isopropanol','Positional'],['acetone','propanal','Functional'],['propanal','mve','Functional'],
+  [()=>ethaneNewman(0),()=>ethaneNewman(60),'Conformational'],[()=>alkeneSVG('CH3','H','CH3','H'),()=>alkeneSVG('CH3','H','H','CH3'),'Geometrical'],
+  [()=>alkeneSVG('COOH','H','COOH','H'),()=>alkeneSVG('COOH','H','H','COOH'),'Geometrical'],[()=>fischerSVG({top:'CH3',left:'OH',right:'H',bottom:'ET'}),()=>fischerSVG({top:'CH3',left:'H',right:'OH',bottom:'ET'}),'Optical']];
+  const p=pick(P),d=x=>typeof x==='function'?x():SK[x](),ans=p[2];const opts=[ans,...shuffle(TYPES.filter(t=>t!==ans)).slice(0,3)];
+  return mcq('iso-pair','العلاقة بين المركبين دول نوعها إيه؟',opts,0,`<b>${ans}</b>: ${TDEF[ans]}.`,pair(d(p[0]),d(p[1])))};
+const TERMS=[['Same molecular formula, same connectivity, but differ in arrangement of atoms in space','Stereoisomers',['Constitutional isomers','Metamers','Tautomers']],
+ ['Same molecular formula but differ in physical and chemical properties (in most cases)','Isomers',['Enantiomers','Conformers','Polymers']],
+ ['Same molecular formula but atoms connected in a different order','Constitutional isomers',['Stereoisomers','Conformational isomers','Enantiomers']],
+ ['Isomers result from rotation about single bond or ring flipping','Conformational isomers',['Geometrical isomers','Optical isomers','Positional isomers']],
+ ['The least stable, highly energetic conformation of ethane (torsional strain)','Eclipsed',['Staggered','Anti','Chair']],
+ ['The more stable, least energetic conformation of ethane','Staggered',['Eclipsed','Boat','Planar']],
+ ['Constitutional isomers that differ in carbon skeleton (C & H only)','Chain isomers',['Metamers','Functional isomers','Positional isomers']],
+ ['Constitutional isomers that differ in skeleton containing C, H, N, O, S','Metamers',['Chain isomers','Tautomers','Positional isomers']],
+ ['Constitutional isomers with the functional group at a different position','Positional isomers',['Functional isomers','Chain isomers','Metamers']],
+ ['Constitutional isomers that differ in the functional group','Functional isomers',['Positional isomers','Metamers','Chain isomers']]];
+GEN['iso-term']=()=>{const t=pick(TERMS);return mcq('iso-term',`<span class="en">${t[0]}</span>`,[t[1],...t[2]],0,`المصطلح العلمي: <b>${t[1]}</b>.`,null,{html:true})};
+const FLOW=[['نفس الصيغة الجزيئية، بس الذرات متوصلة بترتيب مختلف','Constitutional isomers'],['نفس الترتيب، وبيتحولوا لبعض بالدوران حوالين رابطة أحادية','Conformational isomers'],
+ ['نفس الترتيب، مش بيتحولوا لبعض، والسبب دوران مقيّد','Geometrical (cis/trans)'],['نفس الترتيب، صور مرآة ومش بيتطابقوا','Enantiomers'],['نفس الترتيب، مش صور مرآة ومش بيتطابقوا','Diastereomers']];
+GEN['iso-flow']=()=>{const f=pick(FLOW);return mcq('iso-flow',`مركبين: ${f[0]}. يبقوا إيه؟`,[f[1],...shuffle(FLOW.filter(x=>x!==f).map(x=>x[1])).slice(0,3)],0,`ده مسار الـ Summary chart في محاضرة 8: <b>${f[1]}</b>.`)};
+const BIO=[['(R)-carvone ريحته شبه إيه؟','Spearmint (النعناع)',['Caraway (الكراوية)','Lemon','مالوش ريحة'],'(R)-carvone ريحته spearmint و (S)-carvone ريحته caraway.'],
+ ['في الـ Thalidomide، أنهي enantiomer كان teratogenic؟','(S)-enantiomer',['(R)-enantiomer','الاتنين','ولا واحد'],'الـ (R) هو الفعّال، والـ (S) هو اللي teratogenic.'],
+ ['ليه فصل الـ enantiomers بتوع Thalidomide قبل الاستخدام مش مفيد؟','لأنهم بيتحولوا لبعض جوه الجسم',['لأنهم ليهم نفس السُمّية','لأن الفصل مستحيل كيميائيًا','لأن الجسم مبيمتصش غير واحد'],'تحت الظروف البيولوجية الأيزومرز بتتحول لبعض (interconvert)، فالفصل قبل الاستخدام ineffective.'],
+ ['أنهي جلوكوز بيستخدمه الجسم؟','D-Glucose',['L-Glucose','الاتنين بنفس الدرجة','ولا واحد'],'الـ D-glucose هو الشائع الاستخدام، والـ L-glucose مش مستخدم خالص.'],
+ ['Conformational isomers ينفع نفصلهم عن بعض؟','لأ، مينفعش نفصلهم',['أيوه بسهولة','أيوه بالتقطير بس','أيوه بالبولاريميتر'],'الـ conformers بيتحولوا لبعض باستمرار، فمينفعش يتفصلوا. أما الـ configurational فينفع يتفصلوا.'],
+ ['Configurational isomers (geometrical & optical)…','مش بيتحولوا لبعض وينفع يتفصلوا',['بيتحولوا لبعض بالدوران','مينفعش يتفصلوا','دايمًا ليهم نفس الخواص'],'مش بيتحولوا لبعض، فينفع نفصلهم (Different isomers can be separated).']];
+GEN['iso-bio']=()=>{const b=pick(BIO);return mcq('iso-bio',b[0],[b[1],...b[2]],0,b[3])};
+/* ===== rep ===== */
+const REPQ=[['الـ wedge (المثلث المصمت) معناه إن الرابطة…','فوق مستوى الورقة (ناحيتك)',['تحت مستوى الورقة','في مستوى الورقة','رابطة ثنائية']],
+ ['الـ dash (الخطوط المتقطعة) معناها إن الرابطة…','تحت مستوى الورقة (بعيد عنك)',['فوق مستوى الورقة','في مستوى الورقة','رابطة هيدروجينية']],
+ ['الخط العادي في الـ flying-wedge معناه…','الرابطة في مستوى الورقة',['فوق الورقة','تحت الورقة','رابطة ضعيفة']],
+ ['في Fischer projection، الخطوط الأفقية (horizontal)…','فوق مستوى الورقة (ناحيتك)',['تحت مستوى الورقة','في مستوى الورقة','ملهاش معنى فراغي']],
+ ['في Fischer projection، الخطوط الرأسية (vertical)…','تحت مستوى الورقة (بعيد عنك)',['فوق مستوى الورقة','في مستوى الورقة','ناحيتك']],
+ ['في Newman projection انت بتبص منين؟','على امتداد رابطة C–C',['من فوق الجزيء','من جنب الرابطة','من ناحية الهيدروجين']],
+ ['في Newman، الدايرة الكبيرة بتمثل…','الكربون اللي ورا',['الكربون اللي قدام','ذرة الأكسجين','الإلكترونات']],
+ ['Stereochemistry هي كيمياء في…','Three dimensions',['Two dimensions','One dimension','Time']]];
+GEN['rep-meaning']=()=>{const q=pick(REPQ);return mcq('rep-meaning',q[0],[q[1],...q[2]],0,`الإجابة: <b>${q[1]}</b>.`)};
+GEN['rep-type']=()=>{const T=[['Fischer projection',()=>fischerSVG({top:'COOH',left:'H',right:'OH',bottom:'CH3'})],['Flying-wedge formula',()=>wedgeSVG({inUp:'CH3',inDown:'OH',wedge:'Br',dash:'H'},wedgeTemplate(false,false))],['Newman projection',()=>ethaneNewman(0)]];
+  const t=pick(T);return mcq('rep-type','الرسم ده اسمه إيه؟',[t[0],...T.filter(x=>x!==t).map(x=>x[0]),'Skeletal (zig-zag)'],0,`ده <b>${t[0]}</b>.`,t[1]())};
+GEN['rep-3dfischer']=()=>{const ks=randomGroups(4),as={};SLOTS.forEach((s,i)=>as[s]=ks[i]);const swaps=[['top','bottom'],['left','right'],['top','left'],['top','right'],['bottom','left'],['bottom','right']];
+  const outs=[as];shuffle(swaps).slice(0,3).forEach(([a,b])=>{const n={...as};[n[a],n[b]]=[n[b],n[a]];outs.push(n)});
+  const q=mcq('rep-3dfischer','لف الجزيء بصباعك: أنهي Fischer بيمثّله بالظبط؟',outs.map(x=>fischerSVG(x)),0,'دوّر الجزيء لحد ما اتنين يبقوا ورا (رأسي) واتنين قدام (أفقي) ← ده الـ Fischer. أي تبديل لمكان مجموعتين بيدّيك الـ enantiomer مش نفس الجزيء.',null,{html:true,cols:2});
+  q.sig='3df'+JSON.stringify(as);q.v3=host=>{v3Mount(host,root=>{buildCenter(root,as);root.quaternion.setFromEuler(new THREE.Euler(rnd(-2,2),rnd(-3,3),rnd(-2,2)))})};return q};
+/* ===== conf ===== */
+const BUT={0:'Anti',60:'Eclipsed (CH₃/H)',120:'Gauche',180:'Fully eclipsed (CH₃/CH₃)',240:'Gauche',300:'Eclipsed (CH₃/H)'};
+GEN['conf-newman']=()=>{const th=pick([0,60,120,180,240,300]),ans=BUT[th];const opts=['Anti','Gauche','Eclipsed (CH₃/H)','Fully eclipsed (CH₃/CH₃)'];
+  const ex={Anti:'الـ CH₃ عكس بعض 180° ← no strain، أكتر واحدة stable.',Gauche:'الـ CH₃ جنب بعض 60° وهي staggered ← steric strain (3.8 kJ/mol).','Eclipsed (CH₃/H)':'eclipsed: CH₃ قصاد H ← torsional + steric strain (16 kJ/mol).','Fully eclipsed (CH₃/CH₃)':'الـ CH₃ قصاد CH₃ ← أعلى طاقة وأقل stability (19 kJ/mol).'}[ans];
+  return mcq('conf-newman','الكونفورميشن ده للبيوتان (حوالين C2–C3) اسمه إيه؟',opts,opts.indexOf(ans),ex,butaneNewman(th))};
+GEN['conf-ethane']=()=>{const ecl=R_()<.5;return mcq('conf-ethane','الكونفورميشن ده للإيثان؟',['Eclipsed','Staggered','Gauche','Chair'],ecl?0:1,ecl?'Eclipsed: الروابط قصاد بعض ← torsional strain، أعلى طاقة (12 kJ/mol) وأقل stability.':'Staggered: الروابط في النص بين بعض ← أقل torsional strain، أكتر stable.',ethaneNewman(ecl?60:0))};
+const STR=[['Angle strain بيحصل لما…','الزاوية تبقى أقل أو أكتر من 109.5°',['الروابط تبقى eclipsed','مجموعات كبيرة تقرب من بعض','الحلقة تبقى chair']],
+ ['Torsional (eclipsed) strain سببه…','تنافر إلكترونات الروابط وهي eclipsed',['الزاوية مش 109.5°','وجود رابطة ثنائية','الـ hydrogen bonding']],
+ ['Steric strain سببه…','مجموعات كبيرة (bulky) قريبة من بعض',['الزاوية 120°','الدوران الحر','وجود حلقة خماسية']],
+ ['Gauche butane فيه نوع strain إيه؟','Steric strain',['Torsional strain بس','Angle strain','No strain']],
+ ['أنهي كونفورميشن للبيوتان no strain وأكتر stable؟','Anti',['Gauche','Eclipsed','Fully eclipsed']],
+ ['أعلى طاقة في البيوتان (19 kJ/mol)؟','Fully eclipsed (CH₃/CH₃)',['Eclipsed (CH₃/H)','Gauche','Anti']],
+ ['فرق الطاقة بين eclipsed و staggered في الإيثان؟','12 kJ/mol',['3.8 kJ/mol','19 kJ/mol','0 kJ/mol']],
+ ['Eclipsed butane فيه نوع strain إيه؟','Torsional + Steric (Van der Waals)',['Steric بس','Angle strain','No strain']]];
+GEN['conf-strain']=()=>{const q=pick(STR);return mcq('conf-strain',q[0],[q[1],...q[2]],0,`<b>${q[1]}</b>.`)};
+const RING=[['الـ conformer السائد (predominant) للهكسان الحلقي؟','Chair',['Boat','Planar','Envelope']],
+ ['الـ Boat form فيها إيه؟','Steric strain بين الـ flagpole hydrogens',['Angle strain شديد 120°','كل الروابط staggered','No strain خالص']],
+ ['الـ Planar cyclohexane فيها إيه؟','Angle strain شديد (120°) وكل الروابط eclipsed',['No angle strain','Flagpole interaction بس','كل الروابط staggered']],
+ ['الـ Chair form…','No angle strain وكل الروابط staggered',['فيها eclipsed عند رابطتين','فيها flagpole hydrogens','زاويتها 120°']],
+ ['الـ Boat form فيها eclipsed strain عند…','رابطتين',['كل الروابط','ولا رابطة','رابطة واحدة']],
+ ['زوايا الـ cyclopentane (خماسي مستوي)؟','108° ← angle strain قليل جدًا',['120°','90°','60°']],
+ ['ليه الـ envelope cyclopentane أثبت من المستوية؟','لأن المستوية فيها eclipsing strain كبير',['لأن المستوية فيها angle strain شديد','لأن الـ envelope فيها رابطة ثنائية','لأن الـ envelope زاويتها 120°']]];
+GEN['conf-ring']=()=>{const q=pick(RING);return mcq('conf-ring',q[0],[q[1],...q[2]],0,`<b>${q[1]}</b>.`)};
+/* ===== geo ===== */
+const AG=['H','CH3','Cl','Br','I','F','COOH','ET','CHO'];
+function priNums(a,b){return cmpG(a,b)<0?[1,2]:[2,1]}
+GEN['geo-has']=()=>{const dupL=R_()<.3,dupR=!dupL&&R_()<.3;const pk=n=>shuffle(AG).slice(0,n);let L=pk(2),Rr=pk(2);if(dupL)L=[L[0],L[0]];if(dupR)Rr=[Rr[0],Rr[0]];
+  const has=L[0]!==L[1]&&Rr[0]!==Rr[1];return mcq('geo-has','المركب ده ليه geometrical isomers؟',['أيوه','لأ'],has?0:1,has?'كل كربونة في الرابطة الثنائية عليها مجموعتين مختلفتين ← فيه geometrical isomerism.':'فيه كربونة عليها مجموعتين زي بعض ← مفيش geometrical isomers.',alkeneSVG(L[0],L[1],Rr[0],Rr[1]),{keep:true})};
+GEN['geo-cis']=()=>{const M=[['CH3','H','2-butene'],['COOH','H','butenedioic acid'],['Cl','H','1,2-dichloroethene']],m=pick(M),cis=R_()<.5,up=R_()<.5;
+  const a=up?[m[0],m[1]]:[m[1],m[0]],b=cis?a:[a[1],a[0]];const name=m[2]==='butenedioic acid'?(cis?'Maleic acid':'Fumaric acid'):'';
+  return mcq('geo-cis','ده cis ولا trans؟',['cis','trans'],cis?0:1,`المجموعتين الكبار (${glab(m[0])}) ${cis?'في نفس الناحية ← cis (= Z هنا)':'في ناحيتين عكس بعض ← trans (= E هنا)'}${name?` — ده <b>${name}</b>.`:'.'}`,alkeneSVG(a[0],a[1],b[0],b[1]),{keep:true})};
+function ezQ(L,Rr,o={}){const nl=priNums(L[0],L[1]),nr=priNums(Rr[0],Rr[1]);const z=(nl[0]===1)===(nr[0]===1);
+  const ex=`شمال: ${glab(L[nl[0]===1?0:1])} > ${glab(L[nl[0]===1?1:0])}. يمين: ${glab(Rr[nr[0]===1?0:1])} > ${glab(Rr[nr[0]===1?1:0])}. المجموعتين رقم 1 ${z?'في نفس الناحية ← <b>Z</b>':'في ناحيتين عكس بعض ← <b>E</b>'}.`;
+  return mcq('geo-ez',o.p||'الإيزومر ده E ولا Z؟',['E','Z'],z?1:0,ex,(o.pre||'')+alkeneSVG(L[0],L[1],Rr[0],Rr[1]),{keep:true})}
+GEN['geo-ez']=()=>{if(R_()<.18)return pick([()=>ezQ(['F','COOH'],['CH3','Br'],{p:'(سؤال الدكتور) The following compound could be assigned as…'}),()=>ezQ(['H','CH3'],['Cl','CH3']),()=>ezQ(['CH3','Br'],['CH3','H'])])();
+  const g=shuffle(AG).slice(0,4);return ezQ([g[0],g[1]],[g[2],g[3]])};
+GEN['geo-pri']=()=>{let a,b;do{a=pick(GKEYS);b=pick(GKEYS)}while(a===b||cmpG(a,b)===0);const hi=cmpG(a,b)<0?a:b,lo=hi===a?b:a;
+  return mcq('geo-pri','مين ليه أولوية (priority) أعلى؟',[glab(a),glab(b)],a===hi?0:1,whyPri(hi,lo),`<div class="duel"><span style="color:${gcol(a)}">${glab(a)}</span><b>⚔</b><span style="color:${gcol(b)}">${glab(b)}</span></div>`,{keep:true})};
+const GEOF=[['أنهي أثبت: cis ولا trans؟ وليه؟','Trans، لأن المجموعات الكبيرة بعيد عن بعض',['Cis، لأن المجموعات جنب بعض','الاتنين نفس الثبات','Cis، لأن فيه steric repulsion']],
+ ['الأيزومرية الهندسية بتحصل في مركبات فيها…','Restricted rotation (alkenes و cyclic compounds)',['Free rotation حوالين رابطة أحادية','Chiral carbon','Plane of symmetry']],
+ ['نستخدم E/Z بدل cis/trans لما…','الأربع مجموعات على الكربونتين مختلفين',['يكون فيه مجموعتين متطابقين','المركب حلقي','المركب فيه chiral carbon']],
+ ['Z معناها…','المجموعتين الأعلى أولوية في نفس الناحية',['المجموعتين الأعلى أولوية عكس بعض','المركب chiral','المجموعتين الأصغر في نفس الناحية']],
+ ['في الـ CIP، الرابطة الثنائية C=O بتتحسب…','كأن الكربون متوصل بـ 2 أكسجين',['كأنها رابطة أحادية','بتتجاهل','كأن الأكسجين متوصل بـ 3 كربون']],
+ ['ترتيب الأولوية حسب الرقم الذري:','I > Br > Cl > F > O > N > C > H',['H > C > N > O > F','F > Cl > Br > I > O','C > N > O > H > F']]];
+GEN['geo-fact']=()=>{const q=pick(GEOF);return mcq('geo-fact',q[0],[q[1],...q[2]],0,`<b>${q[1]}</b>.`)};
+/* ===== chir ===== */
+GEN['chir-center']=()=>{let ks=randomGroups(4);if(R_()<.45){ks[pick([1,2,3])]=ks[0]}const as={top:ks[0],bottom:ks[1],left:ks[2],right:ks[3]};const chiral=new Set(ks).size===4;
+  return mcq('chir-center','الكربون اللي في النص ده chiral؟',['Chiral','Achiral'],chiral?0:1,chiral?'متوصل بـ 4 مجموعات مختلفة (sp³) ← chiral carbon.':'فيه مجموعتين زي بعض ← مش chiral.',fischerSVG(as,{center:true}),{keep:true})};
+const CNT=[[['CH₃','–','CH(OH)','–','CH₂','–','CH₃'],[2],'Butan-2-ol: C2 عليه H و OH و CH₃ و C₂H₅.'],[['HOOC','–','CH(OH)','–','CH(OH)','–','COOH'],[2,4],'Tartaric acid: فيه 2 chiral centers (سؤال الدكتور).'],
+ [['CH₃','–','CH₂','–','CH₂','–','CH₃'],[],'Butane: مفيش ولا كربون عليه 4 مجموعات مختلفة.'],[['HOCH₂','–','CH(OH)','–','CHO'],[2],'Glyceraldehyde: الكربون اللي في النص chiral.'],
+ [['HOCH₂','–','CH(OH)','–','CH₂OH'],[],'Glycerol: الكربون اللي في النص عليه CH₂OH مرتين ← مش chiral.'],[['CH₃','–','CH(NH₂)','–','COOH'],[2],'Alanine: الكربون اللي عليه NH₂ chiral.'],
+ [['CH₃','–','CHBr','–','CHCl','–','CH₃'],[2,4],'2-Bromo-3-chlorobutane: الكربونتين اللي في النص chiral.'],[['CH₃CH₂','–','CHCl','–','CH₂CH₃'],[],'3-Chloropentane: عليه ethyl مرتين ← مش chiral.'],
+ [['CH₃CH₂','–','CH(CH₃)','–','CH₂CH₂CH₃'],[2],'3-Methylhexane: عليه H و CH₃ و ethyl و propyl ← chiral.'],[['CH₃','–','CH(OH)','–','COOH'],[2],'Lactic acid: chiral center واحد.'],
+ [['CH₃','–','C(CH₃)Br','–','CH₂CH₃'],[],'عليه CH₃ مرتين ← مش chiral.'],[['CH₃','–','CBr(CH₂CH₃)','–','CH₂CH₂CH₃'],[2],'مثال الدكتور: عليه CH₃ و Br و ethyl و propyl ← asymmetric carbon.']];
+GEN['chir-count']=()=>{const c=pick(CNT);return{type:'tap',topic:'chir-count',prompt:'دوس على كل كربون chiral (أو "مفيش" لو مفيش)، وبعدين "تأكيد".',tokens:c[0],ans:c[1],ex:c[2]}};
+const OPT=[['جهاز قياس تأثير المركبات على الضوء المستقطب اسمه…','Polarimeter',['Spectrophotometer','pH meter','Refractometer']],
+ ['المركب اللي بيلف الضوء المستقطب مع عقارب الساعة اسمه…','Dextrorotatory (+) أو d',['Levorotatory (−) أو l','Racemic','Meso']],
+ ['Levorotatory (l) معناها…','بيلف الضوء عكس عقارب الساعة (−)',['بيلف مع عقارب الساعة (+)','مبيلفش الضوء','D-configuration']],
+ ['عشان المركب يبقى optically active لازم…','Chiral carbon + مفيش plane of symmetry',['Chiral carbon بس','Plane of symmetry','رابطة ثنائية']],
+ ['Chiral carbon هو…','كربون sp³ متوصل بـ 4 مجموعات مختلفة',['كربون sp² متوصل بـ 3 مجموعات','كربون عليه 2 هيدروجين','كربون في رابطة ثلاثية']],
+ ['Plane of symmetry هو…','مستوى وهمي بيقسم الجزيء لنصين صورة مرآة لبعض',['مستوى الورقة','محور الدوران','رابطة ثنائية']],
+ ['(سؤال الدكتور) أنهي مركب optically active؟','trans-1,2-Dimethylcyclopropane',['cis-1,2-Dimethylcyclopropane','CH₃CFCl₂','Benzene']],
+ ['Acetaldehyde (CH₃CHO) chiral؟','لأ، الكربون عليه 3 ذرات بس (sp²)',['أيوه','أيوه لأنه فيه O','حسب الحرارة']],
+ ['Meso compounds نشاطها الضوئي…','Optically inactive بسبب internal compensation',['Dextrorotatory','Levorotatory','بتلف الضوء ضعف']]];
+GEN['chir-opt']=()=>{const q=pick(OPT);return mcq('chir-opt',q[0],[q[1],...q[2]],0,`<b>${q[1]}</b>.`)};
+GEN['chir-3d']=()=>{let ks=randomGroups(4);const ch=R_()<.5;if(!ch)ks[pick([1,2,3])]=ks[0];const as={};SLOTS.forEach((s,i)=>as[s]=ks[i]);
+  const q=mcq('chir-3d','لف الجزيء: الكربون اللي في النص chiral؟',['Chiral','Achiral'],ch?0:1,ch?'4 مجموعات مختلفة ← chiral، وصورته في المراية مش هتنطبق عليه.':'فيه مجموعتين زي بعض ← achiral، وصورته في المراية تنطبق عليه.',null,{keep:true});
+  q.sig='c3'+JSON.stringify(as);q.v3=host=>v3Mount(host,root=>{buildCenter(root,as);root.quaternion.setFromEuler(new THREE.Euler(rnd(-2,2),rnd(-3,3),rnd(-1,1)))});return q};
+/* ===== rs ===== */
+function distinct4(){return randomGroups(4)}
+GEN['rs-rank']=()=>{const ks=distinct4();return{type:'rank',topic:'rs-rank',prompt:'رتّب المجموعات من الأعلى أولوية (1) للأقل (4): دوس عليهم بالترتيب.',keys:shuffle(ks),ans:byPri(ks),
+  ex:'الترتيب: '+prc(byPri(ks))+'<br>القاعدة: الرقم الذري لأول ذرة، ولو اتعادلوا نشوف الذرات اللي بعدها.'}};
+GEN['rs-3d']=()=>{const ks=distinct4(),as={};SLOTS.forEach((s,i)=>as[s]=ks[i]);const ans=molRS(as,FC),ord=byPri(ks);
+  const q=mcq('rs-3d','لف الجزيء وحدد: R ولا S؟',['R','S'],ans==='R'?0:1,`${prc(ord)}<br>لما رقم 4 يبقى بعيد عنك، اللفة 1→2→3 ${ans==='R'?'مع عقارب الساعة ← <b>R</b>':'عكس عقارب الساعة ← <b>S</b>'}.`,null,{keep:true});
+  q.sig='rs3'+JSON.stringify(as);q.v3=host=>v3Mount(host,root=>{const m=buildCenter(root,as);root.quaternion.setFromEuler(new THREE.Euler(rnd(-2,2),rnd(-3,3),rnd(-1,1)));q.model={as,m,ord}});q.rs3d=true;return q};
+const LECW=[[{dash:'H',inUp:'CH3',wedge:'Br',inDown:'OH'},false,false,'b'],[{wedge:'H',inUp:'CH3',dash:'Br',inDown:'COOH'},false,true,'c'],[{wedge:'H',inUp:'CH3',dash:'Br',inDown:'ET'},false,true,'e'],[{wedge:'H',inUp:'CH3',dash:'Br',inDown:'VIN'},false,true,'f']];
+GEN['rs-wedge']=()=>{let as,T,tag='';if(R_()<.25){const l=pick(LECW);as=l[0];T=wedgeTemplate(l[1],l[2]);tag=`(سؤال الدكتور Q1-${l[3]}) `}
+  else{const ks=distinct4();as={inUp:ks[0],inDown:ks[1],wedge:ks[2],dash:ks[3]};T=wedgeTemplate(R_()<.5,R_()<.5)}
+  const e=rsExplain(as,T,'wedge');return mcq('rs-wedge',tag+'حدد الـ configuration: R ولا S؟',['R','S'],e.ans==='R'?0:1,e.txt,wedgeSVG(as,T),{keep:true})};
+const LECF=[[{top:'COOH',left:'H',right:'OH',bottom:'CH2OH'},'(سؤال الدكتور Q1-a) '],[{top:'CHO',left:'H',right:'OH',bottom:'CH2OH'},'D-Glyceraldehyde: '],[{top:'COOH',left:'NH2',right:'H',bottom:'CH3'},'L-Alanine: '],[{top:'OH',left:'COOH',right:'CH3',bottom:'H'},'(مثال المحاضرة) '],[{top:'OH',left:'H',right:'CH3',bottom:'COOH'},'(مثال المحاضرة) ']];
+GEN['rs-fischer']=()=>{let as,tag='';if(R_()<.28){const l=pick(LECF);as=l[0];tag=l[1]}else{const ks=distinct4();as={};SLOTS.forEach((s,i)=>as[s]=ks[i])}
+  const e=rsExplain(as,FC,'fischer');return mcq('rs-fischer',tag+'حدد الـ configuration: R ولا S؟',['R','S'],e.ans==='R'?0:1,e.txt,fischerSVG(as),{keep:true})};
+const RSR=[['في Fischer، لو أقل أولوية (4) على الخط الأفقي…','نحسب ونعكس الإجابة',['نحسب عادي','المركب achiral','لازم نرسمه wedge']],
+ ['في Fischer، لو رقم 4 على الخط الرأسي…','نحسب عادي (as calculated)',['نحسب ونعكس','نبدّل الرأسي بالأفقي','نتجاهل رقم 1']],
+ ['لو رقم 4 على wedge (فوق الورقة)…','نحسب ونعكس الإجابة',['نحسب عادي','المركب meso','الإجابة دايمًا R']],
+ ['لو رقم 4 على dash (تحت الورقة)…','نحسب عادي',['نحسب ونعكس','الإجابة دايمًا S','مينفعش نحسب']],
+ ['اللفة 1→2→3 مع عقارب الساعة (ورقم 4 بعيد عنك) يبقى…','R',['S','E','Z']],
+ ['R و S بيوصفوا…','Absolute configuration',['Relative configuration','اتجاه دوران الضوء','نوع الرابطة']],
+ ['هل R معناها إن المركب dextrorotatory (+)؟','لأ، مفيش علاقة مباشرة بين R/S و +/−',['أيوه دايمًا','أيوه في الأحماض بس','لأ، R معناها levorotatory']]];
+GEN['rs-rule']=()=>{const q=pick(RSR);return mcq('rs-rule',q[0],[q[1],...q[2]],0,`<b>${q[1]}</b>.`)};
+/* ===== dia ===== */
+const M2=[{n:'Tartaric acid',top:'COOH',bot:'COOH',x:'OH',sym:true},{n:'2,3-Dibromobutane',top:'CH₃',bot:'CH₃',x:'Br',sym:true},{n:'2,3-Dibromopentane',top:'CH₃',bot:'CH₂CH₃',x:'Br',sym:false},{n:'2,3,4-Trihydroxybutanal',top:'CHO',bot:'CH₂OH',x:'OH',sym:false}];
+const rowsOf=(m,c)=>c.map(s=>s==='R'?['H',m.x]:[m.x,'H']);
+const RELN={identical:'Identical (نفس المركب)',enantiomers:'Enantiomers',diastereomers:'Diastereomers'};
+GEN['dia-rel']=()=>{const m=pick(M2),r=()=>[pick(['R','L']),pick(['R','L'])];let A=r(),B=r();if(R_()<.4)B=[FL(A[0]),FL(A[1])];const rel=rel2(A,B,m.sym);
+  const ex={identical:m.sym&&!(A[0]===B[0]&&A[1]===B[1])?'لو لفّيت واحد 180° في مستوى الورقة هيطابق التاني ← نفس المركب (ده meso).':'نفس الترتيب بالظبط ← نفس المركب.',enantiomers:'كل مجموعة اتقلبت للناحية التانية ← صور مرآة ومش بيتطابقوا ← enantiomers.',diastereomers:'مش صور مرآة ومش بيتطابقوا (اتقلب center واحد بس) ← diastereomers.'}[rel];
+  return mcq('dia-rel',`<span class="en">${m.n}</span>: العلاقة بين الاتنين دول؟`,[RELN.identical,RELN.enantiomers,RELN.diastereomers],['identical','enantiomers','diastereomers'].indexOf(rel),ex,pair(fischerMultiSVG(m.top,m.bot,rowsOf(m,A)),fischerMultiSVG(m.top,m.bot,rowsOf(m,B))),{keep:true})};
+GEN['dia-meso']=()=>{const m=pick(M2.filter(x=>x.sym)),A=[pick(['R','L']),pick(['R','L'])],me=isMeso(A,true);
+  return mcq('dia-meso',`<span class="en">${m.n}</span>: الفيشر ده meso؟`,['أيوه meso (optically inactive)','لأ، chiral (optically active)'],me?0:1,me?'فيه plane of symmetry أفقي: النص اللي فوق صورة مرآة للي تحت ← meso، optically inactive.':'مفيش plane of symmetry ← الجزيء chiral و optically active.',fischerMultiSVG(m.top,m.bot,rowsOf(m,A)),{keep:true})};
+const NQ=[['Butan-2-ol (CH₃CH(OH)CH₂CH₃)',1],['2,3-Dibromopentane',2],['Glucose (open chain)، فيه 4 chiral centers',4],['HOOC–CH(OH)Br… مثال الدكتور: 2 chiral centers',2],['مركب فيه 3 chiral centers (مفيش meso)',3],['Glycerol',0],['مثال الدكتور: 4 chiral carbons',4]];
+GEN['dia-n']=()=>{const q=pick(NQ),n=q[1],v=Math.pow(2,n);const opts=[...new Set([v,n*2||2,v*2,n+1,Math.max(1,v/2)])].filter(x=>x!==v).slice(0,3);
+  return mcq('dia-n',`أقصى عدد stereoisomers لـ ${q[0]}؟`,[String(v),...opts.map(String)],0,`عدد الـ chiral centers = ${n} ← 2<sup>n</sup> = 2<sup>${n}</sup> = <b>${v}</b>.`)};
+GEN['dia-dl']=()=>{const n=pick([1,1,2,3,4]),rows=Array.from({length:n},()=>pick(['R','L']));const dl=sugarDL(rows);
+  return mcq('dia-dl',n===1?'Glyceraldehyde ده D ولا L؟':'السكر ده D ولا L؟',['D','L'],dl==='D'?0:1,`بنبص على الـ OH في <b>آخر chiral carbon</b> (أبعد واحد عن CHO): ${dl==='D'?'على اليمين ← D':'على الشمال ← L'}.`,fischerMultiSVG('CHO','CH₂OH',rows.map(s=>s==='R'?['H','OH']:['HO','H']),{mark:rows.map((_,i)=>i===n-1)}),{keep:true})};
+const DF=[['Racemic mixture هو…','خليط بنسب متساوية من الـ 2 enantiomers',['خليط من diastereomers','مركب meso','enantiomer واحد نقي']],['رمز الـ racemic mixture…','(±) أو (d,l)',['(R,S) بس','D/L','E/Z']],
+ ['الـ racemic mixture نشاطها الضوئي…','Optically inactive (الدورانات بتلغي بعض)',['Dextrorotatory','Levorotatory','ضعف أي enantiomer']],['خليط متساوي من (+) و (−)-lactic acid (+3.82° و −3.82°) هيدّي دوران…','صفر',['+3.82°','−7.64°','+7.64°']],
+ ['الـ Enantiomers خواصهم…','متطابقة ماعدا تعاملهم مع الضوء المستقطب والـ chiral reagents',['مختلفة تمامًا','متطابقة في كل حاجة','مختلفة في الكثافة بس']],
+ ['الـ Diastereomers خواصهم…','مختلفة فيزيائيًا وكيميائيًا',['متطابقة تمامًا','مختلفة في الضوء بس','زي الـ enantiomers']],
+ ['D و L بيوصفوا…','Relative configuration',['Absolute configuration','اتجاه الدوران','عدد الـ chiral centers']],
+ ['المركب المرجعي في نظام D/L…','Glyceraldehyde',['Glucose','Lactic acid','Tartaric acid']],['عيب نظام D/L…','بيحدد configuration لـ stereocenter واحد بس',['مبيشتغلش مع السكريات','بيحتاج polarimeter','بيدّي نتيجة عكس R/S']],
+ ['الحرف d في (d,l) معناه…','Dextrorotatory (اتجاه دوران الضوء)',['D-configuration','Diastereomer','Double bond']],['Meso compound هو…','عنده 2 chiral centers أو أكتر بس optically inactive بسبب internal plane of symmetry',['أي مركب فيه رابطة ثنائية','enantiomer نقي','مركب مفيهوش chiral centers']],
+ ['الـ racemic mixture بتتكوّن غالبًا لما…','مركب achiral يتحول لـ chiral في تفاعل',['مركب meso يتسخن','enantiomer يتبلور','نزود polarimeter']]];
+GEN['dia-fact']=()=>{const q=pick(DF);return mcq('dia-fact',q[0],[q[1],...q[2]],0,`<b>${q[1]}</b>.`)};
+/* ===== sn ===== */
+const SNQ=[['(سؤال الدكتور) الـ rate determining step في SN1…','Formation of carbocation',['Nucleophile concentration','Backside attack','Formation of transition state']],
+ ['(سؤال الدكتور) أنهي جملة صح عن SN2؟','Leads to inversion of configuration',['Leads to racemic mixture','First order reaction','None of them']],
+ ['ناتج SN1 من الناحية الفراغية…','Racemic (50% inversion و 50% retention)',['Inversion بس','Retention بس','Meso']],['الـ SN2 بيحصل في…','خطوة واحدة (one step)',['خطوتين','3 خطوات','بدون nucleophile']],
+ ['الـ nucleophile في SN2 بيهاجم منين؟','من الخلف (backside)، بعيد عن الـ leaving group',['من نفس ناحية الـ leaving group','من فوق المستوى','من الناحيتين بالتساوي']],
+ ['ترتيب التفاعلية في SN2…','CH₃X > 1ry > 2ry (و 3ry مش مناسب)',['3ry > 2ry > 1ry','2ry > 3ry > 1ry','كلهم زي بعض']],['ترتيب التفاعلية في SN1…','3ry > 2ry (و 1ry و CH₃X مش مناسبين)',['1ry > 2ry > 3ry','CH₃X الأسرع','كلهم زي بعض']],
+ ['الـ SN1 rate بيعتمد على…','تركيز الـ substrate بس [RX] (1st order)',['تركيز الـ nucleophile بس','الاتنين (2nd order)','الحرارة بس']],
+ ['الـ intermediate في SN1…','Carbocation',['Transition state بس','Carbanion','Free radical']],['الـ solvent اللي بيسرّع SN2…','Polar aprotic (زي DMSO و acetone)',['Polar protic (زي الماء)','Non-polar','مفيش تأثير']],
+ ['العامل المحدد في SN2…','Steric hindrance في R',['ثبات الـ carbocation','قوة الضوء','الـ leaving group بس']],['قوة الـ nucleophile في SN1…','مش مهمة',['لازم يكون قوي جدًا','لازم يكون ضعيف','بتحدد السرعة']]];
+GEN['sn']=()=>{const q=pick(SNQ);return mcq('sn',q[0],[q[1],...q[2]],0,`<b>${q[1]}</b>.`)};
+/* topic mix per world */
+const WTOP={iso:['iso-pair','iso-pair','iso-term','iso-flow','iso-bio'],rep:['rep-meaning','rep-meaning','rep-type','rep-3dfischer','rep-3dfischer'],conf:['conf-newman','conf-newman','conf-ethane','conf-strain','conf-ring','conf-ring'],
+ geo:['geo-has','geo-cis','geo-ez','geo-ez','geo-pri','geo-fact'],chir:['chir-center','chir-count','chir-count','chir-opt','chir-3d'],rs:['rs-rank','rs-3d','rs-wedge','rs-wedge','rs-fischer','rs-fischer','rs-rule'],
+ dia:['dia-rel','dia-rel','dia-meso','dia-n','dia-dl','dia-fact','dia-fact'],sn:['sn']};
+function buildSet(topics,n){const out=[],seen=new Set();let guard=0;while(out.length<n&&guard++<400){const q=GEN[pick(topics)]();const sig=q.sig||(q.prompt+'|'+(q.vis||'')+(q.tokens||'')+(q.keys||'')+(q.ex||''));if(seen.has(sig))continue;seen.add(sig);out.push(q)}return out}
+/* ===== question bank (sheet) ===== */
+const BQ1=[['Stereoisomers have the same ___ and the same ___, but they differ in the ___ of their atoms in space.','molecular formula / connectivity / arrangement',['molecular formula / arrangement / connectivity','connectivity / functional group / molecular formula','physical properties / molecular formula / connectivity']],
+ ['The types of constitutional isomers are: chain, ___, ___, and ___.','metamers / positional / functional',['geometrical / optical / conformational','metamers / optical / functional','positional / geometrical / tautomers']],
+ ['Conformational isomers result from ___ around a single bond or from ___. Such isomers (can / cannot) be separated.','rotation / ring flipping / cannot',['rotation / ring flipping / can','restricted rotation / chirality / cannot','bond breaking / ring opening / can']],
+ ['In ethane, the least stable conformation is the ___ and the most stable is the ___, due to the difference in ___ strain.','eclipsed / staggered / torsional',['staggered / eclipsed / torsional','eclipsed / staggered / angle','gauche / anti / steric']],
+ ['The three types of strain that make a conformer unstable are ___, ___, and ___.','angle / torsional (eclipsing) / steric',['angle / ring / bond','torsional / gauche / flagpole','steric / electronic / chiral']],
+ ['In butane (C2–C3), the most stable conformation is the ___, and the least stable is the ___ conformation in which the two CH₃ groups are opposed.','anti / eclipsed (CH₃ ↔ CH₃)',['gauche / anti','eclipsed / anti','anti / gauche']],
+ ['The most stable conformation of cyclohexane is the ___, in which all C–C–C bond angles are ___.','chair / 109.5°',['boat / 109.5°','planar / 120°','chair / 120°']],
+ ['In the boat conformation of cyclohexane, steric strain occurs between the two ___ hydrogens.','flagpole',['axial','equatorial','eclipsed']],
+ ['Cyclopentane adopts the ___ conformation to reduce eclipsing strain.','envelope',['chair','boat','planar']],
+ ['A trans isomer is generally more stable than the cis isomer because the cis isomer suffers from ___ between the bulky groups.','steric repulsion',['angle strain','hydrogen bonding','free rotation']],
+ ['A compound is optically active if it contains a ___ and lacks a ___.','chiral carbon / plane of symmetry',['plane of symmetry / chiral carbon','double bond / chiral carbon','chiral carbon / double bond']],
+ ['A compound with two or more chiral centers and an internal plane of symmetry is called a ___ compound and is optically ___.','meso / inactive',['meso / active','racemic / active','chiral / inactive']],
+ ['A compound that rotates plane-polarized light to the right is called ___ and is designated ___; the instrument used is the ___.','dextrorotatory / (+) or d / polarimeter',['levorotatory / (−) or l / polarimeter','dextrorotatory / D / spectrophotometer','racemic / (±) / polarimeter']],
+ ['In the CIP system, priority is first assigned according to the ___ of the atom directly attached to the chiral center.','atomic number',['atomic mass','electronegativity','size of the group']],
+ ['In a Fischer projection, if the lowest-priority group is on the horizontal axis, the true configuration is the ___ of the apparent one.','opposite',['same','mirror plane','racemate']],
+ ['A chiral carbon is an ___-hybridized carbon atom attached to ___ different groups.','sp³ / four',['sp² / three','sp³ / three','sp / two']]];
+const BQ2=[['3. Which of the following is NOT a pair of conformational isomers?','cis-2-Butene / trans-2-butene',['Eclipsed / staggered ethane','Chair / boat cyclohexane','Gauche / anti butane'],'cis/trans دول configurational isomers (geometrical)، مش conformational.'],
+ ['4. The least stable conformation of butane (about C2–C3) is:','Eclipsed (CH₃ opposed to CH₃)',['Anti','Gauche','Staggered'],'Fully eclipsed ≈ 19 kJ/mol.'],
+ ['5. The type of strain present in the gauche conformation of butane is:','Steric strain',['Angle strain','Torsional strain only','No strain'],'الـ CH₃ و CH₃ جنب بعض (gauche interaction).'],
+ ['7. Which group has the highest priority?','–CH₂Br',['–CH₃','–CH₂CH₃','–CH₂Cl'],'كلهم أول ذرة C، بعدها: Br > Cl > C ← CH₂Br يكسب.'],
+ ['8. The correct priority order of –OH, –NH₂, –COOH, –CH₃ is:','OH > NH₂ > COOH > CH₃',['OH > COOH > NH₂ > CH₃','NH₂ > OH > COOH > CH₃','COOH > OH > NH₂ > CH₃'],'O > N > C، وبين COOH و CH₃: (O,O,O) > (H,H,H).'],
+ ['9. Which of the following compounds is chiral?','CH₃CHBrCl',['CH₃CH₂Br','CH₃CHO','(CH₃)₂CHBr'],'الكربون عليه 4 مجموعات مختلفة: Br و Cl و CH₃ و H.'],
+ ['10. Planar cyclopentane is less stable mainly because of:','Large eclipsing (torsional) strain',['Large angle strain','Flagpole interaction','Gauche interaction'],'زواياها 108° (angle strain قليل) بس كل الروابط eclipsed.'],
+ ['11. The instrument used to measure optical rotation is a:','Polarimeter',['Spectrophotometer','Refractometer','Calorimeter'],'Polarimeter.'],
+ ['12. A compound that rotates plane-polarized light to the left is called:','Levorotatory (–)',['Dextrorotatory (+)','Meso','Racemic'],'Levorotatory (−) أو l.'],
+ ['13. Fischer: lowest-priority group on the horizontal axis, and 1→2→3 appears clockwise. The configuration is:','S',['R','E','Z'],'الظاهر R، بس رقم 4 أفقي ← نعكس ← S.'],
+ ['15. Compounds with the same connectivity that differ only in the arrangement of atoms in space are:','Stereoisomers',['Constitutional isomers','Tautomers','Metamers'],'Stereoisomers.']];
+function bankSet(){const out=[];
+  BQ1.forEach((q,i)=>out.push(mcq('bank1',`<span class="tag">Q1-${i+1} • Complete</span><span class="en">${q[0]}</span>`,[q[1],...q[2]],0,`الإجابة: <b class="en">${q[1]}</b>`,null,{html:false})));
+  BQ2.forEach(q=>out.push(mcq('bank2',`<span class="tag">Q2 • Choose</span><span class="en">${q[0]}</span>`,[q[1],...q[2]],0,`الإجابة: <b class="en">${q[1]}</b><br>${q[3]}`)));
+  [[['CH3','H'],['H','CH3']],[['Br','Cl'],['I','F']],[['CH3','H'],['Cl','CH3']],[['H','CH3'],['Cl','CH3']],[['ET','CH3'],['H','CH2Cl']]].forEach((p,i)=>{const q=ezQ(p[0],p[1],{p:`<span class="tag">Q3-${i+1} • E or Z</span>حدد الـ configuration: E ولا Z؟`});q.topic='bank3';out.push(q)});
+  [[{top:'CH3',left:'H',right:'Cl',bottom:'Br'},'Q4-A1'],[{top:'CHO',left:'OH',right:'H',bottom:'CH2OH'},'Q4-A2']].forEach(([as,t])=>{const e=rsExplain(as,FC,'fischer');out.push(mcq('bank4',`<span class="tag">${t} • Fischer</span>R ولا S؟`,['R','S'],e.ans==='R'?0:1,e.txt,fischerSVG(as),{keep:true}))});
+  [[{dash:'H',inUp:'CH3',wedge:'Br',inDown:'OH'},false,'Q4-B'],[{wedge:'H',inUp:'CH3',dash:'Br',inDown:'COOH'},true,'Q4-C']].forEach(([as,wu,t])=>{const T=wedgeTemplate(false,wu),e=rsExplain(as,T,'wedge');out.push(mcq('bank4',`<span class="tag">${t} • Flying-wedge</span>R ولا S؟`,['R','S'],e.ans==='R'?0:1,e.txt,wedgeSVG(as,T),{keep:true}))});
+  return out}
+TOPIC.bank1='شيت: Complete';TOPIC.bank2='شيت: Choose';TOPIC.bank3='شيت: E/Z';TOPIC.bank4='شيت: R/S';
+
+/* ===== lesson widgets ===== */
+const W={};
+function btns(list,cls){return`<div class="wbtns ${cls||''}">${list.map(([id,t])=>`<button class="wb" data-w="${id}">${t}</button>`).join('')}</div>`}
+function onW(host,fn){host.querySelectorAll('[data-w]').forEach(b=>b.addEventListener('click',()=>{SFX.tap();host.querySelectorAll('[data-w]').forEach(x=>x.classList.toggle('on',x===b));fn(b.dataset.w)}))}
+/* isomer tree */
+W.tree=host=>{const N={iso:['Isomers','نفس الـ molecular formula (نفس عدد كل نوع ذرة)، بس خواص مختلفة في أغلب الحالات.'],con:['Constitutional','الذرات متوصلة بترتيب مختلف: Chain • Metamers • Positional • Functional (وفي شجرة محاضرة 9 كمان: Tautomers).'],
+  st:['Stereoisomers','نفس الترتيب (same connectivity) بس اختلاف في ترتيب الذرات في الفراغ.'],cf:['Conformational','بتحصل بالدوران حوالين رابطة أحادية (eclipsed/staggered) أو ring flipping (cyclopentane/cyclohexane). بيتحولوا لبعض ومينفعش يتفصلوا.'],
+  cg:['Configurational','مش بيتحولوا لبعض، وينفع يتفصلوا: Geometrical و Optical.'],ge:['Geometrical','Cis/Trans أو E/Z ← بسبب restricted rotation.'],op:['Optical','بسبب chiral center ← بتلف الضوء المستقطب.']};
+  host.innerHTML=`<div class="tree"><button data-n="iso" class="tn r">Isomers</button><div class="tl2"><div><button data-n="con" class="tn">Constitutional</button></div><div><button data-n="st" class="tn">Stereoisomers</button>
+   <div class="tl3"><button data-n="cf" class="tn s">Conformational</button><div><button data-n="cg" class="tn s">Configurational</button><div class="tl4"><button data-n="ge" class="tn x">Geometrical</button><button data-n="op" class="tn x">Optical</button></div></div></div></div></div>
+   <div class="tinfo" id="tinfo">دوس على أي فرع في الشجرة</div></div>`;
+  host.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>{SFX.tap();host.querySelectorAll('.tn').forEach(x=>x.classList.toggle('on',x===b));const n=N[b.dataset.n];host.querySelector('#tinfo').innerHTML=`<b>${n[0]}</b><br>${n[1]}`})};
+W.cons=host=>{host.innerHTML=`<div class="g4">${[['Chain','C و H بس، الهيكل مختلف','npentane','isopentane'],['Metamers','الهيكل فيه O/N/S مختلف','diethylether','methylpropylether'],['Positional','نفس المجموعة في مكان تاني','npropanol','isopropanol'],['Functional','المجموعة نفسها مختلفة','acetone','propanal']]
+  .map(([t,d,a,b])=>`<div class="gx"><b>${t}</b><small>${d}</small><div class="mini">${SK[a]()}${SK[b]()}</div></div>`).join('')}</div>`};
+W.cmp=host=>{host.innerHTML=`<div class="cmp"><div><b>Conformational</b><ul><li>دوران حوالين رابطة أحادية أو ring flipping</li><li>بيتحولوا لبعض</li><li>مينفعش يتفصلوا</li></ul></div><div><b>Configurational</b><ul><li>Geometrical و Optical</li><li>مش بيتحولوا لبعض</li><li>ينفع يتفصلوا</li></ul></div></div>`};
+W.bio=host=>{host.innerHTML=`<div class="bio"><div><b>Carvone</b><span>(R) ← ريحة spearmint (نعناع)<br>(S) ← ريحة caraway (كراوية)</span></div><div><b>Glucose</b><span>D-glucose مستخدم بكثرة<br>L-glucose مش مستخدم خالص</span></div><div class="warn"><b>Thalidomide</b><span>كان racemic: الـ (R) فعّال والـ (S) teratogenic.<br>جوه الجسم بيتحولوا لبعض، فالفصل قبل الاستخدام مش مفيد.</span></div></div>`};
+W.flow=host=>{const Q=[['نفس الـ molecular formula؟','لأ ← مش isomers'],['الذرات متوصلة بنفس الترتيب؟','لأ ← Constitutional'],['بيتحولوا لبعض بالدوران حوالين رابطة أحادية؟','أيوه ← Conformational'],['السبب restricted rotation؟','أيوه ← Geometrical (cis/trans)'],['صور مرآة مش بتنطبق؟','أيوه ← Enantiomers • لأ ← Diastereomers']];
+  let i=0;const draw=()=>{host.innerHTML=`<div class="flow">${Q.slice(0,i+1).map((q,k)=>`<div class="fq ${k===i?'cur':''}"><span>${k+1}</span><div><b>${q[0]}</b>${k<i?`<em>${q[1]}</em>`:''}</div></div>`).join('')}</div>${i<Q.length-1?btns([['n','الخطوة اللي بعدها']]):`<div class="ok">ده نفس الـ Summary chart في آخر محاضرة 8.</div>`}`;const b=host.querySelector('.wb');if(b)b.onclick=()=>{SFX.tap();i++;draw()}};draw()};
+/* 3D: free / wedge / fischer */
+function centerWidget(host,as,modes){host.innerHTML=`<div class="v3box"><div class="v3" id="v3"></div><div class="v3hint">اسحب بصباعك عشان تلف الجزيء</div></div>${modes?btns(modes):''}<div class="v3cap" id="cap"></div>`;
+  let m=null;v3Mount(host.querySelector('#v3'),root=>{m=buildCenter(root,as);root.quaternion.setFromEuler(new THREE.Euler(.5,.7,.1))});return m}
+W.free=host=>{const as={top:'COOH',bottom:'CH3',left:'H',right:'OH'};centerWidget(host,as,[['f','منظر Fischer'],['w','منظر Wedge/Dash'],['s','لف لوحده']]);const cap=host.querySelector('#cap');
+  onW(host,k=>{if(!V3.root)return;if(k==='f'){v3AnimTo(V3.root,new THREE.Quaternion());cap.innerHTML='الأفقي (OH و H) قدّام • الرأسي (COOH و CH₃) ورا'}
+    if(k==='w'){v3AnimTo(V3.root,qWedgeView('top','right'));cap.innerHTML='اتنين في مستوى الورقة • واحد wedge قدّام • واحد dash ورا'}if(k==='s'){V3.vel=[.03,.008];cap.textContent=''}})};
+W.wedge=host=>{const as={top:'CH3',bottom:'Br',left:'H',right:'OH'};host.innerHTML=`<div class="split"><div class="v3box sm"><div class="v3" id="v3"></div></div><div class="d2">${wedgeSVG({inUp:'CH3',inDown:'OH',wedge:'Br',dash:'H'},wedgeTemplate(false,false))}</div></div>
+  <div class="legend"><span><i class="ln"></i>في مستوى الورقة</span><span><i class="wd"></i>Wedge: فوق الورقة (ناحيتك)</span><span><i class="ds"></i>Dash: تحت الورقة (بعيد)</span></div>${btns([['a','منظر الرسمة'],['b','شوفه من الجنب']])}`;
+  const T=wedgeTemplate(false,false);v3Mount(host.querySelector('#v3'),root=>{/* build directly from template coords */const g=new THREE.Group();root.add(g);g.add(new THREE.Mesh(new THREE.SphereGeometry(.34,24,18),smat(0x3b3f5c)));
+    const A={inUp:'CH3',inDown:'OH',wedge:'Br',dash:'H'};for(const k in A){const v=new THREE.Vector3(...T[k]).normalize().multiplyScalar(1.55);g.add(bond([0,0,0],v.toArray(),.07,0xb8bee8));const b=new THREE.Mesh(new THREE.SphereGeometry(A[k]==='H'?.22:.3,20,14),smat(new THREE.Color(gcol(A[k]))));b.position.copy(v);g.add(b);const l=labelSprite(glab(A[k]),gcol(A[k]));l.position.copy(v.clone().multiplyScalar(1.38));g.add(l)}});
+  onW(host,k=>{if(!V3.root)return;v3AnimTo(V3.root,k==='a'?new THREE.Quaternion():new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0,1,0),-Math.PI/2.3))})};
+W.fischer=host=>{const as={top:'COOH',bottom:'CH3',left:'H',right:'OH'};host.innerHTML=`<div class="split"><div class="v3box sm"><div class="v3" id="v3"></div></div><div class="d2">${fischerSVG(as)}</div></div>
+  <div class="legend"><span><i class="ln"></i>الأفقي: فوق الورقة (ناحيتك)</span><span><i class="ds"></i>الرأسي: تحت الورقة (بعيد)</span></div>${btns([['a','زي الفيشر'],['b','اتلف من فوق']])}`;
+  v3Mount(host.querySelector('#v3'),root=>{buildCenter(root,as)});onW(host,k=>{if(!V3.root)return;v3AnimTo(V3.root,k==='a'?new THREE.Quaternion():new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1,0,0),Math.PI/2.4))})};
+W.newman=host=>{host.innerHTML=`<div class="split"><div class="d2 eye">${svgWrap(220,150,`<circle cx="30" cy="75" r="16" fill="none" stroke="#3ef0c4" stroke-width="3"/><circle cx="34" cy="75" r="6" fill="#3ef0c4"/><line x1="52" y1="75" x2="96" y2="75" stroke="#3ef0c4" stroke-width="2" stroke-dasharray="5 4"/><circle cx="125" cy="75" r="10" fill="#7cc4ff"/><circle cx="175" cy="75" r="10" fill="#ff8fa3"/><line x1="125" y1="75" x2="175" y2="75" stroke="#e8eaff" stroke-width="4"/>${txt(125,100,'قدام','#7cc4ff',13)}${txt(175,100,'ورا','#ff8fa3',13)}${txt(74,50,'عينك','#3ef0c4',13)}`)}</div><div class="d2">${ethaneNewman(0)}</div></div>
+  <div class="legend"><span><i class="dot b"></i>الكربون اللي قدام: نقطة في النص</span><span><i class="dot p"></i>الكربون اللي ورا: الدايرة</span></div>`};
+/* energy sliders */
+function energySVG(fn,maxE,labels,th){const W_=300,H=130,px=t=>20+t/360*(W_-30),py=e=>H-18-e/maxE*(H-34);let d='';for(let t=0;t<=360;t+=4)d+=(t?'L':'M')+px(t)+' '+py(fn(t));
+  return svgWrap(W_,H,`<line x1="20" y1="${H-18}" x2="${W_-8}" y2="${H-18}" stroke="#5a5f99"/><path d="${d}" fill="none" stroke="#ffc94a" stroke-width="3"/>${labels.map(([t,s])=>txt(px(t),H-6,s,'#a9b0d6',10)).join('')}<circle cx="${px(th)}" cy="${py(fn(th))}" r="7" fill="#ff5c7a" stroke="#fff" stroke-width="2"/>`)}
+const eEth=t=>6*(1-Math.cos(3*t*Math.PI/180));
+const BK=[0,16,3.8,19,3.8,16,0];const eBut=t=>{const k=Math.floor(t/60)%6,f=(t%60)/60,a=BK[k],b=BK[k+1];return a+(b-a)*(1-Math.cos(f*Math.PI))/2};
+W.ethane=host=>{host.innerHTML=`<div class="slw"><div class="d2" id="nm"></div><div class="gr" id="gr"></div><input type="range" min="0" max="360" value="0" id="sl" aria-label="زاوية الدوران"><div class="cst" id="st"></div></div>`;
+  const sl=host.querySelector('#sl'),up=()=>{const t=+sl.value;host.querySelector('#nm').innerHTML=ethaneNewman(t);host.querySelector('#gr').innerHTML=energySVG(eEth,12,[[0,'0°'],[60,'60°'],[120,'120°'],[180,'180°'],[240,'240°'],[300,'300°'],[360,'360°']],t);
+    const e=eEth(t);host.querySelector('#st').innerHTML=e>10?'<b class="bad">Eclipsed</b> • torsional strain • أعلى طاقة (12 kJ/mol) وأقل stability':e<1.5?'<b class="good">Staggered</b> • أقل طاقة وأكتر stable':'بيلف… كمّل لحد eclipsed أو staggered'};sl.oninput=up;up()};
+W.butane=host=>{host.innerHTML=`<div class="slw"><div class="d2" id="nm"></div><div class="gr" id="gr"></div><input type="range" min="0" max="360" value="0" step="1" id="sl" aria-label="زاوية الدوران"><div class="cst" id="st"></div></div>`;
+  const sl=host.querySelector('#sl'),up=()=>{let t=+sl.value;const sn=[0,60,120,180,240,300,360].find(x=>Math.abs(x-t)<7);if(sn!=null)t=sn;host.querySelector('#nm').innerHTML=butaneNewman(t);host.querySelector('#gr').innerHTML=energySVG(eBut,19,[[0,'Anti'],[60,'Ecl'],[120,'Gauche'],[180,'Ecl'],[240,'Gauche'],[300,'Ecl'],[360,'Anti']],t);
+    const m=((t%360)+360)%360,S={0:['good','Anti','no strain • أكتر واحدة stable (0)'],60:['bad','Eclipsed (CH₃/H)','torsional + steric • 16 kJ/mol'],120:['mid','Gauche','steric strain • 3.8 kJ/mol'],180:['bad','Fully eclipsed (CH₃/CH₃)','أعلى طاقة • 19 kJ/mol'],240:['mid','Gauche','steric strain • 3.8 kJ/mol'],300:['bad','Eclipsed (CH₃/H)','torsional + steric • 16 kJ/mol']}[m%360];
+    host.querySelector('#st').innerHTML=S?`<b class="${S[0]}">${S[1]}</b> • ${S[2]}`:'بيلف حوالين رابطة C2–C3…'};sl.oninput=up;up()};
+W.strain=host=>{host.innerHTML=`<div class="g3">${[['Angle strain','الزاوية أقل أو أكتر من 109.5°','#ffc94a'],['Torsional strain','الروابط eclipsed ← تنافر سحب الإلكترونات','#ff8fa3'],['Steric strain','مجموعات كبيرة (bulky) قريبة من بعض','#7cc4ff']].map(([a,b,c])=>`<div class="gx" style="border-color:${c}"><b style="color:${c}">${a}</b><small>${b}</small></div>`).join('')}</div>`};
+function ringWidget(host,types,info){host.innerHTML=`<div class="v3box"><div class="v3" id="v3"></div><div class="v3hint">اسحب عشان تلف الحلقة</div></div>${btns(types.map(t=>[t[0],t[1]]))}<div class="v3cap" id="cap"></div>`;
+  const show=k=>{v3Mount(host.querySelector('#v3'),root=>{buildRing(root,k)});host.querySelector('#cap').innerHTML=info[k]};onW(host,show);show(types[types.length-1][0]);host.querySelectorAll('.wb')[types.length-1].classList.add('on')}
+W.cp=host=>ringWidget(host,[['cp-flat','مستوية'],['cp-env','Envelope']],{'cp-flat':'<b class="bad">مستوية</b>: زواياها 108° (angle strain قليل جدًا) بس الـ eclipsing strain كبير ← أقل stable.','cp-env':'<b class="good">Envelope</b>: كربون واحد طالع فوق المستوى ← أقل strain وأكتر stable.'});
+W.ch=host=>ringWidget(host,[['planar','Planar'],['boat','Boat'],['chair','Chair']],{planar:'<b class="bad">Planar</b>: angle strain شديد (120°) + كل الروابط eclipsed ← مستحيلة عمليًا.',boat:'<b class="mid">Boat</b>: مفيش angle strain (109°) • eclipsed عند رابطتين • steric بين الـ flagpole H (الأحمر).',chair:'<b class="good">Chair</b>: مفيش angle ولا eclipsed (كل الروابط staggered) ولا steric ← الـ predominant.'});
+/* geometrical */
+W.req=host=>{host.innerHTML=`<div class="pair">${alkeneSVG('Cl','H','H','H')}<span class="vs"></span>${alkeneSVG('Cl','H','Cl','H')}</div><div class="cmp"><div><b class="bad">مفيش geometrical isomers</b><small>كربونة عليها H و H (مجموعتين زي بعض)</small></div><div><b class="good">فيه geometrical isomers</b><small>كل كربونة عليها مجموعتين مختلفتين</small></div></div>`};
+W.cis=host=>{host.innerHTML=`<div class="g2">${[['CH3','H','CH3','H','cis-2-Butene'],['CH3','H','H','CH3','trans-2-Butene'],['COOH','H','COOH','H','Maleic acid (cis)'],['COOH','H','H','COOH','Fumaric acid (trans)']].map(([a,b,c,d,n])=>`<div class="gx">${alkeneSVG(a,b,c,d)}<small>${n}</small></div>`).join('')}</div>`};
+W.duel=host=>{const G=['I','Br','Cl','F','OH','NH2','COOH','CHO','CH2OH','VIN','ET','CH3','H'];let sel=[];host.innerHTML=`<div class="chips">${G.map(k=>`<button class="chip" data-k="${k}" style="--c:${gcol(k)}">${glab(k)}</button>`).join('')}</div><div class="v3cap" id="cap">اختار مجموعتين وشوف مين يكسب</div>`;
+  host.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{SFX.tap();sel.push(b.dataset.k);if(sel.length>2)sel=sel.slice(-2);host.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',sel.includes(x.dataset.k)));
+    if(sel.length===2&&sel[0]!==sel[1]){const[a,b2]=sel,hi=cmpG(a,b2)<0?a:b2,lo=hi===a?b2:a;host.querySelector('#cap').innerHTML=`<b style="color:${gcol(hi)}">${glab(hi)}</b> يكسب. ${whyPri(hi,lo)}`}})};
+W.ez=host=>{const pool=['H','CH3','Cl','Br','I','F','COOH','ET'];let s=['Br','Cl','F','I'];
+  const draw=()=>{const nl=priNums(s[0],s[1]),nr=priNums(s[2],s[3]),z=(nl[0]===1)===(nr[0]===1),dup=s[0]===s[1]||s[2]===s[3];
+    host.innerHTML=`<div class="d2 big">${alkeneSVG(s[0],s[1],s[2],s[3],dup?{}:{nums:[nl[0],nl[1],nr[0],nr[1]]})}</div><div class="v3cap">${dup?'<b class="bad">مجموعتين زي بعض على نفس الكربونة ← مفيش isomers</b>':`المجموعتين رقم 1 ${z?'في نفس الناحية ← <b class="good">Z</b>':'عكس بعض ← <b class="mid">E</b>'}`}</div>
+    <div class="wbtns">${['شمال فوق','شمال تحت','يمين فوق','يمين تحت'].map((t,i)=>`<button class="wb" data-i="${i}">${t}: ${glab(s[i])}</button>`).join('')}<button class="wb" data-i="sw">بدّل الشمال</button></div>`;
+    host.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{SFX.tap();const i=b.dataset.i;if(i==='sw')s=[s[1],s[0],s[2],s[3]];else{const k=+i;s[k]=pool[(pool.indexOf(s[k])+1)%pool.length]}draw()})};draw()};
+/* chirality */
+W.polar=host=>{const S={none:[0,'مفيش عيّنة','الضوء بيعدّي زي ما هو'],d:[35,'(+) Dextrorotatory • d','بيلف الضوء مع عقارب الساعة'],l:[-35,'(−) Levorotatory • l','بيلف الضوء عكس عقارب الساعة'],rac:[0,'Racemic (±)','نص (+) ونص (−) ← الدوران = صفر'],meso:[0,'Meso','internal compensation ← صفر']};
+  host.innerHTML=`<div class="polar"><svg viewBox="0 0 320 120" class="mol"><defs><linearGradient id="tb" x1="0" x2="1"><stop offset="0" stop-color="#3ef0c4" stop-opacity=".15"/><stop offset="1" stop-color="#8b6cff" stop-opacity=".25"/></linearGradient></defs>
+   <circle cx="22" cy="60" r="14" fill="#ffc94a"/><g class="wave"><path d="M40 60 q8 -18 16 0 t16 0 t16 0" stroke="#ffc94a" stroke-width="2.5" fill="none"/></g>
+   <rect x="96" y="34" width="10" height="52" rx="3" fill="#7cc4ff"/>${txt(101,100,'Polarizer','#a9b0d6',9)}
+   <rect x="120" y="40" width="110" height="40" rx="12" fill="url(#tb)" stroke="#8b6cff"/>${txt(175,60,'العيّنة','#e8eaff',12)}
+   <g id="an" style="transform-origin:262px 60px;transition:transform .9s cubic-bezier(.3,1.4,.5,1)"><rect x="257" y="30" width="10" height="60" rx="3" fill="#ff8fa3"/><line x1="262" y1="22" x2="262" y2="98" stroke="#ff8fa3" stroke-width="2" stroke-dasharray="3 3"/></g>${txt(262,108,'Analyzer','#a9b0d6',9)}
+   <circle cx="300" cy="60" r="10" fill="none" stroke="#e8eaff" stroke-width="2"/><circle cx="300" cy="60" r="4" fill="#e8eaff"/></svg><div class="v3cap" id="cap"></div></div>${btns([['none','مفيش'],['d','(+)'],['l','(−)'],['rac','Racemic'],['meso','Meso']])}`;
+  const set=k=>{const s=S[k];host.querySelector('#an').style.transform=`rotate(${s[0]}deg)`;host.querySelector('#cap').innerHTML=`<b>${s[1]}</b><br>${s[2]}${s[0]?` (${s[0]>0?'+':'−'}${Math.abs(s[0])}°)`:''}`};onW(host,set);set('none')};
+W.mirror=host=>{host.innerHTML=`<div class="v3box wide"><div class="v3" id="v3"></div><div class="v3hint">الشمال الأصل • اليمين صورته في المراية • اسحب عشان تلف اليمين</div></div>${btns([['c','جزيء chiral'],['a','جزيء achiral'],['t','حاول تطابقهم']])}<div class="v3cap" id="cap"></div>`;
+  let as={top:'COOH',bottom:'CH3',left:'H',right:'OH'},L,Rg;
+  const build=()=>{v3Mount(host.querySelector('#v3'),root=>{L=new THREE.Group();Rg=new THREE.Group();root.add(L,Rg);L.position.x=-1.9;Rg.position.x=1.9;L.scale.setScalar(.72);Rg.scale.setScalar(.72);
+    buildCenter(L,as);const ms={...as,left:as.right,right:as.left};buildCenter(Rg,ms);Rg.userData.as=ms;
+    const pl=new THREE.Mesh(new THREE.PlaneGeometry(.02,3.6),new THREE.MeshBasicMaterial({color:0x7cc4ff,transparent:true,opacity:.6}));const gl=new THREE.Mesh(new THREE.PlaneGeometry(2.6,3.6),new THREE.MeshBasicMaterial({color:0x7cc4ff,transparent:true,opacity:.08,side:THREE.DoubleSide}));gl.rotation.y=Math.PI/2;root.add(pl,gl);root.rotation.set(.28,.32,0)});
+    V3.dragTarget=Rg;host.querySelector('#cap').textContent=''};
+  onW(host,k=>{if(k==='c'){as={top:'COOH',bottom:'CH3',left:'H',right:'OH'};build()}if(k==='a'){as={top:'Cl',bottom:'Br',left:'H',right:'H'};build()}
+    if(k==='t'&&Rg){let best=null,bm=-1;for(const r of ROTS){let m=0;for(const s of SLOTS)if(Rg.userData.as[s]===as[r.map[s]])m++;if(m>bm){bm=m;best=r}}
+      v3AnimTo(Rg,best.q,1.1,()=>{host.querySelector('#cap').innerHTML=bm===4?'<b class="good">اتطابقوا!</b> ← الجزيء achiral (فيه مجموعتين زي بعض).':'<b class="bad">مستحيل يتطابقوا</b> ← بنقدر نطابق مجموعتين بس والاتنين التانيين بيبقوا مبدّلين ← chiral (enantiomers).'},new THREE.Vector3(-1.9,0,0))}});build()};
+W.plane=host=>{host.innerHTML=`<div class="pair">${fischerMultiSVG('COOH','COOH',[['HO','H'],['HO','H']],{plane:true})}<span class="vs"></span>${alkeneSVG('Cl','H','Cl','H')}</div><div class="cmp"><div><b>Meso tartaric acid</b><small>النص اللي فوق صورة مرآة للي تحت</small></div><div><b>cis-1,2-Dichloroethene</b><small>فيه plane of symmetry ← inactive</small></div></div><div class="note">الاتنين optically inactive (زي ما في سلايد 15).</div>`};
+W.ex4=host=>{const E=[[{top:'CH3',left:'H',right:'Cl',bottom:'Br'},1,'4 ذرات مختلفة'],[{top:'CH3',left:'H',right:'H',bottom:'Br'},0,'عليه 2 هيدروجين'],[{top:'CH3',left:'H',right:'ET',bottom:'CH₂CH₂CH₃'},1,'4 مجموعات مختلفة'],[null,0,'Acetaldehyde: 3 ذرات بس (sp²)']];
+  host.innerHTML=`<div class="g2">${E.map((e,i)=>`<button class="gx tap" data-i="${i}">${e[0]?fischerSVG(e[0],{center:true}):skelSVG([[0,20,'H'],[30,0],[60,20,'CH₃'],[30,-30,'O']],[[0,1],[1,2],[1,3,2]])}<small class="rv">دوس واعرف</small></button>`).join('')}</div>`;
+  host.querySelectorAll('.tap').forEach(b=>b.onclick=()=>{const e=E[+b.dataset.i];SFX.flip();b.querySelector('.rv').innerHTML=`<b class="${e[1]?'good':'bad'}">${e[1]?'Chiral • optically active':'Achiral • inactive'}</b><br>${e[2]}`})};
+/* R/S guide */
+W.rsguide=host=>{const as={top:'COOH',bottom:'OH',left:'CH3',right:'NH2'};const ord=byPri(Object.values(as)),slotOf=k=>SLOTS.find(s=>as[s]===k);const ans=molRS(as,FC);
+  host.innerHTML=`<div class="v3box"><div class="v3" id="v3"></div><div class="v3hint">مثال المحاضرة: COOH و NH₂ و OH و CH₃</div></div>${btns([['1','1) رتّب'],['2','2) حط 4 ورا'],['3','3) ارسم اللفة']])}<div class="v3cap" id="cap">ابدأ بالخطوة 1</div>`;
+  let m,arc=null,nums=[];v3Mount(host.querySelector('#v3'),root=>{m=buildCenter(root,as);root.quaternion.setFromEuler(new THREE.Euler(.4,.9,.2))});
+  const cols=['#ff5c7a','#3ef0c4','#8b6cff','#ffc94a'];
+  onW(host,k=>{const cap=host.querySelector('#cap');if(!m)return;
+    if(k==='1'){nums.forEach(n=>n.parent&&n.parent.remove(n));nums=ord.map((g,i)=>{const s=labelSprite(String(i+1),cols[i]);s.scale.multiplyScalar(.8);s.position.copy(m.res[slotOf(g)].pos.clone().multiplyScalar(.58));m.g.add(s);return s});
+      cap.innerHTML=ord.map((g,i)=>`<b style="color:${cols[i]}">${i+1}</b>=${glab(g)}`).join(' ، ')+'<br>O(8) > N(7) > C: وبين COOH و CH₃ نقارن (O,O,O) > (H,H,H)'}
+    if(k==='2'){v3AnimTo(V3.root,qLowBack(slotOf(ord[3]),slotOf(ord[0])),1);cap.innerHTML='رقم 4 (CH₃) بقى ورا، بعيد عن عينك.'}
+    if(k==='3'){v3AnimTo(V3.root,qLowBack(slotOf(ord[3]),slotOf(ord[0])),.6,()=>{if(arc)V3.root.remove(arc);arc=arcMesh(ans==='R');V3.root.add(arc);/* arc lives in world-aligned root space after rotation */arc.quaternion.copy(V3.root.quaternion).invert()});
+      cap.innerHTML=`1→2→3 ${ans==='R'?'مع عقارب الساعة ← <b class="bad">R</b>':'عكس عقارب الساعة ← <b class="good">S</b>'}`}})};
+W.rsrule=host=>{const E=[[{inUp:'CH3',inDown:'COOH',wedge:'OH',dash:'H'},'dash'],[{top:'OH',left:'COOH',right:'CH3',bottom:'H'},'f'],[{top:'OH',left:'H',right:'CH3',bottom:'COOH'},'f']];
+  host.innerHTML=`<div class="cmp"><div><b class="good">4 على dash أو رأسي</b><small>احسب عادي</small></div><div><b class="bad">4 على wedge أو أفقي</b><small>احسب واعكس</small></div></div><div class="g2">${E.slice(1).map((e,i)=>`<button class="gx tap" data-i="${i+1}">${fischerSVG(e[0])}<small class="rv">دوس واعرف</small></button>`).join('')}</div>`;
+  host.querySelectorAll('.tap').forEach(b=>b.onclick=()=>{const e=E[+b.dataset.i];SFX.flip();const x=rsExplain(e[0],FC,'fischer');b.querySelector('.rv').innerHTML=`<b>${x.calc}${x.front?' ← اعكس ← '+x.ans:' ← '+x.ans}</b>`})};
+W.rsq1=host=>{const Q=[['a',fischerSVG({top:'COOH',left:'H',right:'OH',bottom:'CH2OH'}),()=>rsExplain({top:'COOH',left:'H',right:'OH',bottom:'CH2OH'},FC,'fischer')],['b',wedgeSVG({dash:'H',inUp:'CH3',wedge:'Br',inDown:'OH'},wedgeTemplate(false,false)),()=>rsExplain({dash:'H',inUp:'CH3',wedge:'Br',inDown:'OH'},wedgeTemplate(false,false),'wedge')],['c',wedgeSVG({wedge:'H',inUp:'CH3',dash:'Br',inDown:'COOH'},wedgeTemplate(false,true)),()=>rsExplain({wedge:'H',inUp:'CH3',dash:'Br',inDown:'COOH'},wedgeTemplate(false,true),'wedge')]];
+  host.innerHTML=`<div class="g3">${Q.map((q,i)=>`<button class="gx tap" data-i="${i}"><b>Q1-${q[0]}</b>${q[1]}<small class="rv">دوس للحل</small></button>`).join('')}</div>`;
+  host.querySelectorAll('.tap').forEach(b=>b.onclick=()=>{const e=Q[+b.dataset.i][2]();SFX.flip();b.querySelector('.rv').innerHTML=`<b class="good">${e.ans}</b>`})};
+/* dia */
+W.dibromo=host=>{const C=[['R','L'],['L','R'],['R','R'],['L','L']];let sel=[];const m={top:'CH₃',bot:'CH₂CH₃',x:'Br'};
+  host.innerHTML=`<div class="g4 f4">${C.map((c,i)=>`<button class="gx tap" data-i="${i}">${fischerMultiSVG(m.top,m.bot,rowsOf(m,c))}<small>${i+1}</small></button>`).join('')}</div><div class="v3cap" id="cap">اختار اتنين من الـ 4 (2,3-Dibromopentane)</div>`;
+  host.querySelectorAll('.tap').forEach(b=>b.onclick=()=>{SFX.tap();sel.push(+b.dataset.i);if(sel.length>2)sel=sel.slice(-2);host.querySelectorAll('.tap').forEach(x=>x.classList.toggle('on',sel.includes(+x.dataset.i)));
+    if(sel.length===2&&sel[0]!==sel[1]){const r=rel2(C[sel[0]],C[sel[1]],false);host.querySelector('#cap').innerHTML=`${sel[0]+1} و ${sel[1]+1}: <b class="${r==='enantiomers'?'good':'mid'}">${RELN[r]}</b>`}})};
+W.meso=host=>{let c=['R','R'];const m=M2[0];const draw=()=>{const me=isMeso(c,true),pl=rel2(c,['L','R'],true);
+  host.innerHTML=`<div class="d2 big">${fischerMultiSVG(m.top,m.bot,rowsOf(m,c),{plane:me})}</div><div class="v3cap">${me?'<b class="good">Meso</b> • فيه plane of symmetry ← optically inactive':'<b class="mid">Chiral</b> ((+) أو (−) tartaric acid) • optically active'}</div>${btns([['0','اقلب C2'],['1','اقلب C3']])}`;
+  host.querySelectorAll('.wb').forEach(b=>b.onclick=()=>{SFX.flip();const i=+b.dataset.w;c[i]=FL(c[i]);draw()})};draw()};
+W.count=host=>{host.innerHTML=`<div class="tbl"><div class="tr th"><span>المركب</span><span>chiral C</span><span>2ⁿ</span></div>${[['DOPA (فيه * واحدة)',1],['نفس الهيكل بـ H و H',0],['مثال المحاضرة (4 نجوم)',4],['HOOC–C(OH)(Br)–C(H)(Cl)–COOH',2]].map(([a,n])=>`<div class="tr"><span>${a}</span><span>${n}</span><span><b>${Math.pow(2,n)}</b></span></div>`).join('')}</div><div class="note">2ⁿ هو أقصى عدد. لو فيه meso العدد بيقل: tartaric acid عنده 2 chiral centers، بس الـ 2 فيشر بتوع الـ meso هما نفس المركب.</div>`};
+W.dl=host=>{let rows=['R'];const draw=()=>{const dl=sugarDL(rows);host.innerHTML=`<div class="d2 big">${fischerMultiSVG('CHO','CH₂OH',rows.map(s=>s==='R'?['H','OH']:['HO','H']),{mark:rows.map((_,i)=>i===rows.length-1)})}</div>
+   <div class="v3cap">الـ OH في آخر chiral carbon (النقطة الصفرا) ${dl==='D'?'على اليمين ← <b class="good">D</b>':'على الشمال ← <b class="mid">L</b>'}${rows.length===1?' (Glyceraldehyde)':''}</div>
+   <div class="wbtns">${rows.map((_,i)=>`<button class="wb" data-i="${i}">اقلب C${i+2}</button>`).join('')}<button class="wb" data-i="add">${rows.length<4?'+ كربون':'رجّعه 1'}</button></div>`;
+  host.querySelectorAll('[data-i]').forEach(b=>b.onclick=()=>{SFX.tap();const i=b.dataset.i;if(i==='add'){rows=rows.length<4?['R',...rows]:['R']}else rows[+i]=FL(rows[+i]);draw()})};draw()};
+/* SN */
+W.sn2=host=>{host.innerHTML=`<div class="sn"><svg viewBox="0 0 320 150" class="mol sn2"><g class="nu">${txt(40,75,'HO⁻','#ff5c6c',18)}</g><g class="cc"><circle cx="160" cy="75" r="14" fill="#5b6190"/>${txt(160,75,'C','#fff',13)}
+  <g class="umb"><line x1="160" y1="75" x2="135" y2="40" stroke="#e8eaff" stroke-width="3"/><line x1="160" y1="75" x2="135" y2="110" stroke="#e8eaff" stroke-width="3"/><line x1="160" y1="75" x2="128" y2="75" stroke="#e8eaff" stroke-width="3"/></g></g>
+  <g class="lg"><line x1="174" y1="75" x2="215" y2="75" stroke="#34d399" stroke-width="3" stroke-dasharray="4 3"/>${txt(235,75,'Cl','#34d399',18)}</g></svg><div class="v3cap">Backside attack ← transition state ← <b class="good">inversion of configuration</b> (زي الشمسية لما تتقلب)</div></div>${btns([['p','شغّل تاني']])}`;
+  onW(host,()=>{const s=host.querySelector('.sn2');s.classList.remove('run');void s.getBBox();s.classList.add('run')});setTimeout(()=>host.querySelector('.sn2')&&host.querySelector('.sn2').classList.add('run'),300)};
+W.sn1=host=>{host.innerHTML=`<div class="sn"><svg viewBox="0 0 320 150" class="mol sn1"><g class="lg1">${txt(250,75,'Cl⁻','#34d399',18)}</g><circle cx="160" cy="75" r="16" fill="#ff8a65"/>${txt(160,75,'C⁺','#10133a',14)}
+  <line x1="160" y1="75" x2="160" y2="30" stroke="#e8eaff" stroke-width="3"/><line x1="160" y1="75" x2="122" y2="98" stroke="#e8eaff" stroke-width="3"/><line x1="160" y1="75" x2="198" y2="98" stroke="#e8eaff" stroke-width="3"/>
+  <g class="nl">${txt(70,75,'Nu⁻','#7cc4ff',16)}</g><g class="nr">${txt(270,120,'Nu⁻','#7cc4ff',16)}</g></svg><div class="v3cap">Carbocation مستوي (sp²) ← الـ Nu بيهاجم من الناحيتين ← <b class="mid">racemic</b> (50% inversion + 50% retention)</div></div>`};
+W.sntable=host=>{const T=[['Steps','2','1'],['Nucleophile','مش مهم','لازم قوي'],['Rate','1st order','2nd order'],['Molecularity','Uni','Bi'],['Stereochemistry','Racemization','Inversion'],['Reactivity','3ry > 2ry','CH₃X > 1ry > 2ry'],['Determining','ثبات R⁺','Steric hindrance'],['Solvent','Good ionizing (polar protic)','Polar aprotic']];
+  host.innerHTML=`<div class="tbl t3"><div class="tr th"><span></span><span>SN1</span><span>SN2</span></div>${T.map(r=>`<div class="tr"><span>${r[0]}</span><span>${r[1]}</span><span>${r[2]}</span></div>`).join('')}</div>`};
+/* ===== lessons ===== */
+const LESSONS={
+ iso:[{t:'يعني إيه Isomers؟',b:'مركبات ليها <b>نفس الـ molecular formula</b> (نفس عدد كل نوع ذرة)، بس بتختلف في الخواص الفيزيائية والكيميائية في أغلب الحالات. مثال: الـ n-pentane والـ iso-pentane الاتنين C₅H₁₂.',w:h=>{h.innerHTML=`<div class="pair">${SK.npentane()}<span class="vs">C₅H₁₂</span>${SK.isopentane()}</div>`}},
+  {t:'شجرة الأيزومرز',b:'دي الخريطة اللي هنمشي عليها في كل اللعبة. دوس على أي فرع.',w:W.tree},
+  {t:'Constitutional isomers',b:'نفس الصيغة بس <b>الذرات متوصلة بترتيب مختلف</b>. ليهم 4 أنواع، والأمثلة دي من محاضرة الدكتور:',w:W.cons},
+  {t:'Stereoisomers',b:'نفس الصيغة ونفس ترتيب التوصيل (same connectivity)، بس <b>بيختلفوا في ترتيب الذرات في الفراغ</b>. بيتقسموا لنوعين:',w:W.cmp},
+  {t:'ليه الاستيريو مهم في الصيدلة؟',b:'الـ optical isomers بتختلف في النشاط البيولوجي. في أغلب الأدوية isomer واحد بس هو اللي شغال، وبعضهم ممكن يكون toxic.',w:W.bio},
+  {t:'خريطة التصنيف (Summary)',b:'كل ما تشوف مركبين، اسأل نفسك الأسئلة دي بالترتيب:',w:W.flow}],
+ rep:[{t:'كيمياء في 3 أبعاد',b:'الـ Stereochemistry هي كيمياء في <b>three dimensions</b>. ده جزيء حقيقي: لفّه بصباعك وجرّب منظر Fischer ومنظر Wedge.',w:W.free},
+  {t:'Flying-wedge formula',b:'<b>الخط العادي</b> = في مستوى الورقة • <b>Wedge</b> (مصمت) = فوق الورقة ناحيتك • <b>Dash</b> (متقطع) = تحت الورقة بعيد عنك. دوس "شوفه من الجنب" وشوف ده بعينك.',w:W.wedge},
+  {t:'Fischer projection',b:'الكربون في نص الصليب. <b>الأفقي = ناحيتك (فوق الورقة)</b>، و<b>الرأسي = بعيد عنك (تحت الورقة)</b>. ده هيفرق جدًا في R و S بعدين.',w:W.fischer},
+  {t:'Newman projection',b:'انت <b>بتبص على امتداد رابطة C–C</b>. الكربون اللي قدام نقطة في النص وروابطه طالعة منها، واللي ورا دايرة وروابطه طالعة من حرفها.',w:W.newman}],
+ conf:[{t:'أنواع الـ strain',b:'الـ conformational isomers بتيجي من الدوران حوالين رابطة أحادية أو ring flipping، ومينفعش يتفصلوا. اللي بيخلي conformer مش stable هو الـ strain، وليه 3 أنواع:',w:W.strain},
+  {t:'الإيثان: لفّ بنفسك',b:'حرّك السلايدر عشان تلف الكربون اللي ورا وشوف الطاقة. <b>Eclipsed</b> أعلى طاقة (torsional strain)، و<b>Staggered</b> أقل طاقة. الفرق 12 kJ/mol.',w:W.ethane},
+  {t:'البيوتان: 4 أشكال مهمة',b:'لفّ حوالين C2–C3: <b>Anti</b> (0) ← <b>Gauche</b> (3.8، steric) ← <b>Eclipsed</b> (16، torsional + steric) ← <b>Fully eclipsed</b> (19، الأعلى).',w:W.butane},
+  {t:'Cyclopentane',b:'زوايا الخماسي 108° فالـ angle strain قليل جدًا، بس لو مستوية الـ eclipsing strain كبير. الـ <b>envelope</b> (كربون واحد طالع) أثبت.',w:W.cp},
+  {t:'Cyclohexane: Chair و Boat',b:'المستوية مستحيلة (120°). الـ <b>Boat</b> فيها eclipsed عند رابطتين و flagpole H. الـ <b>Chair</b> مفيهاش أي strain، وهي الـ predominant.',w:W.ch}],
+ geo:[{t:'الشرط الأساسي',b:'الأيزومرية الهندسية بتحصل في مركبات فيها <b>restricted rotation</b> (alkenes و cyclic compounds). والشرط: <b>كل كربونة لازم يبقى عليها مجموعتين مختلفتين</b> (واحدة ممكن تبقى H).',w:W.req},
+  {t:'Cis و Trans',b:'نستخدمهم لما المجموعة الأعلى أولوية على كل كربونة تكون <b>نفس المجموعة</b>. نفس الناحية = <b>cis</b>، عكس بعض = <b>trans</b>. والـ trans أثبت لأن المجموعات الكبيرة بعيد عن بعض (مفيش steric repulsion).',w:W.cis},
+  {t:'قواعد الأولوية (CIP)',b:'1) الرقم الذري الأعلى يكسب: <b>I > Br > Cl > F > O > N > C > H</b>. 2) لو أول ذرة زي بعض، روح للذرات اللي بعدها لحد ما يبان فرق. 3) الرابطة الثنائية بتتحسب كأن الذرة متوصلة بـ 2 ذرة. جرّب:',w:W.duel},
+  {t:'E و Z',b:'لما الـ 4 مجموعات مختلفين: رتّب كل كربونة لوحدها (1 و 2). لو الاتنين رقم 1 <b>في نفس الناحية ← Z</b>، و<b>عكس بعض ← E</b>. غيّر المجموعات وشوف:',w:W.ez}],
+ chir:[{t:'الضوء المستقطب',b:'بعض المركبات بتلف الـ plane polarized light، وبنقيس ده بالـ <b>polarimeter</b>. مع عقارب الساعة = <b>(+) dextrorotatory (d)</b>، وعكسها = <b>(−) levorotatory (l)</b>.',w:W.polar},
+  {t:'شرطين للنشاط الضوئي',b:'1) <b>Chiral carbon</b>: كربون sp³ متوصل بـ 4 مجموعات مختلفة. 2) <b>مفيش plane of symmetry</b>. اتأكد بنفسك:',w:W.ex4},
+  {t:'المراية',b:'الجزيء الـ chiral صورته في المراية مش بتنطبق عليه مهما لفّيته. جرّب "حاول تطابقهم" مع الـ chiral والـ achiral.',w:W.mirror},
+  {t:'Plane of symmetry',b:'مستوى وهمي بيقسم الجزيء لنصين كل واحد صورة مرآة للتاني. المركبات اللي فيها كده (زي الـ <b>meso</b>) <b>optically inactive</b> بسبب internal compensation.',w:W.plane}],
+ rs:[{t:'R و S خطوة بخطوة',b:'بيوصفوا الـ configuration بتاع الـ chiral center (absolute configuration). اتبع الـ 3 خطوات على الجزيء ده:',w:W.rsguide},
+  {t:'الخطوة 4: فين رقم 4؟',b:'لو رقم 4 على <b>dash أو رأسي في Fischer</b> ← الإجابة زي ما هي. لو على <b>wedge أو أفقي في Fischer</b> ← اعكس الإجابة. دوس على الأمثلة:',w:W.rsrule},
+  {t:'أسئلة الدكتور (Q1)',b:'دي أسئلة الشيت نفسها. حلّها في دماغك الأول وبعدين دوس تتأكد.',w:W.rsq1}],
+ dia:[{t:'Enantiomers',b:'صور مرآة <b>مش بتنطبق</b> على بعض. خواصهم الفيزيائية والكيميائية متطابقة، <b>ماعدا</b> تعاملهم مع الضوء المستقطب والـ chiral reagents.<br><br><b>Racemic mixture</b>: كميات متساوية من الاتنين ← optically inactive، ورمزه (±) أو (d,l). مثال: +3.82° و −3.82° للـ lactic acid ← صفر.',w:h=>{h.innerHTML=`<div class="pair">${fischerSVG({top:'COOH',left:'H',right:'OH',bottom:'CH3'})}<span class="vs">مرآة</span>${fischerSVG({top:'COOH',left:'OH',right:'H',bottom:'CH3'})}</div>`}},
+  {t:'Diastereomers',b:'Stereoisomers <b>مش صور مرآة</b> ومش بتنطبق. خواصهم مختلفة فيزيائيًا وكيميائيًا. دي الـ 4 بتوع 2,3-dibromopentane من المحاضرة: اختار أي اتنين.',w:W.dibromo},
+  {t:'Meso compounds',b:'عنده 2 chiral centers أو أكتر، بس <b>optically inactive</b> بسبب internal plane of symmetry. اقلب الـ OH وشوف إمتى يبقى meso. ولو لفّيت الـ meso 180° في مستوى الورقة هيطلع نفس المركب.',w:W.meso},
+  {t:'عدد الـ Stereoisomers',b:'العدد الكلي = <b>2ⁿ</b> (n = عدد الـ stereocenters). الأمثلة دي من جدول المحاضرة:',w:W.count},
+  {t:'D و L (relative configuration)',b:'المرجع هو الـ <b>glyceraldehyde</b>: CHO فوق و CH₂OH تحت. الـ OH على اليمين = <b>D</b>، على الشمال = <b>L</b>. في السكريات بنبص على <b>أبعد chiral carbon</b> عن الـ CHO.<br>عيبه إنه بيحدد stereocenter واحد بس. وافتكر: R/S = absolute، D/L = relative. وحرف d الصغير (اتجاه الدوران) غير D الكبير.',w:W.dl}],
+ sn:[{t:'SN2: انقلاب الشمسية',b:'خطوة واحدة: الـ nucleophile بيهاجم <b>من الخلف</b> بعيد عن الـ leaving group، وبيتكوّن transition state (مش intermediate حقيقي). سرعته 2nd order، والنتيجة <b>inversion of configuration</b>. بيحصل في الـ 1ry.',w:W.sn2},
+  {t:'SN1: من الناحيتين',b:'خطوتين: الأولى البطيئة (rate determining) هي <b>تكوين الـ carbocation</b>، وبعدين الـ nucleophile يهاجم بسرعة. سرعته 1st order، والنتيجة <b>racemic</b>. بيحصل في الـ 3ry.',w:W.sn1},
+  {t:'المقارنة الكاملة',b:'جدول المحاضرة بالظبط:',w:W.sntable}]};
+
+/* ===== app ===== */
+const app=$('#app');
+const ICO={back:'<path d="M9 5l7 7-7 7-1.6-1.6L12.8 12 7.4 6.6z"/>',x:'<path d="M6.4 5L12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4z"/>',
+ heart:'<path d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.6 4.5c2.1 0 3.6 1.2 5.4 3.1 1.8-1.9 3.3-3.1 5.4-3.1 3.6 0 5.7 3.9 4.2 7.3C19.5 16.4 12 21 12 21z"/>',
+ star:'<path d="M12 2.5l2.9 6.2 6.8.8-5 4.7 1.3 6.8L12 17.6 6 21l1.3-6.8-5-4.7 6.8-.8z"/>',book:'<path d="M4 3h7a3 3 0 0 1 2 .8A3 3 0 0 1 15 3h5v17h-6a2 2 0 0 0-2 1 2 2 0 0 0-2-1H4zm2 2v13h4.5a4 4 0 0 1 .5 0V6a1 1 0 0 0-1-1zm12 0h-3a1 1 0 0 0-1 1v12a4 4 0 0 1 .5 0H18z"/>',
+ play:'<path d="M8 5v14l11-7z"/>',bolt:'<path d="M13 2L4 14h6l-1 8 9-12h-6z"/>',target:'<path d="M12 2a10 10 0 1 1 0 20 10 10 0 0 1 0-20zm0 2a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 3a5 5 0 1 1 0 10 5 5 0 0 1 0-10zm0 3a2 2 0 1 0 0 4 2 2 0 0 0 0-4z"/>',
+ sound:'<path d="M3 9h4l5-5v16l-5-5H3zm13.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zM14 3.2v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z"/>',mute:'<path d="M3 9h4l5-5v16l-5-5H3zm13.6-.6L18 7l2.5 2.5L23 7l1.4 1.4-2.5 2.6 2.5 2.5-1.4 1.4-2.5-2.5-2.5 2.5-1.4-1.4 2.5-2.5z"/>',
+ eye:'<path d="M12 5c5 0 9 4.5 10 7-1 2.5-5 7-10 7S3 14.5 2 12c1-2.5 5-7 10-7zm0 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/>',map:'<path d="M9 3l6 2 6-2v16l-6 2-6-2-6 2V5zm1 2.4v11.8l4 1.3V6.7z"/>'};
+const ic=(k,c)=>`<svg class="ic ${c||''}" viewBox="0 0 24 24" aria-hidden="true">${ICO[k]}</svg>`;
+const wic=id=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${WICON[id]}</svg>`;
+function mascot(mood){const eyes=mood==='sad'?'<path d="M37 47q5-4 10 0M63 47q5-4 10 0" stroke="#10133a" stroke-width="4" fill="none" stroke-linecap="round"/>':mood==='wow'?'<circle cx="42" cy="46" r="6" fill="#10133a"/><circle cx="68" cy="46" r="6" fill="#10133a"/><circle cx="44" cy="44" r="2" fill="#fff"/><circle cx="70" cy="44" r="2" fill="#fff"/>':'<ellipse cx="42" cy="46" rx="5" ry="6.5" fill="#10133a"/><ellipse cx="68" cy="46" rx="5" ry="6.5" fill="#10133a"/><circle cx="44" cy="43.5" r="2" fill="#fff"/><circle cx="70" cy="43.5" r="2" fill="#fff"/>';
+  const mouth=mood==='sad'?'<path d="M47 66q8-6 16 0" stroke="#10133a" stroke-width="4" fill="none" stroke-linecap="round"/>':mood==='wow'?'<ellipse cx="55" cy="65" rx="6" ry="7" fill="#10133a"/>':'<path d="M45 61q10 10 20 0" stroke="#10133a" stroke-width="4" fill="none" stroke-linecap="round"/>';
+  return`<svg class="masc ${mood||''}" viewBox="0 0 110 110"><g stroke="#cdd3ff" stroke-width="6" stroke-linecap="round"><line x1="55" y1="55" x2="55" y2="6"/><line x1="55" y1="55" x2="10" y2="82"/><line x1="55" y1="55" x2="100" y2="82"/><line x1="55" y1="55" x2="84" y2="100"/></g>
+   <circle cx="55" cy="6" r="7" fill="#ff5c7a"/><circle cx="10" cy="82" r="7" fill="#3ef0c4"/><circle cx="100" cy="82" r="7" fill="#8b6cff"/><circle cx="84" cy="100" r="6" fill="#ffc94a"/>
+   <circle cx="55" cy="55" r="34" fill="#c9cdf2"/><circle cx="55" cy="55" r="34" fill="url(#mg)"/><defs><radialGradient id="mg" cx=".35" cy=".3"><stop offset="0" stop-color="#fff" stop-opacity=".7"/><stop offset="1" stop-color="#8f96d8" stop-opacity="0"/></radialGradient></defs>
+   ${eyes}<ellipse cx="34" cy="58" rx="6" ry="3.5" fill="#ff9fb3" opacity=".7"/><ellipse cx="76" cy="58" rx="6" ry="3.5" fill="#ff9fb3" opacity=".7"/>${mouth}${txt(55,28,'C','#10133a',13)}</svg>`}
+const TIPS=['أنا كاربو، ذرة كربون بـ 4 إيدين. لو الأربعة مختلفين أبقى chiral!','في Fischer: الأفقي ناحيتك، والرأسي بعيد عنك.','رقم 4 على wedge أو أفقي؟ اعكس الإجابة.','الـ trans أثبت من الـ cis.','Meso = 2 chiral centers + plane of symmetry ← inactive.','D/L بنبص على أبعد chiral carbon عن الـ CHO.','SN2 = inversion • SN1 = racemic.','Anti أثبت كونفورميشن للبيوتان.'];
+const LEVELS=['مبتدئ','فاهم','شاطر','محترف','أستاذ ستيريو'];
+const lvl=()=>{const x=ST.d.xp,l=Math.min(LEVELS.length-1,Math.floor(Math.sqrt(x/60)));const a=60*l*l,b=60*(l+1)*(l+1);return{l,name:LEVELS[l],p:l>=LEVELS.length-1?1:(x-a)/(b-a)}};
+const starsOf=id=>ST.d.stars[id]|0,totalStars=()=>WORLDS.reduce((s,w)=>s+starsOf(w.id),0);
+const starRow=(n,max=3)=>`<span class="stars">${Array.from({length:max},(_,i)=>ic('star',i<n?'on':'')).join('')}</span>`;
+const verse=`<div class="verse"><div class="salli">صلِّ على النبي ﷺ</div><div class="ayah">﴿وَقُل رَّبِّ زِدْنِي عِلْمًا﴾</div><div class="sura">طه ١١٤</div></div>`;
+function go(h){if(location.hash===h)route();else location.hash=h}
+addEventListener('hashchange',route);
+function route(){v3Unmount();clearTimeout(PL.timer);const h=(location.hash||'#home').slice(1),[a,b]=h.split('-');window.scrollTo(0,0);
+  if(a==='map')return vMap();if(a==='w'&&WORLDS.find(w=>w.id===b))return vWorld(b);if(a==='learn'&&LESSONS[b])return vLearn(b,0);if(a==='play'&&WTOP[b])return vPlay('world',b);
+  if(a==='boss')return vPlay('boss');if(a==='bank')return vPlay('bank');if(a==='review')return vReview();if(a==='quick')return vPlay('quick');vHome()}
+/* ---- home ---- */
+function vHome(){const L=lvl(),next=WORLDS.find(w=>starsOf(w.id)<3)||WORLDS[0];
+  app.innerHTML=`<section class="scr home">${verse}
+   <header class="hero"><div class="brand"><h1>مغامرة الستيريو</h1><p>Stereo Quest • Pharmaceutical Organic Chemistry 1</p></div>
+    <button class="sndb" id="snd" aria-label="الصوت">${ic(ST.d.sound?'sound':'mute')}</button></header>
+   <div class="carbo">${mascot()}<div class="bubble" id="tip">${TIPS[ri(TIPS.length)]}</div></div>
+   <div class="lvcard"><div><small>المستوى</small><b>${L.name}</b></div><div class="xpbar"><i style="width:${(L.p*100).toFixed(0)}%"></i></div><div class="lvst">${ic('star','on')}<b>${totalStars()}</b><small>/${WORLDS.length*3}</small></div></div>
+   <button class="cta" id="cont">${ic('play')}<span><b>${starsOf(next.id)||ST.d.seen[next.id]?'كمّل':'ابدأ'}: ${next.t}</b><small>${next.lec} • ${next.s}</small></span></button>
+   <button class="cta alt" data-go="#bank">${ic('book')}<span><b>شيت أسئلة الاستيريو</b><small>36 سؤال من الشيت بالإجابات والشرح${ST.d.bankBest!=null?` • أحسن نتيجة ${ST.d.bankBest}%`:''}</small></span></button>
+   <div class="hgrid"><button class="hb" data-go="#map">${ic('map')}<b>خريطة العوالم</b><small>8 عوالم</small></button><button class="hb" data-go="#quick">${ic('bolt')}<b>تحدي سريع</b><small>10 أسئلة من كله</small></button>
+    <button class="hb boss" data-go="#boss">${ic('target')}<b>امتحان الدكتور</b><small>Boss • 15 سؤال</small></button><button class="hb" data-go="#review">${ic('eye')}<b>نقط ضعفي</b><small>${Object.values(ST.d.weak).filter(x=>x>0).length} موضوع</small></button></div>
+   <footer class="foot">مبني على محاضرات د. عبدالرحمن حمدي (Lec 8–11)</footer></section>`;
+  $('#cont').onclick=()=>{SFX.tap();go(ST.d.seen[next.id]?'#w-'+next.id:'#learn-'+next.id)};$$('[data-go]').forEach(b=>b.onclick=()=>{SFX.tap();go(b.dataset.go)});
+  $('#snd').onclick=()=>{ST.d.sound=!ST.d.sound;ST.save();$('#snd').innerHTML=ic(ST.d.sound?'sound':'mute');SFX.tap()};
+  let ti=0;const tip=$('#tip');PL.timer=setInterval(()=>{if(!document.body.contains(tip)){clearInterval(PL.timer);return}tip.classList.add('fade');setTimeout(()=>{tip.textContent=TIPS[(++ti)%TIPS.length];tip.classList.remove('fade')},300)},5200)}
+/* ---- map ---- */
+function topbar(title,back){return`<header class="top"><button class="ib" data-back="${back}" aria-label="رجوع">${ic('back')}</button><h2>${title}</h2><span class="sp"></span></header>`}
+function bindBack(){$$('[data-back]').forEach(b=>b.onclick=()=>{SFX.tap();go(b.dataset.back)})}
+function vMap(){app.innerHTML=`<section class="scr">${topbar('خريطة العوالم','#home')}<div class="wgrid">${WORLDS.map((w,i)=>`<button class="wt" style="--c:${w.col}" data-id="${w.id}"><span class="wn">${i+1}</span><span class="wi">${wic(w.id)}</span><b>${w.t}</b><small>${w.lec} • ${w.s}</small>${starRow(starsOf(w.id))}</button>`).join('')}</div></section>`;
+  bindBack();$$('.wt').forEach(b=>b.onclick=()=>{SFX.tap();go('#w-'+b.dataset.id)})}
+function vWorld(id){const w=WORLDS.find(x=>x.id===id),n=LESSONS[id].length,best=ST.d.best[id];
+  app.innerHTML=`<section class="scr world" style="--c:${w.col}">${topbar(w.lec,'#map')}<div class="whero"><span class="wbig">${wic(id)}</span><h1>${w.t}</h1><p>${w.s}</p>${starRow(starsOf(id))}</div>
+   <button class="cta" data-go="#learn-${id}">${ic('book')}<span><b>الشرح التفاعلي</b><small>${n} كروت • لمس وتجربة بإيدك</small></span></button>
+   <button class="cta alt" data-go="#play-${id}">${ic('play')}<span><b>التحدي</b><small>10 أسئلة • 3 قلوب${best!=null?` • أحسن نتيجة ${best}%`:''}</small></span></button></section>`;
+  bindBack();$$('[data-go]').forEach(b=>b.onclick=()=>{SFX.tap();go(b.dataset.go)})}
+/* ---- learn ---- */
+function vLearn(id,i){const L=LESSONS[id],c=L[i],w=WORLDS.find(x=>x.id===id);v3Unmount();
+  app.innerHTML=`<section class="scr learn" style="--c:${w.col}">${topbar(w.t,'#w-'+id)}<div class="dots">${L.map((_,k)=>`<i class="${k===i?'on':k<i?'done':''}"></i>`).join('')}</div>
+   <article class="card in"><h3><span>${i+1}</span>${c.t}</h3><p>${c.b}</p><div class="wid" id="wid"></div></article>
+   <nav class="lnav"><button class="nb ghost" id="prev" ${i?'':'disabled'}>السابق</button><button class="nb" id="next">${i<L.length-1?'التالي':'ابدأ التحدي'}</button></nav></section>`;
+  bindBack();if(c.w)try{c.w($('#wid'))}catch(e){$('#wid').innerHTML='<div class="no3d">مقدرناش نعرض الجزء ده</div>'}
+  $('#prev').onclick=()=>{SFX.tap();vLearn(id,i-1)};$('#next').onclick=()=>{SFX.tap();if(i<L.length-1)vLearn(id,i+1);else{ST.d.seen[id]=true;ST.save();go('#play-'+id)}}}
+/* ---- play ---- */
+const PL={timer:0};
+function vPlay(mode,id){let qs,title,n;
+  if(mode==='world'){qs=buildSet(WTOP[id],10);title=WORLDS.find(w=>w.id===id).t}
+  else if(mode==='boss'){qs=buildSet(Object.keys(GEN).filter(k=>k!=='rep-type'),15);title='امتحان الدكتور'}
+  else if(mode==='bank'){qs=bankSet();title='شيت أسئلة الاستيريو'}
+  else if(mode==='quick'){qs=buildSet(Object.keys(GEN),10);title='تحدي سريع'}
+  else{const w=Object.entries(ST.d.weak).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([k])=>k).filter(k=>GEN[k]);qs=buildSet(w.length?w.slice(0,5):Object.keys(GEN),10);title='تدريب نقط الضعف'}
+  Object.assign(PL,{mode,id,qs,i:0,hearts:mode==='boss'?3:3,combo:0,best:0,ok:0,done:0,xp:0,title,t0:performance.now()});renderQ()}
+function hud(){return`<header class="qtop"><button class="ib" id="quit" aria-label="خروج">${ic('x')}</button><div class="prog"><i style="width:${PL.i/PL.qs.length*100}%"></i></div>
+  <div class="hearts">${PL.mode==='bank'?`<b class="cnt">${PL.ok}✓</b>`:[0,1,2].map(k=>ic('heart',k<PL.hearts?'on':'')).join('')}</div></header>${PL.combo>=2?`<div class="combo">كومبو ×${PL.combo}</div>`:''}`}
+function renderQ(){v3Unmount();const q=PL.qs[PL.i];PL.ans=false;PL.hint=false;PL.qt=performance.now();
+  let body='';if(q.type==='mcq'){const big=q.cols||q.opts.every(o=>String(o).length<=14);
+    body=`${q.v3?'<div class="v3box q"><div class="v3" id="v3"></div><div class="v3hint">اسحب عشان تلف</div></div>':''}${q.vis?`<div class="qvis">${q.vis}</div>`:''}
+     <div class="opts ${big?'two':''} ${q.html?'pics':''}">${q.opts.map((o,k)=>`<button class="op" data-k="${k}">${q.html?o:esc(o)}</button>`).join('')}</div>${q.rs3d?`<button class="hint" id="hint">${ic('eye')}ساعدني: حط رقم 4 ورا</button>`:''}`}
+  else if(q.type==='rank'){PL.seq=[];body=`<div class="slots">${[1,2,3,4].map(n=>`<div class="slot" data-n="${n}"><span>${n}</span><b></b></div>`).join('')}</div><div class="chips big">${q.keys.map(k=>`<button class="chip" data-k="${k}" style="--c:${gcol(k)}">${glab(k)}</button>`).join('')}</div><button class="nb ghost sm" id="clr">امسح</button>`}
+  else if(q.type==='tap'){PL.sel=new Set();body=`<div class="toks">${q.tokens.map((t,k)=>t==='–'?'<span class="dash">–</span>':`<button class="tok" data-k="${k}">${t}</button>`).join('')}</div><div class="tapbar"><button class="nb ghost" id="none">مفيش chiral carbon</button><button class="nb" id="okb">تأكيد</button></div>`}
+  app.innerHTML=`<section class="scr play">${hud()}<div class="qn">${PL.title} • سؤال ${PL.i+1}/${PL.qs.length}</div><h3 class="qp">${q.prompt}</h3>${body}<div class="sheet" id="sheet"></div></section>`;
+  $('#quit').onclick=()=>{SFX.tap();go(PL.mode==='world'?'#w-'+PL.id:'#home')};
+  if(q.v3)q.v3($('#v3'));
+  if(q.type==='mcq')$$('.op').forEach(b=>b.onclick=()=>answer(+b.dataset.k===q.ans,b));
+  if(q.rs3d)$('#hint').onclick=()=>{if(!q.model||!V3.root)return;PL.hint=true;SFX.flip();const o=q.model.ord,so=k=>SLOTS.find(s=>q.model.as[s]===k);v3AnimTo(V3.root,qLowBack(so(o[3]),so(o[0])),1);$('#hint').disabled=true};
+  if(q.type==='rank'){$$('.chip').forEach(b=>b.onclick=()=>{if(PL.ans||b.disabled)return;SFX.tap();PL.seq.push(b.dataset.k);b.disabled=true;const s=$(`.slot[data-n="${PL.seq.length}"] b`);s.textContent=glab(b.dataset.k);s.style.color=gcol(b.dataset.k);
+      if(PL.seq.length===4){const ok=PL.seq.every((k,i)=>k===q.ans[i]);answer(ok,null)}});$('#clr').onclick=()=>{if(PL.ans)return;PL.seq=[];$$('.chip').forEach(b=>b.disabled=false);$$('.slot b').forEach(b=>b.textContent='')}}
+  if(q.type==='tap'){$$('.tok').forEach(b=>b.onclick=()=>{if(PL.ans)return;SFX.tap();const k=+b.dataset.k;PL.sel.has(k)?PL.sel.delete(k):PL.sel.add(k);b.classList.toggle('on')});
+    const chk=none=>{if(PL.ans)return;const a=new Set(q.ans),s=none?new Set():PL.sel;answer(a.size===s.size&&[...a].every(x=>s.has(x)),null)};$('#okb').onclick=()=>chk(false);$('#none').onclick=()=>chk(true)}}
+function answer(ok,btn){if(PL.ans)return;PL.ans=true;const q=PL.qs[PL.i];PL.done++;
+  if(q.type==='mcq'){$$('.op').forEach((b,k)=>{b.disabled=true;if(k===q.ans)b.classList.add('right');else if(b===btn)b.classList.add('wrong')})}
+  if(q.type==='tap'){$$('.tok').forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(q.ans.includes(k))b.classList.add('right');else if(b.classList.contains('on'))b.classList.add('wrong')})}
+  if(q.type==='rank'){$$('.slot').forEach((s,i)=>{const b=s.querySelector('b');b.textContent=glab(q.ans[i]);b.style.color=gcol(q.ans[i]);s.classList.add(PL.seq[i]===q.ans[i]?'right':'wrong')})}
+  const w=ST.d.weak;if(ok){PL.ok++;PL.combo++;PL.best=Math.max(PL.best,PL.combo);const fast=performance.now()-PL.qt<7000;const g=(PL.hint?5:10)+(PL.combo>=3?5:0)+(fast?2:0);PL.xp+=g;w[q.topic]=Math.max(0,(w[q.topic]||0)-1);
+    PL.combo>=3?SFX.combo(PL.combo):SFX.ok();vib(15)}
+  else{PL.combo=0;if(PL.mode!=='bank')PL.hearts--;w[q.topic]=(w[q.topic]||0)+1;SFX.bad();vib([40,30,40]);const sc=$('.scr');sc.classList.remove('shake');void sc.offsetWidth;sc.classList.add('shake');
+    if(q.rs3d&&q.model&&V3.root){const o=q.model.ord,so=k=>SLOTS.find(s=>q.model.as[s]===k);v3AnimTo(V3.root,qLowBack(so(o[3]),so(o[0])),1,()=>{const a=arcMesh(q.opts[q.ans]==='R');V3.root.add(a);a.quaternion.copy(V3.root.quaternion).invert()})}}
+  ST.save();const last=PL.i>=PL.qs.length-1||PL.hearts<=0;
+  const praise=['برافو!','تمام كده!','عاش!','مظبوط!','الله ينور!'],sh=$('#sheet');
+  sh.innerHTML=`<div class="fb ${ok?'good':'bad'}"><div class="fh">${mascot(ok?'wow':'sad')}<b>${ok?pick(praise):'لأ، ركّز معايا هنا'}</b>${ok&&PL.combo>=3?`<span class="pill">+${PL.combo} كومبو</span>`:''}</div><p>${q.ex}</p>
+   <button class="nb" id="nx">${last?'شوف النتيجة':'السؤال اللي بعده'}</button></div>`;sh.classList.add('on');$('.scr').classList.add('answered');
+  $('.hearts').innerHTML=PL.mode==='bank'?`<b class="cnt">${PL.ok}✓</b>`:[0,1,2].map(k=>ic('heart',k<PL.hearts?'on':'')).join('');
+  $('#nx').onclick=()=>{SFX.tap();if(last)result();else{PL.i++;renderQ()}}}
+function result(){v3Unmount();const tot=PL.done,acc=tot?Math.round(PL.ok/tot*100):0,failed=PL.hearts<=0&&PL.i<PL.qs.length-1;
+  let stars=failed?0:acc>=90?3:acc>=70?2:acc>=50?1:0;ST.d.xp+=PL.xp;
+  if(PL.mode==='world'){ST.d.stars[PL.id]=Math.max(starsOf(PL.id),stars);ST.d.best[PL.id]=Math.max(ST.d.best[PL.id]|0,failed?0:acc)}
+  if(PL.mode==='bank')ST.d.bankBest=Math.max(ST.d.bankBest|0,acc);if(PL.mode==='boss')ST.d.bossBest=Math.max(ST.d.bossBest|0,failed?0:acc);ST.save();
+  const msg=failed?'القلوب خلصت… بس كده انت عرفت نقط ضعفك. جرّب تاني.':stars===3?'عظمة! انت فاهم الحتة دي صح.':stars===2?'حلو جدًا، شوية تركيز وتبقى 3 نجوم.':stars===1?'بداية كويسة. راجع الشرح وجرّب تاني.':'راجع الشرح التفاعلي الأول وبعدين ارجع.';
+  const nextW=PL.mode==='world'?WORLDS[WORLDS.findIndex(w=>w.id===PL.id)+1]:null;
+  app.innerHTML=`<section class="scr res"><div class="rhead">${mascot(stars>=2?'wow':stars?'':'sad')}<h2>${failed?'خلصت القلوب':PL.title}</h2></div>
+   <div class="bigstars">${[0,1,2].map(i=>`<span class="bs" style="animation-delay:${.25+i*.25}s">${ic('star',i<stars?'on':'')}</span>`).join('')}</div>
+   <div class="rstats"><div><b>${acc}%</b><small>دقة</small></div><div><b>${PL.ok}/${tot}</b><small>صح</small></div><div><b>+${PL.xp}</b><small>XP</small></div><div><b>×${PL.best}</b><small>أطول كومبو</small></div></div>
+   <p class="rmsg">${msg}</p><button class="nb" id="again">العب تاني</button>${nextW&&stars>=2?`<button class="nb alt" id="nextw">العالم اللي بعده: ${nextW.t}</button>`:''}${PL.mode==='world'&&stars<2?`<button class="nb alt" id="relearn">راجع الشرح</button>`:''}<button class="nb ghost" id="home">الرئيسية</button></section>`;
+  if(stars)[0,1,2].slice(0,stars).forEach(i=>setTimeout(()=>SFX.star(i),300+i*250));if(stars===3)setTimeout(()=>{SFX.win();confetti()},1100);
+  $('#again').onclick=()=>{SFX.tap();route()};$('#home').onclick=()=>{SFX.tap();go('#home')};if($('#nextw'))$('#nextw').onclick=()=>{SFX.tap();go('#learn-'+nextW.id)};if($('#relearn'))$('#relearn').onclick=()=>{SFX.tap();go('#learn-'+PL.id)}}
+function confetti(){const c=document.createElement('div');c.className='conf';const cs=['#3ef0c4','#ff5c7a','#ffc94a','#8b6cff','#7cc4ff'];c.innerHTML=Array.from({length:44},()=>`<i style="left:${R_()*100}%;background:${pick(cs)};animation-duration:${rnd(1.6,3)}s;animation-delay:${rnd(0,.4)}s"></i>`).join('');document.body.appendChild(c);setTimeout(()=>c.remove(),3600)}
+/* ---- review ---- */
+function vReview(){const w=Object.entries(ST.d.weak).filter(([k,v])=>v>0&&TOPIC[k]).sort((a,b)=>b[1]-a[1]);
+  app.innerHTML=`<section class="scr">${topbar('نقط ضعفي','#home')}${w.length?`<p class="lead">دي المواضيع اللي غلطت فيها أكتر. كل إجابة صح بتنزّل العداد.</p><div class="wk">${w.map(([k,v])=>`<div class="wkr"><span>${TOPIC[k]}</span><b>${v}</b><i style="width:${Math.min(100,v*20)}%"></i></div>`).join('')}</div><button class="nb" id="tr">درّبني عليهم</button>`
+   :`<div class="empty">${mascot('wow')}<p>لسه مفيش نقط ضعف! العب أي عالم والمواضيع اللي هتغلط فيها هتظهر هنا.</p></div>`}</section>`;bindBack();if($('#tr'))$('#tr').onclick=()=>{SFX.tap();vPlay('review')}}
+route();
+
+}
+</script>
+</body>
+</html>
