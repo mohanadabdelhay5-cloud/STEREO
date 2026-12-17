@@ -254,6 +254,39 @@ svg.mol{width:100%;height:auto;max-height:190px;display:block}
 .empty{text-align:center;color:var(--mute);padding-top:30px}.empty .masc{width:120px;height:120px}
 @media (min-width:700px){.scr{padding-top:28px}.v3box{height:320px}}
 
+.hb.hot{background:linear-gradient(160deg,rgba(62,240,196,.22),rgba(124,196,255,.14));border-color:rgba(62,240,196,.45)}
+.tm{font:20px Lalezar,Cairo;color:var(--mint);direction:ltr}.tm.low{color:var(--coral);animation:hb 1s infinite}
+.op.picked{border-color:var(--vio);background:rgba(139,108,255,.2)}
+.qtoast{position:fixed;left:50%;top:40%;transform:translateX(-50%);background:#fff;color:#191d4d;font-weight:900;padding:10px 18px;border-radius:16px;opacity:0;pointer-events:none;z-index:20}
+.qtoast.on{animation:qt 1.6s ease forwards}@keyframes qt{10%,75%{opacity:1}100%{opacity:0}}
+.fgrid{display:grid;grid-template-columns:1fr 1fr 1fr;grid-template-rows:64px 64px 64px;gap:6px;max-width:300px;margin:0 auto 14px;align-items:center;justify-items:center}
+.fs{width:100%;height:56px;border-radius:16px;border:2px dashed var(--c);color:var(--c);font:900 18px Cairo;background:rgba(0,0,0,.2);direction:ltr}
+.fs.set{border-style:solid}.fs.act{box-shadow:0 0 0 4px rgba(255,201,74,.35);background:rgba(255,201,74,.12)}
+.fc{position:relative;width:100%;height:100%}.fc .fh,.fc .fv{position:absolute;background:#e8eaff}.fc .fh{left:-6px;right:-6px;top:50%;height:3px;margin-top:-1.5px}.fc .fv{top:-6px;bottom:-6px;left:50%;width:3px;margin-left:-1.5px}
+svg.nbsvg{max-height:260px;cursor:pointer}.nslot{cursor:pointer}
+.score{font:64px/1 Lalezar,Cairo;margin:6px 0}.score small{font-size:28px;color:var(--mute)}
+.rstats.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rv-h{text-align:right;margin:16px 0 8px;font:22px Lalezar,Cairo}
+.rvl{display:grid;gap:8px;text-align:right}
+.rvi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 12px}
+.rvi summary{cursor:pointer;font-weight:800;font-size:14.5px;list-style:none}.rvi summary::-webkit-details-marker{display:none}
+.rvi p{font-size:14px;color:#dfe2ff;margin:8px 0 0}.rvi .ans b{color:var(--mint)}
+.write .prog{margin-bottom:6px}
+.wq{font:800 19px/1.5 Cairo!important;display:block!important;text-align:left}
+.write textarea{width:100%;min-height:120px;margin:6px 0 12px;border-radius:16px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--ink);font:16px/1.6 Cairo;padding:12px;resize:vertical}
+.model{margin-top:12px;padding:14px;border-radius:18px;background:rgba(62,240,196,.08);border:1px solid rgba(62,240,196,.35);animation:cardIn .3s}
+.mtxt{display:block;text-align:left;font-size:15.5px;line-height:1.7}
+mark{background:rgba(255,201,74,.25);color:#fff;border-radius:5px;padding:0 3px}
+.mtip{font-size:13.5px;color:var(--mute);margin:10px 0 0}
+.sumd{background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:10px;overflow:hidden}
+.sumd summary{display:flex;align-items:center;gap:10px;padding:14px;font:20px Lalezar,Cairo;cursor:pointer;list-style:none}.sumd summary::-webkit-details-marker{display:none}
+.sumd summary span{display:grid;place-items:center;width:30px;height:30px;border-radius:10px;background:var(--mint);color:#0c1030;font-size:16px}
+.sumd[open] summary{border-bottom:1px solid var(--line)}
+.sumb{padding:12px 14px;font-size:14.5px}
+.sm-l{margin:0;padding-inline-start:20px;display:grid;gap:6px}.sm-l.warn li::marker{color:var(--coral)}
+.sm-p{font-size:14px;color:#dfe2ff;margin:10px 0}
+.sm-tree ul{margin:6px 0;padding-inline-start:18px}.sm-tree li{margin:4px 0}
+
 </style>
 </head>
 <body>
@@ -877,6 +910,64 @@ const LESSONS={
   {t:'SN1: من الناحيتين',b:'خطوتين: الأولى البطيئة (rate determining) هي <b>تكوين الـ carbocation</b>، وبعدين الـ nucleophile يهاجم بسرعة. سرعته 1st order، والنتيجة <b>racemic</b>. بيحصل في الـ 3ry.',w:W.sn1},
   {t:'المقارنة الكاملة',b:'جدول المحاضرة بالظبط:',w:W.sntable}]};
 
+/* ===== written answers (model answers, exam style) ===== */
+const WRITE=[
+ ['Define stereoisomers.','Isomers that have the <k>same molecular formula</k> and the <k>same connectivity</k> (same sequence of atoms) but differ in the <k>arrangement of their atoms in space</k>.','3 حاجات: نفس الصيغة + نفس الترتيب + اختلاف في الفراغ.'],
+ ['Define constitutional isomers and mention their types with examples.','Isomers with the same molecular formula but their <k>atoms connected in a different order</k>.<br>• <k>Chain</k>: differ in carbon skeleton (C & H only), e.g. n-pentane / iso-pentane.<br>• <k>Metamers</k>: differ in skeleton containing C, H, N, O, S, e.g. diethyl ether / methyl propyl ether.<br>• <k>Positional</k>: functional group at a different position, e.g. n-propyl / iso-propyl alcohol.<br>• <k>Functional</k>: differ in functional group, e.g. acetone / propionaldehyde.','اكتب الأنواع الأربعة وكل نوع بمثال من المحاضرة.'],
+ ['Compare between conformational and configurational isomers.','<k>Conformational</k>: result from rotation about a single bond or ring flipping; they are interconverted and <k>cannot be separated</k>.<br><k>Configurational</k> (geometrical & optical): <k>cannot be interconverted</k> without breaking bonds, so they <k>can be separated</k>.','الفرق الأساسي: التحويل والفصل.'],
+ ['Mention the biological significance of stereochemistry.','Optical isomers differ in biological activity; in most drugs only one isomer is active and some enantiomers are toxic.<br>• <k>D-glucose</k> is used, L-glucose is not used at all.<br>• <k>(R)-carvone</k> smells like spearmint, <k>(S)-carvone</k> like caraway.<br>• <k>Thalidomide</k>: racemic; (R) is effective, (S) is <k>teratogenic</k>; they interconvert under biological conditions, so separation before use is ineffective.','3 أمثلة: الجلوكوز والكارفون والثاليدومايد.'],
+ ['Explain the three molecular representations.','• <k>Newman</k>: looking along the C–C bond; front carbon = point, back carbon = circle.<br>• <k>Flying-wedge</k>: plain line = in the plane of the paper, <k>wedge = above</k> the plane, <k>dash = below</k> the plane.<br>• <k>Fischer</k>: <k>horizontal</k> bonds are above the plane (toward viewer), <k>vertical</k> bonds are below the plane (away).','ارسم صليب فيشر واكتب جنبه أفقي = قدام، رأسي = ورا.'],
+ ['What are the types of strain that lead to an unstable conformer?','1. <k>Angle strain</k>: when the bond angle is less or more than 109.5°.<br>2. <k>Torsional (eclipsed) strain</k>: when bonds are eclipsed, due to electron repulsion.<br>3. <k>Steric strain</k>: when bulky groups are near each other.','Angle • Torsional • Steric.'],
+ ['Compare between eclipsed and staggered conformations of ethane.','<k>Eclipsed</k>: least stable and highly energetic due to bond opposition strain (<k>torsional strain</k>) from the interaction of the electron clouds of the C–H bonds.<br><k>Staggered</k>: more stable and least energetic, with <k>minimum torsional strain</k>.<br>Energy difference ≈ <k>12 kJ/mol</k>.','ارسم Newman للاتنين.'],
+ ['Discuss the conformational analysis of butane (rotation about C2–C3).','Butane has 2 staggered conformations: <k>anti</k> and <k>gauche</k>.<br>• <k>Anti</k> (CH₃ groups 180° apart): no strain → <k>most stable</k>.<br>• <k>Gauche</k> (60°): <k>steric strain</k> (≈3.8 kJ/mol).<br>• <k>Eclipsed</k> (CH₃/H): torsional + steric strain (≈16 kJ/mol).<br>• <k>Fully eclipsed</k> (CH₃/CH₃): highest energy (≈19 kJ/mol) → <k>least stable</k>.','الترتيب من الأثبت: Anti > Gauche > Eclipsed > Fully eclipsed.'],
+ ['Why does cyclopentane adopt the envelope conformation?','Cyclopentane has very <k>little angle strain</k> (pentagon angles 108°), but in the <k>planar</k> state the <k>eclipsing strain would be large</k>, so it is less stable. In the <k>envelope</k> (bent) state one carbon is above or below the plane, giving <k>minimum strain</k>, so it is more stable.',''],
+ ['Compare between planar, boat and chair conformations of cyclohexane.','• <k>Planar</k>: severe angle strain (120°) + severe eclipsed strain (all bonds eclipsed) → impossible.<br>• <k>Boat</k>: no angle strain (109°), eclipsed strain at <k>two bonds</k>, steric strain between the two <k>flagpole hydrogens</k>.<br>• <k>Chair</k>: no angle strain, no eclipsed strain (all bonds staggered), no steric strain → <k>most stable (predominant)</k>.','جدول 3 أعمدة من سلايد 20.'],
+ ['What is the essential requirement for geometrical isomerism? Give examples.','It occurs in compounds with <k>restricted rotation</k> around a bond (alkenes and cyclic compounds). <k>Each carbon</k> of the bond with restricted rotation <k>must have two different substituents</k> (one may be hydrogen).<br>e.g. 1,2-dichloroethene shows geometrical isomers, but chloroethene (CHCl=CH₂) does not.',''],
+ ['Which is more stable, cis or trans isomer? Why?','<k>Trans</k> isomers are more stable than cis. In the <k>cis</k> isomer the bulky groups are on the same side of the double bond, causing <k>steric repulsion</k>, while in the trans isomer the bulky groups are <k>far apart</k>.',''],
+ ['When do we use cis/trans and when do we use E/Z?','<k>Cis/trans</k>: when the high-priority group on each carbon are <k>two identical groups</k> (same side = cis, opposite = trans).<br><k>E/Z</k>: when <k>all four groups are different</k>; Z = the two highest-priority groups on the same side, E = on opposite sides.',''],
+ ['State the CIP priority rules.','1. Highest <k>atomic number</k> of the immediate atom gets the highest priority: I > Br > Cl > F > O > N > C > H.<br>2. If the immediate atoms are the same, <k>move to the next atoms</k> until a difference.<br>3. A <k>double bond</k> is treated as if each atom were bonded to <k>two</k> of the other atom (duplicated).',''],
+ ['Define optical isomerism, dextrorotatory and levorotatory.','<k>Optical isomers</k>: same molecular formula and connectivity, differ in arrangement in space, with the <k>ability to rotate plane-polarized light</k>; measured by a <k>polarimeter</k>.<br><k>Dextrorotatory</k> (+) or d: rotates PPL to the right (clockwise).<br><k>Levorotatory</k> (−) or l: rotates PPL to the left (anticlockwise).',''],
+ ['What are the requirements for a compound to be optically active?','1. Presence of a <k>chiral carbon</k> (sp³ carbon attached to four different groups).<br>2. <k>Absence of a plane of symmetry</k>.',''],
+ ['Define chiral carbon and plane of symmetry.','<k>Chiral (asymmetric) carbon</k>: an <k>sp³</k> carbon attached to <k>four different</k> groups (ligands).<br><k>Plane of symmetry</k>: an imaginary plane that divides the molecule into two identical, mirror-image halves. Compounds having it (meso) are optically inactive due to internal compensation.',''],
+ ['Mention the steps to determine R and S configuration.','1. Arrange the four groups by <k>decreasing atomic number</k> (CIP rules): 1, 2, 3, 4.<br>2. Orient 1 → 2 → 3 regardless of 4.<br>3. <k>Clockwise = R</k>, <k>anticlockwise = S</k>.<br>4. Group 4 must be <k>below the plane</k> (dash / vertical in Fischer) → as calculated; if <k>above the plane</k> (wedge / horizontal in Fischer) → <k>reverse</k>.',''],
+ ['Define enantiomers and mention their properties.','Pairs of stereoisomers that are <k>non-superimposable mirror images</k> of each other. Their physical and chemical properties are <k>identical</k>, except their interaction with <k>plane-polarized light</k> (optical activity) and with <k>chiral reagents</k>.',''],
+ ['Define racemic mixture. Why is it optically inactive?','A mixture of <k>equal amounts of two enantiomers</k>, symbol <k>(±) or (d,l)</k>. It is optically inactive because the rotation of one enantiomer is cancelled by the equal and opposite rotation of the other, e.g. (+)-lactic acid +3.82° and (−)-lactic acid −3.82° → <k>zero</k>. It is produced mainly when an achiral molecule is converted to a chiral one.',''],
+ ['Define diastereomers with an example.','Stereoisomers that are <k>not mirror images</k> of each other and <k>non-superimposable</k>; they are <k>physically and chemically different</k>.<br>e.g. in 2,3-dibromopentane, stereoisomers 1 & 3 (or 1 & 4) are diastereomers, while 1 & 2 are enantiomers.',''],
+ ['Define meso compounds. Why are they optically inactive?','A stereoisomer with <k>two or more chiral centers</k> but <k>no optical activity</k> due to an <k>internal plane of symmetry</k> (top half is the reflection of the bottom half) → zero net rotation (internal compensation).<br>e.g. <k>meso-tartaric acid</k>: a 180° rotation in the plane of the paper gives the same molecule.',''],
+ ['How can we determine the total number of stereoisomers?','Total number of stereoisomers = <k>2ⁿ</k>, where n = number of stereocenters (chiral centers). e.g. n = 2 → 2² = <k>4</k> stereoisomers.',''],
+ ['Explain the D & L system. What is its disadvantage?','Relative configuration using <k>glyceraldehyde</k> as the reference. Aldehyde group on top, primary alcohol at the bottom: <k>OH on the right = D</k>, <k>OH on the left = L</k>. In carbohydrates we look at the OH on the <k>farthest chiral carbon</k> from C=O.<br>Disadvantage: it specifies the configuration of <k>only one stereocenter</k>.',''],
+ ['Differentiate between R/S and D/L.','<k>R and S</k> refer to the <k>absolute configuration</k> (CIP rules, applies to every chiral center).<br><k>D and L</k> refer to the <k>relative configuration</k> (compared to glyceraldehyde, only one stereocenter).<br>Neither tells the direction of rotation (+/−).','وماتلخبطش d الصغيرة (اتجاه الضوء) مع D الكبيرة.']];
+/* ===== build-it questions ===== */
+const BF=[['(R)-Butan-2-ol',['OH','H','CH3','ET'],'R'],['(S)-Butan-2-ol',['OH','H','CH3','ET'],'S'],['(S)-Lactic acid',['OH','H','CH3','COOH'],'S'],['(R)-Lactic acid',['OH','H','CH3','COOH'],'R'],['(R)-Glyceraldehyde',['OH','H','CHO','CH2OH'],'R'],['(S)-Alanine',['NH2','H','CH3','COOH'],'S'],['(R)-2-Chlorobutane',['Cl','H','CH3','ET'],'R'],['(S)-Bromochlorofluoromethane',['Br','Cl','F','H'],'S']];
+GEN['build-f']=()=>{const b=pick(BF);return{type:'buildF',topic:'build-f',prompt:`ارسم Fischer لـ <span class="en">${b[0]}</span>: دوس على مكان في الصليب، وبعدين على المجموعة.`,keys:shuffle(b[1]),target:b[2],ex:'',sig:'bf'+b[0]}};
+const BN=[['Anti',[270]],['Gauche',[30,150]],['Eclipsed (CH₃/H)',[210,330]],['Fully eclipsed (CH₃/CH₃)',[90]]];
+GEN['build-n']=()=>{const b=pick(BN);return{type:'buildN',topic:'build-n',prompt:`البيوتان: الكربون اللي قدام عليه CH₃ فوق. حط الـ CH₃ بتاع الكربون اللي ورا عشان تعمل <b class="en">${b[0]}</b>.`,target:b[1],name:b[0],ex:'',sig:'bn'+b[0]}};
+const BE=[['(Z)-2-Chloro-2-butene',['CH3','H'],['Cl','CH3'],'Z'],['(E)-2-Chloro-2-butene',['CH3','H'],['Cl','CH3'],'E'],['(E)-2-Butene (trans)',['CH3','H'],['CH3','H'],'E'],['(Z)-Butenedioic acid (maleic)',['COOH','H'],['COOH','H'],'Z']];
+GEN['build-ez']=()=>{let b=pick(BE);if(R_()<.4){const g=shuffle(['H','CH3','Cl','Br','I','F','COOH','ET']).slice(0,4),t=pick(['E','Z']);b=[`(${t}) isomer`,[g[0],g[1]],[g[2],g[3]],t]}
+  return{type:'buildEZ',topic:'build-ez',prompt:`ظبّط المجموعات عشان تعمل <b class="en">${b[0]}</b>: اقلب أي كربونة.`,L:b[1],Rr:b[2],target:b[3],ex:'',sig:'be'+b[0]+b[1]+b[2]}};
+TOPIC['build-f']='رسم Fischer بنفسك';TOPIC['build-n']='رسم Newman بنفسك';TOPIC['build-ez']='رسم E/Z بنفسك';TOPIC['write']='الإجابات المكتوبة';
+/* Newman build svg: front fixed, 6 back slots */
+function newmanBuildSVG(sel){const cx=110,cy=100,r=38;let s=`<circle cx="${cx}" cy="${cy}" r="${r}" fill="rgba(62,240,196,.08)" stroke="#ff8fa3" stroke-width="3"/>`;const p=(a,l)=>[cx+Math.cos(a*Math.PI/180)*l,cy-Math.sin(a*Math.PI/180)*l];
+  if(sel!=null){const set=[90,210,330].includes(sel)?[90,210,330]:[30,150,270];set.forEach(a=>{const off=[90,210,330].includes(sel)?14:0,aa=a+off,[x1,y1]=p(aa,r),[x2,y2]=p(aa,r+26),[tx,ty]=p(aa,r+44);s+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ff8fa3" stroke-width="3"/>`+txt(tx,ty,a===sel?'CH₃':'H','#ff8fa3',15)})}
+  [[90,'CH₃'],[210,'H'],[330,'H']].forEach(([a,l])=>{const[x2,y2]=p(a,r+26),[tx,ty]=p(a,r+44);s+=`<line x1="${cx}" y1="${cy}" x2="${x2}" y2="${y2}" stroke="#7cc4ff" stroke-width="3"/>`+txt(tx,ty,l,'#7cc4ff',15)});
+  s+=`<circle cx="${cx}" cy="${cy}" r="5" fill="#7cc4ff"/>`;
+  [30,90,150,210,270,330].forEach(a=>{const[x,y]=p(a+([90,210,330].includes(a)?14:0),r+70);s+=`<g class="nslot" data-a="${a}"><circle cx="${x}" cy="${y}" r="15" fill="${sel===a?'#ffc94a':'rgba(255,255,255,.08)'}" stroke="#ffc94a" stroke-width="2" stroke-dasharray="${sel===a?'0':'4 3'}"/>${txt(x,y,sel===a?'✓':'+',sel===a?'#10133a':'#ffc94a',14)}</g>`});
+  return`<svg class="mol nbsvg" viewBox="-10 -32 240 262">${s}</svg>`}
+const butName=a=>({270:'Anti',30:'Gauche',150:'Gauche',90:'Fully eclipsed (CH₃/CH₃)',210:'Eclipsed (CH₃/H)',330:'Eclipsed (CH₃/H)'})[a];
+/* ===== summary ===== */
+const SUMMARY=[
+ ['أنواع الأيزومرز',`<div class="sm-tree"><b>Isomers</b> = نفس الـ molecular formula<ul><li><b>Constitutional</b>: ترتيب توصيل مختلف ← Chain • Metamers • Positional • Functional</li><li><b>Stereoisomers</b>: نفس التوصيل، اختلاف في الفراغ<ul><li><b>Conformational</b>: دوران حوالين single bond أو ring flipping ← مش بيتفصلوا</li><li><b>Configurational</b>: بيتفصلوا ← Geometrical (cis/trans, E/Z) و Optical</li></ul></li></ul></div>`],
+ ['الرسومات',`<div class="g3">${['<b>Wedge</b><small>فوق الورقة (ناحيتك)</small>','<b>Dash</b><small>تحت الورقة (بعيد)</small>','<b>Fischer</b><small>أفقي = قدام • رأسي = ورا</small>'].map(x=>`<div class="gx">${x}</div>`).join('')}</div><p class="sm-p">Newman: بتبص على امتداد C–C • اللي قدام نقطة • اللي ورا دايرة.</p>`],
+ ['الكونفورميشن',`<div class="tbl t3"><div class="tr th"><span>Butane</span><span>Strain</span><span>kJ/mol</span></div><div class="tr"><span>Anti</span><span>No strain (الأثبت)</span><span>0</span></div><div class="tr"><span>Gauche</span><span>Steric</span><span>3.8</span></div><div class="tr"><span>Eclipsed CH₃/H</span><span>Torsional + steric</span><span>16</span></div><div class="tr"><span>Fully eclipsed</span><span>الأعلى (الأقل ثبات)</span><span>19</span></div></div>
+   <p class="sm-p">Ethane: eclipsed أعلى بـ 12 kJ/mol (torsional) • Strain: angle (≠109.5°) • torsional (eclipsed) • steric (bulky).</p>
+   <div class="tbl t3"><div class="tr th"><span>Cyclohexane</span><span>Angle</span><span>Other</span></div><div class="tr"><span>Planar</span><span>120° شديد</span><span>كله eclipsed</span></div><div class="tr"><span>Boat</span><span>لا (109°)</span><span>2 eclipsed + flagpole</span></div><div class="tr"><span>Chair</span><span>لا</span><span>No strain ← predominant</span></div></div><p class="sm-p">Cyclopentane: 108° (angle قليل) • planar فيها eclipsing كبير ← envelope أثبت.</p>`],
+ ['الهندسية: cis/trans و E/Z',`<ul class="sm-l"><li>شرطها: restricted rotation + كل كربونة عليها مجموعتين <b>مختلفتين</b>.</li><li>cis/trans: لما الأعلى أولوية على الكربونتين <b>نفس المجموعة</b>.</li><li>E/Z: لما الـ 4 مختلفين • Z = نفس الناحية • E = عكس.</li><li>CIP: I > Br > Cl > F > O > N > C > H • لو تعادل روح للي بعده • الـ double bond بتتحسب مرتين.</li><li>Trans أثبت (مفيش steric repulsion).</li></ul>`],
+ ['النشاط الضوئي',`<ul class="sm-l"><li>شرطين: <b>chiral carbon</b> (sp³ + 4 مختلفين) + <b>مفيش plane of symmetry</b>.</li><li>Polarimeter • (+)/d = dextrorotatory يمين • (−)/l = levorotatory شمال.</li><li>Acetaldehyde ← sp² (3 ذرات) ← achiral.</li></ul>`],
+ ['R و S',`<ol class="sm-l"><li>رتّب 1→4 بالـ CIP.</li><li>لف 1→2→3: مع الساعة = <b>R</b> • عكسها = <b>S</b>.</li><li>رقم 4 على dash أو رأسي ← زي ما هي • على wedge أو أفقي ← <b>اعكس</b>.</li></ol>`],
+ ['Enantiomers • Diastereomers • Meso',`<ul class="sm-l"><li><b>Enantiomers</b>: صور مرآة مش بتنطبق • خواص متطابقة ماعدا PPL و chiral reagents.</li><li><b>Racemic</b>: نسب متساوية ← inactive • (±) أو (d,l).</li><li><b>Diastereomers</b>: مش صور مرآة • خواص مختلفة.</li><li><b>Meso</b>: 2+ chiral centers + plane of symmetry ← inactive (internal compensation).</li><li>عدد الستيريوأيزومرز = <b>2ⁿ</b>.</li></ul>`],
+ ['D و L',`<ul class="sm-l"><li>المرجع glyceraldehyde • CHO فوق، CH₂OH تحت.</li><li>OH يمين = <b>D</b> • شمال = <b>L</b> • في السكريات: أبعد chiral carbon.</li><li>عيبه: stereocenter واحد بس • R/S = absolute • D/L = relative.</li></ul>`],
+ ['فخاخ الامتحان',`<ul class="sm-l warn"><li>d (اتجاه الضوء) ≠ D (configuration).</li><li>R مش معناها (+) — مفيش علاقة.</li><li>cis/trans-2-butene = configurational مش conformational.</li><li>Meso فيه chiral centers بس inactive.</li><li>Planar cyclopentane مشكلتها eclipsing مش angle strain.</li><li>Fischer: رقم 4 أفقي ← اعكس.</li></ul>`]];
+
 /* ===== app ===== */
 const app=$('#app');
 const ICO={back:'<path d="M9 5l7 7-7 7-1.6-1.6L12.8 12 7.4 6.6z"/>',x:'<path d="M6.4 5L12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4z"/>',
@@ -903,7 +994,7 @@ function go(h){if(location.hash===h)route();else location.hash=h}
 addEventListener('hashchange',route);
 function route(){v3Unmount();clearTimeout(PL.timer);const h=(location.hash||'#home').slice(1),[a,b]=h.split('-');window.scrollTo(0,0);
   if(a==='map')return vMap();if(a==='w'&&WORLDS.find(w=>w.id===b))return vWorld(b);if(a==='learn'&&LESSONS[b])return vLearn(b,0);if(a==='play'&&WTOP[b])return vPlay('world',b);
-  if(a==='boss')return vPlay('boss');if(a==='bank')return vPlay('bank');if(a==='review')return vReview();if(a==='quick')return vPlay('quick');vHome()}
+  if(a==='boss')return vPlay('boss');if(a==='bank')return vPlay('bank');if(a==='mock')return vPlay('mock');if(a==='draw')return vPlay('draw');if(a==='write')return vWrite();if(a==='summary')return vSummary();if(a==='review')return vReview();if(a==='quick')return vPlay('quick');vHome()}
 /* ---- home ---- */
 function vHome(){const L=lvl(),next=WORLDS.find(w=>starsOf(w.id)<3)||WORLDS[0];
   app.innerHTML=`<section class="scr home">${verse}
@@ -913,8 +1004,10 @@ function vHome(){const L=lvl(),next=WORLDS.find(w=>starsOf(w.id)<3)||WORLDS[0];
    <div class="lvcard"><div><small>المستوى</small><b>${L.name}</b></div><div class="xpbar"><i style="width:${(L.p*100).toFixed(0)}%"></i></div><div class="lvst">${ic('star','on')}<b>${totalStars()}</b><small>/${WORLDS.length*3}</small></div></div>
    <button class="cta" id="cont">${ic('play')}<span><b>${starsOf(next.id)||ST.d.seen[next.id]?'كمّل':'ابدأ'}: ${next.t}</b><small>${next.lec} • ${next.s}</small></span></button>
    <button class="cta alt" data-go="#bank">${ic('book')}<span><b>شيت أسئلة الاستيريو</b><small>36 سؤال من الشيت بالإجابات والشرح${ST.d.bankBest!=null?` • أحسن نتيجة ${ST.d.bankBest}%`:''}</small></span></button>
-   <div class="hgrid"><button class="hb" data-go="#map">${ic('map')}<b>خريطة العوالم</b><small>8 عوالم</small></button><button class="hb" data-go="#quick">${ic('bolt')}<b>تحدي سريع</b><small>10 أسئلة من كله</small></button>
-    <button class="hb boss" data-go="#boss">${ic('target')}<b>امتحان الدكتور</b><small>Boss • 15 سؤال</small></button><button class="hb" data-go="#review">${ic('eye')}<b>نقط ضعفي</b><small>${Object.values(ST.d.weak).filter(x=>x>0).length} موضوع</small></button></div>
+   <div class="hgrid"><button class="hb hot" data-go="#mock">${ic('target')}<b>امتحان تجريبي</b><small>25 سؤال • 25 دقيقة${ST.d.mockBest!=null?` • ${ST.d.mockBest}%`:''}</small></button><button class="hb" data-go="#write">${ic('book')}<b>اكتب الإجابة</b><small>${WRITE.length} سؤال مقالي نموذجي</small></button>
+    <button class="hb" data-go="#draw">${ic('bolt')}<b>ارسم بنفسك</b><small>Fischer • Newman • E/Z</small></button><button class="hb" data-go="#summary">${ic('eye')}<b>ملخص ليلة الامتحان</b><small>كل القواعد في صفحة</small></button>
+    <button class="hb" data-go="#map">${ic('map')}<b>خريطة العوالم</b><small>8 عوالم</small></button><button class="hb" data-go="#quick">${ic('bolt')}<b>تحدي سريع</b><small>10 أسئلة من كله</small></button>
+    <button class="hb boss" data-go="#boss">${ic('target')}<b>تحدي الـ Boss</b><small>15 سؤال • 3 قلوب</small></button><button class="hb" data-go="#review">${ic('eye')}<b>نقط ضعفي</b><small>${Object.values(ST.d.weak).filter(x=>x>0).length} موضوع</small></button></div>
    <footer class="foot">مبني على محاضرات د. عبدالرحمن حمدي (Lec 8–11)</footer></section>`;
   $('#cont').onclick=()=>{SFX.tap();go(ST.d.seen[next.id]?'#w-'+next.id:'#learn-'+next.id)};$$('[data-go]').forEach(b=>b.onclick=()=>{SFX.tap();go(b.dataset.go)});
   $('#snd').onclick=()=>{ST.d.sound=!ST.d.sound;ST.save();$('#snd').innerHTML=ic(ST.d.sound?'sound':'mute');SFX.tap()};
@@ -942,41 +1035,61 @@ function vPlay(mode,id){let qs,title,n;
   if(mode==='world'){qs=buildSet(WTOP[id],10);title=WORLDS.find(w=>w.id===id).t}
   else if(mode==='boss'){qs=buildSet(Object.keys(GEN).filter(k=>k!=='rep-type'),15);title='امتحان الدكتور'}
   else if(mode==='bank'){qs=bankSet();title='شيت أسئلة الاستيريو'}
+  else if(mode==='draw'){qs=buildSet(['build-f','build-f','build-n','build-ez'],8);title='ارسم بنفسك'}
+  else if(mode==='mock'){const pool=Object.keys(GEN).filter(k=>!/^build|rep-type/.test(k));qs=shuffle([...buildSet(pool,18),...shuffle(bankSet()).slice(0,5),...buildSet(['build-f','build-n'],2)]);title='امتحان تجريبي'}
   else if(mode==='quick'){qs=buildSet(Object.keys(GEN),10);title='تحدي سريع'}
   else{const w=Object.entries(ST.d.weak).filter(([,v])=>v>0).sort((a,b)=>b[1]-a[1]).map(([k])=>k).filter(k=>GEN[k]);qs=buildSet(w.length?w.slice(0,5):Object.keys(GEN),10);title='تدريب نقط الضعف'}
-  Object.assign(PL,{mode,id,qs,i:0,hearts:mode==='boss'?3:3,combo:0,best:0,ok:0,done:0,xp:0,title,t0:performance.now()});renderQ()}
+  Object.assign(PL,{log:[],end:mode==='mock'?performance.now()+25*60000:0,mode,id,qs,i:0,hearts:mode==='boss'?3:3,combo:0,best:0,ok:0,done:0,xp:0,title,t0:performance.now()});renderQ();if(mode==='mock'){clearInterval(PL.timer);PL.timer=setInterval(()=>{const el=$('#tm');if(!el){clearInterval(PL.timer);return}const s=Math.max(0,Math.round((PL.end-performance.now())/1000));el.textContent=`${(s/60)|0}:${String(s%60).padStart(2,'0')}`;el.classList.toggle('low',s<120);if(s<=0){clearInterval(PL.timer);result()}},1000)}}
 function hud(){return`<header class="qtop"><button class="ib" id="quit" aria-label="خروج">${ic('x')}</button><div class="prog"><i style="width:${PL.i/PL.qs.length*100}%"></i></div>
-  <div class="hearts">${PL.mode==='bank'?`<b class="cnt">${PL.ok}✓</b>`:[0,1,2].map(k=>ic('heart',k<PL.hearts?'on':'')).join('')}</div></header>${PL.combo>=2?`<div class="combo">كومبو ×${PL.combo}</div>`:''}`}
+  <div class="hearts">${PL.mode==='mock'?'<b class="tm" id="tm">25:00</b>':PL.mode==='bank'||PL.mode==='draw'?`<b class="cnt">${PL.ok}✓</b>`:[0,1,2].map(k=>ic('heart',k<PL.hearts?'on':'')).join('')}</div></header>${PL.combo>=2?`<div class="combo">كومبو ×${PL.combo}</div>`:''}`}
 function renderQ(){v3Unmount();const q=PL.qs[PL.i];PL.ans=false;PL.hint=false;PL.qt=performance.now();
   let body='';if(q.type==='mcq'){const big=q.cols||q.opts.every(o=>String(o).length<=14);
     body=`${q.v3?'<div class="v3box q"><div class="v3" id="v3"></div><div class="v3hint">اسحب عشان تلف</div></div>':''}${q.vis?`<div class="qvis">${q.vis}</div>`:''}
      <div class="opts ${big?'two':''} ${q.html?'pics':''}">${q.opts.map((o,k)=>`<button class="op" data-k="${k}">${q.html?o:esc(o)}</button>`).join('')}</div>${q.rs3d?`<button class="hint" id="hint">${ic('eye')}ساعدني: حط رقم 4 ورا</button>`:''}`}
   else if(q.type==='rank'){PL.seq=[];body=`<div class="slots">${[1,2,3,4].map(n=>`<div class="slot" data-n="${n}"><span>${n}</span><b></b></div>`).join('')}</div><div class="chips big">${q.keys.map(k=>`<button class="chip" data-k="${k}" style="--c:${gcol(k)}">${glab(k)}</button>`).join('')}</div><button class="nb ghost sm" id="clr">امسح</button>`}
   else if(q.type==='tap'){PL.sel=new Set();body=`<div class="toks">${q.tokens.map((t,k)=>t==='–'?'<span class="dash">–</span>':`<button class="tok" data-k="${k}">${t}</button>`).join('')}</div><div class="tapbar"><button class="nb ghost" id="none">مفيش chiral carbon</button><button class="nb" id="okb">تأكيد</button></div>`}
+  else if(q.type==='buildF'){PL.as={};PL.slot='top';body=`<div class="fbuild" id="fbd"></div><div class="chips big">${q.keys.map(k=>`<button class="chip" data-k="${k}" style="--c:${gcol(k)}">${glab(k)}</button>`).join('')}</div><div class="tapbar"><button class="nb ghost" id="clr">امسح</button><button class="nb" id="okb">تأكيد</button></div>`}
+  else if(q.type==='buildN'){PL.nsel=null;body=`<div class="qvis" id="nbd">${newmanBuildSVG(null)}</div><button class="nb" id="okb">تأكيد</button>`}
+  else if(q.type==='buildEZ'){PL.L=q.L.slice();PL.R=q.Rr.slice();if(R_()<.5)PL.L.reverse();body=`<div class="qvis" id="ebd"></div><div class="tapbar"><button class="nb ghost" id="fl">اقلب الشمال</button><button class="nb ghost" id="fr">اقلب اليمين</button></div><button class="nb" id="okb" style="margin-top:10px">تأكيد</button>`}
   app.innerHTML=`<section class="scr play">${hud()}<div class="qn">${PL.title} • سؤال ${PL.i+1}/${PL.qs.length}</div><h3 class="qp">${q.prompt}</h3>${body}<div class="sheet" id="sheet"></div></section>`;
   $('#quit').onclick=()=>{SFX.tap();go(PL.mode==='world'?'#w-'+PL.id:'#home')};
   if(q.v3)q.v3($('#v3'));
   if(q.type==='mcq')$$('.op').forEach(b=>b.onclick=()=>answer(+b.dataset.k===q.ans,b));
-  if(q.rs3d)$('#hint').onclick=()=>{if(!q.model||!V3.root)return;PL.hint=true;SFX.flip();const o=q.model.ord,so=k=>SLOTS.find(s=>q.model.as[s]===k);v3AnimTo(V3.root,qLowBack(so(o[3]),so(o[0])),1);$('#hint').disabled=true};
+  if(q.rs3d&&PL.mode==='mock')$('#hint').remove();else if(q.rs3d)$('#hint').onclick=()=>{if(!q.model||!V3.root)return;PL.hint=true;SFX.flip();const o=q.model.ord,so=k=>SLOTS.find(s=>q.model.as[s]===k);v3AnimTo(V3.root,qLowBack(so(o[3]),so(o[0])),1);$('#hint').disabled=true};
   if(q.type==='rank'){$$('.chip').forEach(b=>b.onclick=()=>{if(PL.ans||b.disabled)return;SFX.tap();PL.seq.push(b.dataset.k);b.disabled=true;const s=$(`.slot[data-n="${PL.seq.length}"] b`);s.textContent=glab(b.dataset.k);s.style.color=gcol(b.dataset.k);
       if(PL.seq.length===4){const ok=PL.seq.every((k,i)=>k===q.ans[i]);answer(ok,null)}});$('#clr').onclick=()=>{if(PL.ans)return;PL.seq=[];$$('.chip').forEach(b=>b.disabled=false);$$('.slot b').forEach(b=>b.textContent='')}}
+  if(q.type==='buildF'){const draw=()=>{const sl=s=>`<button class="fs ${PL.slot===s?'act':''} ${PL.as[s]?'set':''}" data-s="${s}" style="--c:${PL.as[s]?gcol(PL.as[s]):'#ffc94a'}">${PL.as[s]?glab(PL.as[s]):'+'}</button>`;
+      $('#fbd').innerHTML=`<div class="fgrid"><span></span>${sl('top')}<span></span>${sl('left')}<span class="fc"><i class="fh"></i><i class="fv"></i></span>${sl('right')}<span></span>${sl('bottom')}<span></span></div>`;
+      $$('.fs').forEach(b=>b.onclick=()=>{if(PL.ans)return;SFX.tap();PL.slot=b.dataset.s;draw()});$$('.chip').forEach(c=>c.classList.toggle('on',Object.values(PL.as).includes(c.dataset.k)))};
+    $$('.chip').forEach(c=>c.onclick=()=>{if(PL.ans)return;SFX.tap();const k=c.dataset.k;for(const s in PL.as)if(PL.as[s]===k)delete PL.as[s];PL.as[PL.slot]=k;const nx=SLOTS.find(s=>!PL.as[s]);if(nx)PL.slot=nx;draw()});
+    $('#clr').onclick=()=>{if(PL.ans)return;PL.as={};PL.slot='top';draw()};draw();
+    $('#okb').onclick=()=>{if(PL.ans)return;if(Object.keys(PL.as).length<4){toastQ('حط الأربع مجموعات الأول');return}const e=rsExplain(PL.as,FC,'fischer'),ok=e.ans===q.target;
+      const ord=e.ord;q.ex=ok?`رسمتك صح: ${e.txt}`:`رسمتك طلعت <b>${e.ans}</b> مش ${q.target}. ${e.txt}<br><b>التصليح:</b> بدّل مكان أي مجموعتين (مثلًا ${glab(ord[0])} و ${glab(ord[1])}) وهتقلب لـ ${q.target}.`;answer(ok,null)}}
+  if(q.type==='buildN'){const draw=()=>{$('#nbd').innerHTML=newmanBuildSVG(PL.nsel);$$('.nslot').forEach(g=>g.addEventListener('click',()=>{if(PL.ans)return;SFX.tap();PL.nsel=+g.dataset.a;draw()}))};draw();
+    $('#okb').onclick=()=>{if(PL.ans)return;if(PL.nsel==null){toastQ('اختار مكان الـ CH₃ الأول');return}const ok=q.target.includes(PL.nsel);q.ex=ok?`صح! ده ${q.name}.`:`اللي رسمته ده <b>${butName(PL.nsel)}</b>. الـ ${q.name}: ${{Anti:'الـ CH₃ عكس بعض (180°)',Gauche:'الـ CH₃ بينهم 60° وهي staggered','Eclipsed (CH₃/H)':'الـ CH₃ بتاع ورا قصاد H بتاع قدام','Fully eclipsed (CH₃/CH₃)':'الـ CH₃ قصاد الـ CH₃'}[q.name]}.`;answer(ok,null)}}
+  if(q.type==='buildEZ'){const draw=()=>{const nl=priNums(PL.L[0],PL.L[1]),nr=priNums(PL.R[0],PL.R[1]);$('#ebd').innerHTML=alkeneSVG(PL.L[0],PL.L[1],PL.R[0],PL.R[1],PL.ans?{nums:[nl[0],nl[1],nr[0],nr[1]]}:{})};draw();
+    $('#fl').onclick=()=>{if(PL.ans)return;SFX.flip();PL.L.reverse();draw()};$('#fr').onclick=()=>{if(PL.ans)return;SFX.flip();PL.R.reverse();draw()};
+    $('#okb').onclick=()=>{if(PL.ans)return;const nl=priNums(PL.L[0],PL.L[1]),nr=priNums(PL.R[0],PL.R[1]),got=(nl[0]===1)===(nr[0]===1)?'Z':'E',ok=got===q.target;
+      q.ex=`الأعلى أولوية: شمال ${glab(PL.L[nl[0]===1?0:1])} و يمين ${glab(PL.R[nr[0]===1?0:1])}. رسمتك = <b>${got}</b>${ok?' ✓':` ← محتاج تقلب كربونة واحدة عشان تبقى ${q.target}`}.`;answer(ok,null);draw()}}
   if(q.type==='tap'){$$('.tok').forEach(b=>b.onclick=()=>{if(PL.ans)return;SFX.tap();const k=+b.dataset.k;PL.sel.has(k)?PL.sel.delete(k):PL.sel.add(k);b.classList.toggle('on')});
     const chk=none=>{if(PL.ans)return;const a=new Set(q.ans),s=none?new Set():PL.sel;answer(a.size===s.size&&[...a].every(x=>s.has(x)),null)};$('#okb').onclick=()=>chk(false);$('#none').onclick=()=>chk(true)}}
+function toastQ(t){let el=$('.qtoast');if(!el){el=document.createElement('div');el.className='qtoast';document.body.appendChild(el)}el.textContent=t;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');SFX.bad()}
 function answer(ok,btn){if(PL.ans)return;PL.ans=true;const q=PL.qs[PL.i];PL.done++;
+  if(PL.mode==='mock'){PL.log.push({q,ok});if(ok)PL.ok++;if(btn)btn.classList.add('picked');SFX.tap();setTimeout(()=>{if(PL.i>=PL.qs.length-1)result();else{PL.i++;renderQ()}},380);return}
   if(q.type==='mcq'){$$('.op').forEach((b,k)=>{b.disabled=true;if(k===q.ans)b.classList.add('right');else if(b===btn)b.classList.add('wrong')})}
   if(q.type==='tap'){$$('.tok').forEach(b=>{const k=+b.dataset.k;b.disabled=true;if(q.ans.includes(k))b.classList.add('right');else if(b.classList.contains('on'))b.classList.add('wrong')})}
   if(q.type==='rank'){$$('.slot').forEach((s,i)=>{const b=s.querySelector('b');b.textContent=glab(q.ans[i]);b.style.color=gcol(q.ans[i]);s.classList.add(PL.seq[i]===q.ans[i]?'right':'wrong')})}
   const w=ST.d.weak;if(ok){PL.ok++;PL.combo++;PL.best=Math.max(PL.best,PL.combo);const fast=performance.now()-PL.qt<7000;const g=(PL.hint?5:10)+(PL.combo>=3?5:0)+(fast?2:0);PL.xp+=g;w[q.topic]=Math.max(0,(w[q.topic]||0)-1);
     PL.combo>=3?SFX.combo(PL.combo):SFX.ok();vib(15)}
-  else{PL.combo=0;if(PL.mode!=='bank')PL.hearts--;w[q.topic]=(w[q.topic]||0)+1;SFX.bad();vib([40,30,40]);const sc=$('.scr');sc.classList.remove('shake');void sc.offsetWidth;sc.classList.add('shake');
+  else{PL.combo=0;if(!['bank','draw','mock'].includes(PL.mode))PL.hearts--;w[q.topic]=(w[q.topic]||0)+1;SFX.bad();vib([40,30,40]);const sc=$('.scr');sc.classList.remove('shake');void sc.offsetWidth;sc.classList.add('shake');
     if(q.rs3d&&q.model&&V3.root){const o=q.model.ord,so=k=>SLOTS.find(s=>q.model.as[s]===k);v3AnimTo(V3.root,qLowBack(so(o[3]),so(o[0])),1,()=>{const a=arcMesh(q.opts[q.ans]==='R');V3.root.add(a);a.quaternion.copy(V3.root.quaternion).invert()})}}
   ST.save();const last=PL.i>=PL.qs.length-1||PL.hearts<=0;
   const praise=['برافو!','تمام كده!','عاش!','مظبوط!','الله ينور!'],sh=$('#sheet');
   sh.innerHTML=`<div class="fb ${ok?'good':'bad'}"><div class="fh">${mascot(ok?'wow':'sad')}<b>${ok?pick(praise):'لأ، ركّز معايا هنا'}</b>${ok&&PL.combo>=3?`<span class="pill">+${PL.combo} كومبو</span>`:''}</div><p>${q.ex}</p>
    <button class="nb" id="nx">${last?'شوف النتيجة':'السؤال اللي بعده'}</button></div>`;sh.classList.add('on');$('.scr').classList.add('answered');
-  $('.hearts').innerHTML=PL.mode==='bank'?`<b class="cnt">${PL.ok}✓</b>`:[0,1,2].map(k=>ic('heart',k<PL.hearts?'on':'')).join('');
+  if(PL.mode!=='mock')$('.hearts').innerHTML=PL.mode==='bank'||PL.mode==='draw'?`<b class="cnt">${PL.ok}✓</b>`:[0,1,2].map(k=>ic('heart',k<PL.hearts?'on':'')).join('');
   $('#nx').onclick=()=>{SFX.tap();if(last)result();else{PL.i++;renderQ()}}}
-function result(){v3Unmount();const tot=PL.done,acc=tot?Math.round(PL.ok/tot*100):0,failed=PL.hearts<=0&&PL.i<PL.qs.length-1;
+function result(){v3Unmount();clearInterval(PL.timer);if(PL.mode==='mock')return mockResult();const tot=PL.done,acc=tot?Math.round(PL.ok/tot*100):0,failed=PL.hearts<=0&&PL.i<PL.qs.length-1;
   let stars=failed?0:acc>=90?3:acc>=70?2:acc>=50?1:0;ST.d.xp+=PL.xp;
   if(PL.mode==='world'){ST.d.stars[PL.id]=Math.max(starsOf(PL.id),stars);ST.d.best[PL.id]=Math.max(ST.d.best[PL.id]|0,failed?0:acc)}
   if(PL.mode==='bank')ST.d.bankBest=Math.max(ST.d.bankBest|0,acc);if(PL.mode==='boss')ST.d.bossBest=Math.max(ST.d.bossBest|0,failed?0:acc);ST.save();
@@ -993,6 +1106,26 @@ function confetti(){const c=document.createElement('div');c.className='conf';con
 function vReview(){const w=Object.entries(ST.d.weak).filter(([k,v])=>v>0&&TOPIC[k]).sort((a,b)=>b[1]-a[1]);
   app.innerHTML=`<section class="scr">${topbar('نقط ضعفي','#home')}${w.length?`<p class="lead">دي المواضيع اللي غلطت فيها أكتر. كل إجابة صح بتنزّل العداد.</p><div class="wk">${w.map(([k,v])=>`<div class="wkr"><span>${TOPIC[k]}</span><b>${v}</b><i style="width:${Math.min(100,v*20)}%"></i></div>`).join('')}</div><button class="nb" id="tr">درّبني عليهم</button>`
    :`<div class="empty">${mascot('wow')}<p>لسه مفيش نقط ضعف! العب أي عالم والمواضيع اللي هتغلط فيها هتظهر هنا.</p></div>`}</section>`;bindBack();if($('#tr'))$('#tr').onclick=()=>{SFX.tap();vPlay('review')}}
+function mockResult(){const tot=PL.qs.length,score=PL.ok,pct=Math.round(score/tot*100);ST.d.mockBest=Math.max(ST.d.mockBest|0,pct);ST.d.xp+=score*6;
+  PL.log.forEach(({q,ok})=>{const w=ST.d.weak;if(ok)w[q.topic]=Math.max(0,(w[q.topic]||0)-1);else w[q.topic]=(w[q.topic]||0)+1});ST.save();
+  const grade=pct>=90?['امتياز','wow']:pct>=80?['جيد جدًا','wow']:pct>=65?['جيد','']:pct>=50?['مقبول','']:['محتاج مراجعة','sad'];const wrong=PL.log.filter(x=>!x.ok);
+  app.innerHTML=`<section class="scr res"><div class="rhead">${mascot(grade[1])}<h2>${grade[0]}</h2></div><div class="score">${score}<small>/${tot}</small></div>
+   <div class="rstats three"><div><b>${pct}%</b><small>النتيجة</small></div><div><b>${PL.done}</b><small>جاوبت</small></div><div><b>${wrong.length+(tot-PL.done)}</b><small>غلط/فاضي</small></div></div>
+   ${wrong.length?`<h3 class="rv-h">راجع غلطاتك</h3><div class="rvl">${wrong.map(({q},i)=>`<details class="rvi"><summary>${i+1}. ${q.prompt.replace(/<span class="tag">.*?<\/span>/,'')}</summary>${q.vis?`<div class="qvis">${q.vis}</div>`:''}${q.type==='mcq'&&!q.html?`<p class="ans">الإجابة: <b>${esc(q.opts[q.ans])}</b></p>`:''}<p>${q.ex}</p></details>`).join('')}</div>`:'<p class="rmsg">ولا غلطة! انت جاهز.</p>'}
+   <button class="nb" id="again">امتحان تاني</button><button class="nb ghost" id="home">الرئيسية</button></section>`;
+  if(pct>=80){SFX.win();confetti()}$('#again').onclick=()=>{SFX.tap();route()};$('#home').onclick=()=>{SFX.tap();go('#home')}}
+/* ---- written answers ---- */
+function vWrite(){const S={ord:shuffle(WRITE.map((_,i)=>i)),i:0,known:0,miss:[]};const draw=()=>{if(S.i>=S.ord.length){
+    app.innerHTML=`<section class="scr res">${topbar('اكتب الإجابة','#home')}<div class="rhead">${mascot(S.miss.length?'':'wow')}<h2>${S.known}/${S.ord.length}</h2></div><p class="rmsg">${S.miss.length?'دي الأسئلة اللي محتاجة تكتبها تاني:':'كل الإجابات في دماغك!'}</p>${S.miss.map(i=>`<div class="wkr"><span class="en">${WRITE[i][0]}</span></div>`).join('')}${S.miss.length?'<button class="nb" id="re">عيد اللي ماعرفتهاش</button>':''}<button class="nb ghost" id="hm" style="margin-top:10px">الرئيسية</button></section>`;
+    bindBack();if($('#re'))$('#re').onclick=()=>{S.ord=shuffle(S.miss);S.miss=[];S.i=0;S.known=0;draw()};$('#hm').onclick=()=>go('#home');return}
+  const w=WRITE[S.ord[S.i]];app.innerHTML=`<section class="scr write">${topbar('اكتب الإجابة','#home')}<div class="prog"><i style="width:${S.i/S.ord.length*100}%"></i></div><div class="qn">سؤال ${S.i+1}/${S.ord.length}</div>
+   <article class="card"><h3 class="en wq">${w[0]}</h3><textarea id="ta" placeholder="اكتب إجابتك هنا بالإنجليزي (أو في ورقة)…" dir="ltr"></textarea>
+   <button class="nb" id="sh">شوف الإجابة النموذجية</button><div class="model" id="md" hidden><div class="en mtxt">${w[1].replace(/<k>/g,'<mark>').replace(/<\/k>/g,'</mark>')}</div>${w[2]?`<p class="mtip">${w[2]}</p>`:''}<p class="mtip">الكلمات المظللة هي الكلمات المفتاحية اللي لازم تبقى في إجابتك.</p>
+   <div class="tapbar"><button class="nb ghost" id="no">لسه</button><button class="nb" id="yes">عرفتها</button></div></div></article></section>`;bindBack();
+  $('#sh').onclick=()=>{SFX.flip();$('#md').hidden=false;$('#sh').hidden=true};$('#yes').onclick=()=>{SFX.ok();S.known++;S.i++;draw()};$('#no').onclick=()=>{SFX.tap();S.miss.push(S.ord[S.i]);ST.d.weak.write=(ST.d.weak.write||0)+1;ST.save();S.i++;draw()}};draw()}
+/* ---- summary ---- */
+function vSummary(){app.innerHTML=`<section class="scr sum">${topbar('ملخص ليلة الامتحان','#home')}${verse}<p class="lead">كل قواعد الاستيريو في صفحة واحدة. افتح أي جزء.</p>${SUMMARY.map((s,i)=>`<details class="sumd" ${i?'':'open'}><summary><span>${i+1}</span>${s[0]}</summary><div class="sumb">${s[1]}</div></details>`).join('')}<button class="nb" data-go="#mock" style="margin-top:14px">جرّب الامتحان التجريبي</button></section>`;
+  bindBack();$$('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go));$$('.sumd').forEach(d=>d.addEventListener('toggle',()=>{if(d.open)SFX.tap()}))}
 route();
 
 }
